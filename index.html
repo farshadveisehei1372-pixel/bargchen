@@ -824,6 +824,41 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
 #bwalk-bays button[aria-pressed=true]{background:#24483d;color:white;border-color:#24483d}
 #bwalk-bays button:focus-visible{outline:2px solid #9a6f2f;outline-offset:2px}
 @media(max-width:680px){#bwalk-guide{grid-template-columns:1fr;gap:8px}#bwalk-bays{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
+/* The clickable entry and both sliding panes share the entire showroom frame. */
+#bwalk-cover.bwalk-grand-cover{padding:0;display:block;background:none}
+.bwalk-full-door{position:absolute;inset:0;display:block;direction:rtl;border-radius:inherit;color:#fff4db;text-decoration:none;overflow:hidden;cursor:pointer;isolation:isolate;touch-action:manipulation}
+.bwalk-full-door:focus-visible{outline:3px solid #ffdc94;outline-offset:-6px}
+.bwalk-full-panels{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bwalk-full-leaf{position:absolute;inset-block:0;inline-size:50.25%;will-change:transform;transition:transform 680ms cubic-bezier(.27,.75,.22,1);border:clamp(7px,1vw,17px) solid #334239;border-block-width:clamp(6px,.8vw,12px);box-shadow:inset 0 0 0 1px #e6c692a6,inset 0 0 42px #111f1bd6,0 0 1px #080f0e;background:linear-gradient(123deg,#e1f3eb4a 0%,#b5cec13d 16%,transparent 38%,#e0efe829 51%,transparent 62%),linear-gradient(0deg,#172e2ac7 0%,#1b3d3d59 50%,#14312c8c 100%)}
+.bwalk-full-leaf::before{content:'';position:absolute;inset:3px;border:1px solid #e8eee170;pointer-events:none}
+.bwalk-full-leaf::after{content:'';position:absolute;inset:42% 0 auto;height:1px;background:#ffe8b663;box-shadow:0 1px 5px #171e14}
+.bwalk-full-left{left:0;transform-origin:left center}
+.bwalk-full-right{right:0;transform-origin:right center}
+.bwalk-full-handle{position:absolute;top:44%;width:clamp(10px,1.3vw,19px);height:clamp(65px,18%,141px);border:1px solid #392e23;border-radius:8px;background:linear-gradient(90deg,#65482c,#c3a37a 26%,#fff0c7 43%,#8d6c44 76%,#5f4329);box-shadow:2px 6px 9px #1119}
+.bwalk-full-left .bwalk-full-handle{right:clamp(12px,2.1vw,31px)}
+.bwalk-full-right .bwalk-full-handle{left:clamp(12px,2.1vw,31px)}
+.bwalk-full-handle::before,.bwalk-full-handle::after{content:'';position:absolute;left:2px;right:2px;height:7px;border-radius:3px;background:linear-gradient(#b29970,#523d29)}
+.bwalk-full-handle::before{top:12%}.bwalk-full-handle::after{bottom:12%}
+.bwalk-door-rail,.bwalk-full-threshold{position:absolute;z-index:2;inset-inline:0;pointer-events:none}
+.bwalk-door-rail{top:0;height:clamp(7px,1.05vw,15px);background:linear-gradient(#516357,#202f27 58%,#b29a71 85%,#615d4c);box-shadow:0 5px 14px #0005}
+.bwalk-full-threshold{bottom:0;height:clamp(13px,1.65vw,24px);background:repeating-linear-gradient(#928775 0 2px,#4c534b 3px 4px,#676d61 5px 7px);box-shadow:0 -4px 17px #131c1980}
+.bwalk-full-header{position:absolute;z-index:3;inset:clamp(18px,2.3vw,34px) clamp(15px,3vw,46px) auto;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.bwalk-full-header span{background:#173128e8;color:#ffe8bd;min-height:32px;display:inline-grid;place-items:center;border:1px solid #bca27b9b;border-radius:999px;padding:4px 11px;font-size:.73rem;font-weight:770}
+.bwalk-full-copy{position:absolute;z-index:3;inset:auto clamp(17px,4vw,60px) clamp(38px,7vw,87px) auto;pointer-events:none;display:grid;gap:5px;text-align:right;padding:clamp(12px,2vw,24px);border:1px solid #bda67899;border-radius:16px;background:linear-gradient(145deg,#172e28f7,#11261ee0);box-shadow:0 13px 40px #10191347}
+.bwalk-full-copy small{color:#efc591;font-size:clamp(.65rem,1.4vw,.84rem)}
+.bwalk-full-copy strong{font-family:"Bargchen Estedad",var(--f-body);color:#fff3dc;font-size:clamp(1.05rem,3.55vw,2.45rem);line-height:1.55;font-weight:850}
+.bwalk-full-copy>span{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(.75rem,1.8vw,.94rem);color:#d8dfce}
+.bwalk-full-copy b{color:#f4d5a2;font-size:1.2em}
+.bwalk-full-door:focus-visible .bwalk-full-left,.bwalk-full-door.bwalk-opening .bwalk-full-left{transform:translateX(-100.5%)}
+.bwalk-full-door:focus-visible .bwalk-full-right,.bwalk-full-door.bwalk-opening .bwalk-full-right{transform:translateX(100.5%)}
+@media(hover:hover) and (pointer:fine){
+ .bwalk-full-door:hover .bwalk-full-left{transform:translateX(-100.5%)}
+ .bwalk-full-door:hover .bwalk-full-right{transform:translateX(100.5%)}
+}
+@media(prefers-reduced-motion:reduce){.bwalk-full-leaf{transition:none}}
+@media(max-width:520px){.bwalk-full-copy{inset-inline-end:16px;inset-inline-start:16px;bottom:31px}.bwalk-full-header span{font-size:.65rem}}
+
 </style>
 </head>
 <body>
@@ -855,9 +890,17 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
 <main class="wrap" id="home">
 <section class="section bwalk" id="shelf-walk" aria-labelledby="bwalk-title">
   <div class="section-head"><div><span class="kicker">BARGCHEN  /  THE SHOWROOM</span><h1 id="bwalk-title">ویترین بارچین، از نزدیک</h1><p>دور سالن آزادانه حرکت کن، نمای قفسه‌های بالا و پایین رو ببین و خود کالا رو انتخاب کن.</p></div><a class="secondary" href="#products">خرید از فهرست</a></div>
-  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-atelier-entrance.webp" alt="" fetchpriority="high" width="1246" height="789"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی فروشگاه" aria-describedby="bwalk-help"></canvas><div id="bwalk-cover" class="bwalk-grand-cover">
-   <div class="bwalk-cover-label"><span>◈ BARGCHEN</span><span>۱۴ قفسه · ۴ ارتفاع</span></div>
-   <div class="bwalk-cover-entry"><p class="bwalk-cover-eyebrow">سالن گرد • ۳۶۰ درجه</p><p class="bwalk-cover-title">بین قفسه‌های بارچین قدم بزن</p><div class="bwalk-hero-link"><a class="bwalk-door-button bwalk-door-trigger" href="#shelf-walk" id="bwalk-hero-cta" aria-label="ورود به سالن سه‌بعدی بارچین"><span class="bwalk-portal" aria-hidden="true"><span class="bwalk-leaf bwalk-leaf-l"></span><span class="bwalk-leaf bwalk-leaf-r"></span></span><span class="bwalk-door-copy"><strong>ورود به سالن سه‌بعدی</strong><small>درِ کشویی را باز کن و بین قفسه‌ها قدم بزن</small></span><span class="bwalk-door-arrow" aria-hidden="true">←</span></a></div></div>
+  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-portal-entrance.webp" alt="" fetchpriority="high" width="1246" height="789"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی فروشگاه" aria-describedby="bwalk-help"></canvas><div id="bwalk-cover" class="bwalk-grand-cover">
+   <a class="bwalk-full-door" href="#shelf-walk" id="bwalk-hero-cta" aria-label="ورود به سالن سه‌بعدی بارچین">
+    <span class="bwalk-door-rail" aria-hidden="true"></span>
+    <span class="bwalk-full-panels" aria-hidden="true">
+     <span class="bwalk-full-leaf bwalk-full-left"><span class="bwalk-full-handle"></span></span>
+     <span class="bwalk-full-leaf bwalk-full-right"><span class="bwalk-full-handle"></span></span>
+    </span>
+    <span class="bwalk-full-header" aria-hidden="true"><span>◈ BARGCHEN</span><span>۱۴ قفسه · ۴ ارتفاع</span></span>
+    <span class="bwalk-full-threshold" aria-hidden="true"></span>
+    <span class="bwalk-full-copy"><small>سالن گرد بارچین · ۳۶۰ درجه</small><strong>ورود به سالن سه‌بعدی</strong><span>روی در بزن و وارد شو <b aria-hidden="true">←</b></span></span>
+   </a>
   </div><div id="bwalk-hud" hidden><span>بارچین • سالن فروش</span><span id="bwalk-loc">نمای کامل سالن</span><span id="bwalk-alt">ارتفاع دید: ۱٫۹ متر</span></div><div id="bwalk-hover" role="presentation" hidden></div></div>
   <div id="bwalk-help" class="bwalk-help">حرکت با کلیدهای جهت یا دکمه‌ها · کشیدن تصویر برای نگاه به اطراف · R و F برای ارتفاع دید · انتخاب مستقیم روی مدل کالا</div>
   <div id="bwalk-controls" aria-label="کنترل سالن" hidden>
@@ -2015,6 +2058,6 @@ window.bargchenShelfWalk=Object.freeze({
  details:id=>{if(byId(id))openDetail(id,'spec');}
 });
 </script>
-<script type="module" src="/bargchen-walk.js?v=atelier-5"></script>
+<script type="module" src="/bargchen-walk.js?v=portal-6"></script>
 </body>
 </html>

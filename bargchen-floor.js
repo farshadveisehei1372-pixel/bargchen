@@ -188,6 +188,10 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
   for(let i=0;i<33;i++){const x=i*16+nr()*11,roof=64+nr()*25;g.fillStyle=i%3?'#747f7c80':'#7b8072a0';g.fillRect(x,roof,12,100-roof);}
  });
  const highGlass=new T.MeshBasicMaterial({map:skyTex,color:'#f9eee2'});
+ const trackCase=pigment('#4b5148',.59),trackRim=pigment('#9a815d',.41,.4);
+ const trackBody=new T.CylinderGeometry(.063,.086,.18,12);
+ const trackLens=new T.CylinderGeometry(.073,.073,.018,12);
+ const trackAim=new T.Vector3(0,1.8,.72),trackUp=new T.Vector3(0,1,0);
  const backwash=texture(128,256,(g,w,h)=>{
   const gradient=g.createLinearGradient(0,0,0,h);
   gradient.addColorStop(0,'rgba(37,34,27,.56)');gradient.addColorStop(.27,'rgba(37,34,27,.11)');gradient.addColorStop(.65,'rgba(133,116,79,.02)');gradient.addColorStop(1,'rgba(37,34,27,.37)');
@@ -204,6 +208,16 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
   make(windowFrame,glassGeo,highGlass,0,0,.067);
   for(const xx of [-1.04,0,1.04])box(windowFrame,oakShade,xx,0,.078,.031,.74,.032);
   box(windowFrame,oak,0,-.372,.095,3.88,.044,.23);
+  // Adjustable spot heads and recessed cable track above each window bay.
+  box(g,trackCase,0,4.724,.36,3.15,.048,.077);
+  for(const xx of [-1.12,1.12]){
+   const head=new T.Group();head.position.set(xx,4.563,.35);g.add(head);
+   const v=trackAim.clone().multiplyScalar(-1);v.x=-xx*.23;v.y=-1;v.z=-.42;v.normalize();
+   head.quaternion.setFromUnitVectors(trackUp,v);
+   make(head,trackBody,trackCase,0,0,0);make(head,trackLens,trackRim,0,.097,0);
+   make(head,trackLens,led,0,.106,0,.76,1,.76);
+   disk(g,trackRim,xx,4.68,.35,.035,.068);
+  }
   contact(g,0,.017,.32,4.75,2.1);
   box(g,deep,0,1.77,-.67,4.22,3.56,.16);
   box(g,i%3===0?jade:i%3===1?oakShade:cream,0,1.79,-.56,4.04,3.41,.095);
@@ -214,7 +228,8 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
   }
   for(const y of tiers){
    box(g,oak,0,y,0,4.05,.079,1.12);box(g,brass,0,y,.595,4.03,.026,.034);
-   box(g,led,0,y-.046,.36,3.72,.010,.023);make(g,washGeo,washMat,0,y+.42,-.467);
+   box(g,trackCase,0,y-.046,.36,3.75,.024,.044);
+   box(g,led,0,y-.061,.361,3.66,.008,.024);make(g,washGeo,washMat,0,y+.42,-.467);
    for(const xb of [-1.25,0,1.25]){
     const gg=rounded(g,deep,xb,y+.005,.619,.65,.089,.045,.02);gg.rotation.x=-.14;
    }
@@ -394,13 +409,34 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
   for(let j=0;j<3;j++){const p=products[[0,2,6][j]]??products[j];const x=(j-1)*.69;
    const pedestal=[.105,.171,.061][j];disk(plinth,j===1?cream:oak,x,pedestal/2,0,.27,pedestal);
    const o=model(p.model);o.position.set(x,pedestal+.004,0);o.rotation.y=(j-1)*.21;o.scale.setScalar(1.28);plinth.add(o);contact(plinth,x,pedestal+.002,0,.51,.51);
-   const hit=make(plinth,hitGeo,targetMat,x,pedestal+.25,0,.85,1.07,1);hit.userData.id=p.id;targets.push(hit);}
+   const hit=make(plinth,hitGeo,targetMat,x,pedestal+.25,0,.85,1.07,1);hit.userData.id=p.id;targets.push(hit);
+   demoSign(plinth,p,x,.397);
+   if(j===0||j===2){
+    disk(plinth,tableClip,x,.007,-.38,.040,.013);
+    const bend=new T.CubicBezierCurve3(new T.Vector3(x,pedestal+.025,-.103),new T.Vector3(x+.14,.02,-.26),new T.Vector3(x-.15,.025,-.29),new T.Vector3(x,.007,-.378));
+    make(plinth,new T.TubeGeometry(bend,18,.007,5,false),tableLoom,0,0,0);
+   }
+  }
   batch(inventory,new Set(targets));inventory.traverse(o=>{
    if(o.isMesh&&o.material.isMeshStandardMaterial&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true;}
   });renderer.shadowMap.needsUpdate=true;tick();
  }
  const priceGeo=new T.PlaneGeometry(.55,.073);
  const oDisplay=ball;
+ const tableLoom=pigment('#303c33',.79),tablePaper=pigment('#d9cdb7',.92),tableClip=pigment('#a68b67',.44,.45);
+ function demoSign(g,p,x,z){
+  const card=new T.Group();card.position.set(x,.023,z);card.rotation.x=-1.05;g.add(card);
+  rounded(card,tablePaper,0,0,0,.36,.19,.015,.022);
+  const c=document.createElement('canvas');c.width=384;c.height=192;
+  const g2=c.getContext('2d');g2.fillStyle='#e2d8ca';g2.fillRect(0,0,384,192);
+  g2.fillStyle='#314739';g2.fillRect(27,30,330,3);
+  g2.textAlign='center';g2.textBaseline='middle';g2.direction='rtl';
+  g2.font='800 44px Bargchen Estedad,Tahoma,sans-serif';g2.fillText(p.name,192,87,334);
+  g2.font='650 32px Bargchen Vazirmatn,Tahoma,sans-serif';g2.fillText(p.price.toLocaleString('fa-IR')+' تومان',192,144,332);
+  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;priceMaps.push(tx);
+  make(card,demoCardGeo,new T.MeshBasicMaterial({map:tx}),0,0,.010);
+ }
+ const demoCardGeo=new T.PlaneGeometry(.33,.171);
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const stops={entrance:{bay:-1,tier:1},left:{bay:1,tier:1},rear:{bay:0,tier:1},right:{bay:9,tier:1},upper:{bay:2,tier:3}};
  let frame=0,x=0,z=7.6,y=1.93,yaw=0,pitch=-.057,zoom=59,activeBay=0;
