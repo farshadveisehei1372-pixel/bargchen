@@ -1,6 +1,7 @@
 import {makeSilvanaMotion} from './silvana-motion.js?v=mesh-1';
 const $=q=>document.querySelector(q);
 let walk=null,loading=false,opening=false,fallback=false,current='entrance';
+const street=$('.bwalk-portico-shell'),streetBack=$('#bwalk-street-return'),streetEntrance=$('#bwalk-hero-cta');
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
 const stations={entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز تجربه',concierge:'میز سیلوانا',
  left:'خانه و دکور',rear:'دیجیتال',right:'مد و اکسسوری',decor:'روشنایی و دکور',lifestyle:'سبک زندگی',
@@ -33,58 +34,12 @@ for(const button of orbitBar.querySelectorAll('button')){
   for(const other of orbitBar.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
  });
 }
-const tvCorner=$('#barg-tv-corner'),tvVideo=$('#barg-tv-video'),tvPower=$('#barg-tv-power'),tvMsg=$('#barg-tv-state');
-let tvEntered=false,tvVisible=true,tvPowered=false,tvRequested=false,tvAttempt=0;
-const tvStorage='bc_showroom_tv';
-let tvAllowed=true;
-try{tvAllowed=localStorage.getItem(tvStorage)!=='off';}catch{}
-const tvInFrame=()=>tvEntered&&tvVisible&&tvPowered&&!document.hidden&&!tvVideo.paused;
-function tvUI(){
- tvCorner.classList.toggle('powered',tvPowered);
- tvPower.setAttribute('aria-pressed',String(tvPowered));
- tvPower.querySelector('span').textContent=tvPowered?'خاموش کن':'روشن کن';
- walk?.setTVPower(tvPowered);
-}
-function stopTv(){
- tvAttempt++;tvRequested=false;tvVideo.pause();tvPowered=false;tvUI();
-}
-function tvPlay(){
- if(!tvEntered||!tvVisible||document.hidden||!tvAllowed||tvRequested||tvPowered)return;
- const attempt=++tvAttempt;tvRequested=true;tvMsg.textContent='';
- tvVideo.muted=false;tvVideo.play().then(()=>{
-  if(attempt!==tvAttempt)return;
-  tvRequested=false;tvPowered=true;tvUI();walk?.tvFrames(tvInFrame);
- }).catch(e=>{
-  if(attempt!==tvAttempt)return;
-  tvRequested=false;tvPowered=false;tvUI();
-  if(e.name!=='AbortError')tvMsg.textContent=e.name==='NotAllowedError'?'برای پخش صدا، «روشن کن» رو بزن.':'پخش آماده نیست. دوباره روشن کن.';
- });
-}
-tvPower.addEventListener('click',()=>{
- if(tvPowered||tvRequested){
-  tvAllowed=false;try{localStorage.setItem(tvStorage,'off');}catch{}
-  stopTv();tvMsg.textContent='';
- }else{
-  tvAllowed=true;try{localStorage.setItem(tvStorage,'on');}catch{}
-  tvVisible=true;tvPlay();
- }
-});
-tvVideo.addEventListener('error',()=>{stopTv();tvMsg.textContent='ویدیو فعلاً در دسترس نیست.';});
-new IntersectionObserver(es=>{
- const was=tvVisible;tvVisible=es[0].isIntersecting;
- if(tvEntered&&!tvVisible)stopTv();
- else if(tvEntered&&tvVisible&&!was)tvPlay();
-},{threshold:.08}).observe($('.bwalk-stage'));
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden)stopTv();else tvPlay();
-});
 let canTalk=true,player=null;
-function stopVoice(){if(player){player.pause();player=null;}motion.voice(null,'');tvVideo.volume=1;}
+function stopVoice(){if(player){player.pause();player=null;}motion.voice(null,'');}
 function readSilvana(key){
  stopVoice();if(!canTalk)return;
- const clip=new Audio('/silvana-guide-'+key+'.mp3?v=1');player=clip;motion.voice(clip,key);tvVideo.volume=.12;
- clip.addEventListener('ended',()=>{if(player===clip)stopVoice();},{once:true});
- clip.play().catch(()=>{if(player===clip)stopVoice();});
+ const clip=new Audio('/silvana-guide-'+key+'.mp3?v=1');player=clip;motion.voice(clip,key);
+ clip.play().catch(()=>{if(player===clip){player=null;motion.voice(null,'');}});
 }
 function say(key,message){reply.textContent=message;readSilvana(key);}
 function showSilvana(from){
@@ -192,9 +147,9 @@ function refreshCatalog(){
  }));catalog.hidden=false;
 }
 function ready(){
- $('#bwalk-cover').hidden=true;$('#bwalk-hud').hidden=false;controls.hidden=false;
+ street.classList.add('street-inside');streetBack.hidden=false;canvas.tabIndex=0;$('#bwalk-cover').hidden=true;$('#bwalk-hud').hidden=false;controls.hidden=false;
  guide.hidden=fallback;launcher.hidden=false;$('#bwalk-camera-dock').hidden=false;$('#bwalk-alt').hidden=fallback;controls.querySelectorAll('[data-spatial]').forEach(b=>b.hidden=fallback);
- tvCorner.hidden=false;tvUI();walk?.tvFrames(tvInFrame);refreshCatalog();selectStation(current);
+ refreshCatalog();selectStation(current);
 }
 function lowMode(){
  fallback=true;motion.detail(false);hover(null);canvas.hidden=true;poster.hidden=false;ready();
@@ -204,15 +159,15 @@ function lowMode(){
 }
 async function enter(){
  $('#shelf-walk').scrollIntoView();
- if(walk&&!fallback){canvas.focus({preventScroll:true});walk.draw();return;}
- if(fallback){controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});return;}
+ if(walk&&!fallback){ready();canvas.focus({preventScroll:true});walk.draw();return;}
+ if(fallback){ready();controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});return;}
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=tv-corner-1'),
+   import('./bargchen-floor.js?v=street-1'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
-  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model'),tvVideo});
+  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model')});
   walk.setProducts(bridge().products());canvas.hidden=false;poster.hidden=true;ready();walk.draw();canvas.focus({preventScroll:true});
   status('روی مدل کالا بزن، یا از گزینهٔ «نمایش روی قفسه» مستقیم کنارش برو.');
  }catch{lowMode();}
@@ -221,15 +176,22 @@ async function enter(){
 async function openDoor(ev){
  if(ev.currentTarget.tagName==='A' && (ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey))return;
  ev.preventDefault();if(opening||loading)return;
- const trigger=$('#bwalk-hero-cta');opening=true;tvEntered=true;tvVisible=true;tvCorner.hidden=false;tvPlay();trigger.classList.add('bwalk-opening');
+ const trigger=$('#bwalk-hero-cta');opening=true;trigger.classList.add('bwalk-opening');
  try{
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
    await new Promise(resolve=>setTimeout(resolve,695));
   await enter();
  }finally{trigger.classList.remove('bwalk-opening');opening=false;}
 }
-$('#bwalk-hero-cta')?.addEventListener('click',openDoor);
-$('#bwalk-side-entry')?.addEventListener('click',openDoor);
+streetEntrance.addEventListener('click',openDoor);
+streetBack.addEventListener('click',()=>{
+ if(!panel.hidden)hideSilvana();
+ street.classList.remove('street-inside');streetBack.hidden=true;canvas.tabIndex=-1;
+ $('#bwalk-cover').hidden=false;$('#bwalk-hud').hidden=true;controls.hidden=true;guide.hidden=true;catalog.hidden=true;
+ launcher.hidden=true;$('#bwalk-camera-dock').hidden=true;
+ current='entrance';selectStation(current);status('');
+ streetEntrance.focus({preventScroll:true});street.scrollIntoView({block:'start'});
+});
 let held=null;
 function stopHold(){if(!held)return;clearTimeout(held.to);clearInterval(held.int);held=null;}
 controls.addEventListener('pointerdown',ev=>{

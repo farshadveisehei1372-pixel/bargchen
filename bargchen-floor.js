@@ -1,7 +1,7 @@
 import * as T from './bargchen-three-0.169.0.min.js';
 import {createSilvana} from './silvana-character-3d.js?v=studio-1';
 
-export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{},tvVideo=null}){
+export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{}}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.45));
  renderer.outputColorSpace=T.SRGBColorSpace;
@@ -300,39 +300,6 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  contact(counter,-.265,.016,-.47,.65,.42);
  const deskBadge=new T.Group();deskBadge.position.set(-.265,1.880,-.49);counter.add(deskBadge);
  rounded(deskBadge,deep,0,0,0,.45,.16,.03,.021);sign(deskBadge,'سیلوانا','',.40,.135,0,0,.017,'#193d30','#fff0c8');
- // A small 16:9 boutique information television mounted on a slim freestanding MDF pillar.
- const tvX=-4.40,tvZ=3.82;const tv=new T.Group();tv.position.set(tvX,0,tvZ);tv.rotation.y=.35;room.add(tv);
- const tvCase=pigment('#252b2b',.47,.27),tvBezel=pigment('#171c1c',.68),tvGlass=new T.MeshBasicMaterial({color:'#102326',toneMapped:false});
-
- const tvTexture=tvVideo?new T.VideoTexture(tvVideo):null;if(tvTexture)tvTexture.colorSpace=T.SRGBColorSpace;
- rounded(tv,mdfInset,0,.065,0,.77,.13,.47,.045);
- rounded(tv,mdf,0,.68,-.06,.22,1.29,.19,.035);
- rounded(tv,tvCase,0,1.49,0,1.33,.79,.114,.044);
- rounded(tv,tvBezel,0,1.502,.060,1.28,.738,.018,.036);
- make(tv,new T.PlaneGeometry(1.218,.685),tvGlass,0,1.506,.073);
- box(tv,ledGold,.553,1.13,.073,.018,.009,.006);
- sign(tv,'تلویزیون سالن','BARGCHEN TV',.63,.163,0,.99,.049,'#283e36','#f6e2bb');
- contact(tv,0,.019,.02,1.29,.83);
- let tvLit=false,tvPumping=false,tvLast=0;
- function setTVPower(on){
-  tvLit=on;
-  if(!on){tvGlass.map=null;tvGlass.color.set('#102326');tvGlass.needsUpdate=true;}
-  tick();
- }
- function tvFrames(active){
-  if(tvPumping||!tvTexture||!active()||tvVideo.paused)return;
-  const enqueue=cb=>tvVideo.requestVideoFrameCallback?tvVideo.requestVideoFrameCallback(cb):requestAnimationFrame(cb);
-  const next=now=>{
-   if(!active()||tvVideo.paused){tvPumping=false;return;}
-   if(tvLit&&tvVideo.readyState>=2&&now-tvLast>76){
-    tvLast=now;
-    if(tvGlass.map!==tvTexture){tvGlass.map=tvTexture;tvGlass.color.set('#ffffff');tvGlass.needsUpdate=true;}
-    tick();
-   }
-   enqueue(next);
-  };
-  tvPumping=true;enqueue(next);
- }
  // Small islands, each with a bench and a backlit wayfinding marker, break up the wider floor.
  for(const a of [.51,2.25,4.61]){
   const island=new T.Group(),[ix,iz]=rad(a,5.25);island.position.set(ix,0,iz);island.rotation.y=-a;room.add(island);
@@ -626,5 +593,5 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  canvas.addEventListener('pointerleave',()=>{if(!down){hoverId=null;hover(null);canvas.style.cursor='';}});
  canvas.addEventListener('pointercancel',()=>{down=null;});
  if(motion)motion.onScene((t,voice,blink,still)=>{actor.pose(t,voice,blink,{still});tick();});
- station('entrance');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick,tvFrames,setTVPower};
+ station('entrance');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick};
 }
