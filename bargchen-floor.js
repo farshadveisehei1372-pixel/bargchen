@@ -1,6 +1,6 @@
 import * as T from './bargchen-three-0.169.0.min.js';
 
-export function initWalk(canvas,{pick,location,availability,hover=()=>{},concierge=()=>{}}){
+export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{}}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.45));
  renderer.outputColorSpace=T.SRGBColorSpace;
@@ -288,7 +288,12 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},concier
  }
  
  batch(room,new Set([host,conciergeTarget]));
- new T.TextureLoader().load('/silvana-concierge.webp?v=1',tex=>{tex.colorSpace=T.SRGBColorSpace;avatarMat.map=tex;avatarMat.needsUpdate=true;host.visible=true;tick();});
+ if(motion){motion.ready.then(surface=>{
+   const tex=new T.CanvasTexture(surface);tex.colorSpace=T.SRGBColorSpace;
+   tex.generateMipmaps=false;tex.minFilter=T.LinearFilter;
+   avatarMat.map=tex;avatarMat.needsUpdate=true;host.visible=true;
+   motion.onScene(()=>{tex.needsUpdate=true;tick();});tick();
+ });}else new T.TextureLoader().load('/silvana-concierge.webp?v=1',tex=>{tex.colorSpace=T.SRGBColorSpace;avatarMat.map=tex;avatarMat.needsUpdate=true;host.visible=true;tick();});
  
  const hemi=new T.HemisphereLight('#f0eadc','#8c7764',1.62);scene.add(hemi);
  const sun=new T.DirectionalLight('#fff2df',2.04);sun.position.set(-4.2,4.25,4.6);scene.add(sun);
@@ -468,7 +473,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},concier
  const stops={entrance:{pose:[0,10.04,1.98,0,-.041,60],label:'نمای کامل سالن'},
   panorama:{pose:[0,8.38,3.98,0,-.285,70],label:'پانوراما از بالا'},
   table:{pose:[.08,3.70,1.45,0,-.18,49],label:'میز تجربه'},
-  concierge:{pose:[...rad(deskAngle,6.53),1.56,-deskAngle,-.04,48],label:'میز سیلوانا'},
+  concierge:{pose:[...rad(deskAngle,7.46),1.48,-deskAngle,-.038,44],label:'میز سیلوانا'},
   left:{bay:1,tier:1,label:'خانه و دکور'},rear:{bay:0,tier:1,label:'دیجیتال'},
   right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},
   lifestyle:{bay:12,tier:1,label:'سبک زندگی'},featured:{bay:10,tier:1,label:'منتخب بارچین'},
@@ -489,10 +494,18 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},concier
  function render(){frame=0;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   if(w!==w0||h!==h0){renderer.setSize(w,h,false);w0=w;h0=h;}
   camera.aspect=w/h;camera.fov=zoom+(w<h?13:0);camera.updateProjectionMatrix();
-  camera.position.set(x,y,z);camera.rotation.set(pitch,yaw,0,'YXZ');renderer.render(scene,camera);
+  camera.position.set(x,y,z);camera.rotation.set(pitch,yaw,0,'YXZ');
+  if(motion){
+   const dx=cx-x,dz=cz-z,distance=Math.hypot(dx,dz);
+   const facing=distance>0?(dx*-Math.sin(yaw)+dz*-Math.cos(yaw))/distance:0;
+   const box=canvas.getBoundingClientRect();
+   motion.detail(distance<6.7&&facing>.53&&box.bottom>0&&box.top<window.innerHeight);
+  }
+  renderer.render(scene,camera);
  }
  function tick(){if(!frame)frame=requestAnimationFrame(render);}
  const resize=new ResizeObserver(tick);resize.observe(canvas);
+ const vis=new IntersectionObserver(tick,{threshold:[0,.05]});vis.observe(canvas);
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();availability('نمای زنده قطع شد. می‌تونی به حالت سبک برگردی.',true);});
  canvas.addEventListener('webglcontextrestored',tick);
  function move(dir,amount=1){

@@ -1,3 +1,4 @@
+import {makeSilvanaMotion} from './silvana-motion.js?v=2';
 const $=q=>document.querySelector(q);
 let walk=null,loading=false,opening=false,fallback=false,current='entrance';
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
@@ -11,21 +12,22 @@ const byModel={headphones:'rear',speaker:'rear',bag:'right',glasses:'right',bang
 const cameraByBay=['rear','left','right','featured','decor','lifestyle','rear'];
 const panel=$('#silvana-panel'), launcher=$('#silvana-launch'), reply=$('#silvana-reply'), results=$('#silvana-result'),
  audioPref=$('#silvana-audio');
+const motion=makeSilvanaMotion($('#silvana-portrait-motion'));
 let canTalk=true,player=null;
-function stopVoice(){if(player){player.pause();player=null;}}
+function stopVoice(){if(player){player.pause();player=null;}motion.voice(null,'');}
 function readSilvana(key){
  stopVoice();if(!canTalk)return;
- const clip=new Audio('/silvana-guide-'+key+'.mp3?v=1');player=clip;
- clip.play().catch(()=>{if(player===clip)player=null;});
+ const clip=new Audio('/silvana-guide-'+key+'.mp3?v=1');player=clip;motion.voice(clip,key);
+ clip.play().catch(()=>{if(player===clip){player=null;motion.voice(null,'');}});
 }
 function say(key,message){reply.textContent=message;readSilvana(key);}
 function showSilvana(from){
  if(!panel.hidden){if(from==='launcher'){hideSilvana();return;}panel.scrollIntoView({block:'nearest'});return;}
- panel.hidden=false;launcher.setAttribute('aria-expanded','true');
+ panel.hidden=false;motion.portrait(true);launcher.setAttribute('aria-expanded','true');
  say('hello','سلام! من سیلوانا هستم. اسم کالا رو بگو یا یکی از بخش‌های سالن رو انتخاب کن.');
  panel.scrollIntoView({block:'nearest'});$('#silvana-close').focus({preventScroll:true});
 }
-function hideSilvana(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');stopVoice();launcher.focus({preventScroll:true});}
+function hideSilvana(){panel.hidden=true;motion.portrait(false);launcher.setAttribute('aria-expanded','false');stopVoice();launcher.focus({preventScroll:true});}
 launcher.addEventListener('click',()=>showSilvana('launcher'));
 $('#silvana-close').addEventListener('click',hideSilvana);
 panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hideSilvana();}});
@@ -90,7 +92,7 @@ bayMap.replaceChildren(...Array.from({length:18},(_,i)=>{
 }));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src='/bargchen-gallery-'+n+'.webp?v=silvana-1';}
+function preview(n){poster.src=n==='concierge'?'/bargchen-gallery-concierge-live.webp?v=2':'/bargchen-gallery-'+n+'.webp?v=silvana-1';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
@@ -129,7 +131,7 @@ function ready(){
  refreshCatalog();selectStation(current);
 }
 function lowMode(){
- fallback=true;hover(null);canvas.hidden=true;poster.hidden=false;ready();
+ fallback=true;motion.detail(false);hover(null);canvas.hidden=true;poster.hidden=false;ready();
  $('#bwalk-help').textContent='با دکمه‌های بخش‌های سالن بین ۱۲ نمای ثابت برو؛ جزئیات و قیمت کالاها در فهرست زیره.';
  status('نمای زنده در این مرورگر در دسترس نیست؛ می‌تونی نمای بخش‌ها و قفسهٔ بالا رو عوض کنی و کالا انتخاب کنی.');
  controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});
@@ -141,10 +143,10 @@ async function enter(){
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=silvana-1'),
+   import('./bargchen-floor.js?v=silvana-live-2'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
-  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,concierge:()=>showSilvana('model')});
+  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model')});
   walk.setProducts(bridge().products());canvas.hidden=false;poster.hidden=true;ready();walk.draw();canvas.focus({preventScroll:true});
   status('روی مدل کالا بزن، یا از گزینهٔ «نمایش روی قفسه» مستقیم کنارش برو.');
  }catch{lowMode();}
