@@ -15,7 +15,7 @@ bayMap.replaceChildren(...Array.from({length:14},(_,i)=>{
 }));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src='/bargchen-portal-'+n+'.webp';}
+function preview(n){poster.src='/bargchen-portal-'+n+'.webp?v=portal-6';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
