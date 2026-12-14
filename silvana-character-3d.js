@@ -59,18 +59,18 @@ function panel3(parent,verts,mat){
  const idx=T.ShapeUtils.triangulateShape(verts.map(([x,y])=>new T.Vector2(x,y)),[]).flat();g.setIndex(idx);g.computeVertexNormals();return mesh(parent,g,mat);
 }
 const headR=[
- [0,.001,.005,.028],[.015,.031,.040,.026],[.036,.051,.056,.021],[.068,.064,.068,.015],
- [.102,.072,.077,.010],[.139,.080,.086,.005],[.176,.082,.089,0],
+ [0,.001,.005,.028],[.015,.036,.042,.022],[.036,.054,.058,.020],[.068,.067,.071,.015],
+ [.102,.076,.078,.009],[.139,.082,.087,.004],[.176,.083,.088,0],
  [.210,.080,.088,-.003],[.238,.073,.080,-.006],[.266,.048,.060,-.008],[.280,.001,.005,-.009]
 ];
 function facePoint(a,h){
  const [y,rx,rz,zc]=at(headR,h),c=Math.cos(a),x=Math.sin(a)*rx;
  let z=zc+c*rz;
  if(c>0){
-  z+=c**2*(.009*bell(Math.abs(x)-.049,y-.135,.025,.037)+
-   .014*bell(x,y-.067,.039,.037)+.011*bell(x,y-.106,.034,.024)
+  z+=c**2*(.015*bell(Math.abs(x)-.048,y-.126,.025,.040)+
+   .010*bell(x,y-.064,.040,.036)+.011*bell(x,y-.106,.034,.024)
    -.006*bell(Math.abs(x)-.037,y-.172,.020,.023)+
-   .010*bell(x,y-.154,.013,.043)+.022*bell(x,y-.133,.016,.018)+.007*bell(x,y-.117,.013,.010));
+   .008*bell(x,y-.155,.016,.040)+.017*bell(x,y-.135,.017,.021)+.007*bell(x,y-.117,.013,.010));
  }
  return [x,y,z];
 }
@@ -86,7 +86,7 @@ const swept=(a,v)=>{
  const front=Math.max(0,Math.cos(a)), side=Math.sin(a);
  const cutoff=.214+.094*front**4+.025*side*front;
  const angle=.07+(cutoff-.07)*v; // theta directly spans the crown to the hairline below.
- const f=.23+(1-front)**.73*1.41+.30*Math.max(0,side)*front;
+ const f=.31+(1-front)**.73*1.41+.32*side*front;
  const polar=.037+(1.01+f-.037-.35*front**2)*v,rx=.098+.004*v,rz=.108+.004*v;
  const taper=1-.065*Math.sin(a*2-.5)*v;
  const x=Math.sin(a)*Math.sin(polar)*rx*taper - .006*(1-v);
@@ -107,7 +107,7 @@ export function createSilvana(){
  const jacket=palette('#204936',.84,0,{side:T.DoubleSide}),lapel=palette('#2f5246',.81,0,{side:T.DoubleSide}),
   edge=palette('#426151',.85),seam=palette('#173329',.90),cloth=palette('#283934',.89,0,{side:T.DoubleSide}),
   chiffon=palette('#ece0c8',.8,0,{side:T.DoubleSide}),gold=palette('#c9a369',.39,.42),darkGold=palette('#6f5234',.43,.3),
-  skin=palette('#cea184',.81,0,{side:T.DoubleSide}),ear=palette('#bf886d',.87),innerEar=palette('#a46459',.87),
+  skin=palette('#d9a287',.78,0,{side:T.DoubleSide}),ear=palette('#cea085',.84),innerEar=palette('#bb8474',.87),
   nail=palette('#e4b7a3',.52),shoes=palette('#222826',.39),sole=palette('#30312a',.91);
  const clothColor=new T.Color('#204936');
  // Fine warp and weft are painted into the WebGL material rather than loaded from a remote service.
@@ -170,12 +170,12 @@ export function createSilvana(){
   ell(body,shoes,hip,.064,.044,.048,.040,.099);ell(body,shoes,hip,.081,-.022,.038,.043,.052);
   curve(body,[[hip-.038,.067,.067],[hip-.030,.065,.114],[hip,.061,.132],[hip+.029,.065,.114],[hip+.038,.067,.067]],.0013,sole,5);
  }
- const head=new T.Group();head.name='Face, jewelry, and layered hair';head.position.set(0,1.472,.010);body.add(head);
- const skinBase=new T.Color('#d5a78c'),rose=new T.Color('#c07868'),skinShade=new T.Color('#b98772');
- const headMat=palette('#ffffff',.72,0,{vertexColors:true,side:T.DoubleSide});
+ const head=new T.Group();head.name='Face, jewelry, and layered hair';head.position.set(0,1.476,.010);head.scale.set(1.055,.955,1.012);body.add(head);
+ const skinBase=new T.Color('#dfaa8d'),rose=new T.Color('#d78b81'),skinShade=new T.Color('#ca9683'),creamSkin=new T.Color('#e9b69a');
+ const headMat=new T.MeshPhysicalMaterial({color:'#fff8f1',roughness:.79,specularIntensity:.21,vertexColors:true,side:T.DoubleSide});
  mesh(head,surface(58,72,(u,v)=>facePoint((u+.5)*TAU,v),(u,v,[x,y,z])=>{
-  const c=Math.max(0,Math.cos((u+.5)*TAU)),blush=.39*bell(Math.abs(x)-.055,y-.126,.023,.025)*c+.12*bell(x,y-.134,.018,.020)*c;
-  return skinBase.clone().lerp(skinShade,.17*(1-c)+.10*bell(Math.abs(x)-.047,y-.181,.028,.021)*c).lerp(rose,blush);
+  const c=Math.max(0,Math.cos((u+.5)*TAU)),blush=.63*bell(Math.abs(x)-.055,y-.120,.022,.023)*c+.10*bell(x,y-.134,.018,.020)*c;
+  return skinBase.clone().lerp(skinShade,.12*(1-c)+.16*bell(Math.abs(x)-.049,y-.184,.029,.017)*c).lerp(creamSkin,.24*bell(x,y-.163,.048,.095)*c).lerp(rose,blush);
  }),headMat);
  for(const side of [-1,1]){
   const outer=ell(head,ear,side*.076,.120,-.002,.015,.034,.016);
@@ -193,7 +193,7 @@ export function createSilvana(){
   const band=(.08+.20*Math.sin(u*11+v*.9)**2+.09*Math.sin(u*107+v*1.4)**2)*(1-.45*v);
   return hairBase.clone().lerp(auburn,band);
  });mesh(head,hairShell,hairShade);
- const hairRamps=['#3c2b21','#594133','#32241a','#30221d','#624532'].map(c=>palette(c,.60));
+ const hairRamps=['#382821','#50392d','#34251c','#34251f','#573c2b'].map(c=>palette(c,.60));
  const strands=new Map();
  function addStrand(points,r,mt){
   const cc=new T.CatmullRomCurve3(points.map(v=>vector(...v)));
@@ -203,11 +203,11 @@ export function createSilvana(){
  for(let j=0;j<76;j++){
   const angle=j/76*TAU;const pts=[];
   for(let k=0;k<=7;k++){
-   let v=.18+k*.113;const XYZ=swept(angle+(.11-.21*v)*Math.sin(angle)+.035*Math.sin(j*25+k/7*PI),v);
+   let v=.18+k*.113;const XYZ=swept(angle+(.11-.21*v)*Math.sin(angle)+.032*Math.sin(j*25+k/7*PI)+.030*v*Math.sin(angle*2),v);
    XYZ[0]*=1.008;XYZ[2]+=.0009*Math.cos(angle);XYZ[1]+=.0009;
    pts.push(XYZ);
   }
-  addStrand(pts,.00067+(j%5)*.00008,hairRamps[j%hairRamps.length]);
+  addStrand(pts,.00058+(j%5)*.000045,hairRamps[j%hairRamps.length]);
  }
  // A side-swept crest and the lower waves are closed 3D forms, not layers of flat cards.
  for(const side of [-1,1]){
@@ -231,57 +231,54 @@ export function createSilvana(){
   G.setAttribute('normal',new T.Float32BufferAttribute(mergedNormals,3));G.setIndex(mergedIdx);mesh(head,G,mt);
  }
  const eyes=[];
- const ivory=palette('#e9ded8',.48),iris=palette('#705032',.54),iris2=palette('#947850',.53),
-  irisRing=palette('#412a21',.49),pupil=palette('#231b1c',.41),lid=palette('#6c493a',.89),brow=palette('#4a3027',.90),
-  eyelid=palette('#c49079',.82),catchlight=new T.MeshBasicMaterial({color:'#fff8e4'});
+ const ivory=palette('#e7d8d1',.58),iris=palette('#795738',.55),iris2=palette('#9b804a',.51),
+  irisRing=palette('#533829',.49),pupil=palette('#221b19',.45),lid=palette('#855748',.89),brow=palette('#65463a',.91),
+  eyelid=palette('#d2a08c',.85),catchlight=new T.MeshBasicMaterial({color:'#fff8e4'});
  for(const side of [-1,1]){
-  const eyex=side*.0345,y=.172,z=faceDepth(eyex,y);
-  const eye=new T.Group();eye.position.set(eyex,y,z+.0053);eye.rotation.y=side*.265;head.add(eye);eyes.push(eye);
+  const eyex=side*.0355,y=.174,z=faceDepth(eyex,y);
+  const eye=new T.Group();eye.position.set(eyex,y,z+.0053);eye.rotation.y=side*.265;head.add(eye);eyes.push(eye);eye.scale.x=1.075;
   const shape=new T.Shape();shape.moveTo(-.016,0);shape.quadraticCurveTo(-.005,.0085,.004,.0065);
   shape.quadraticCurveTo(.011,.005,.016,0);shape.quadraticCurveTo(.005,-.009,-.007,-.0047);shape.quadraticCurveTo(-.012,-.003,-.016,0);
   mesh(eye,new T.ExtrudeGeometry(shape,{depth:.0025,bevelEnabled:true,bevelSize:.0009,bevelThickness:.001,bevelSegments:2,steps:1,curveSegments:12}),ivory,0,0,0);
-  ell(eye,irisRing,0,.0001,.004,.0066,.0062,.0027,small);
-  ell(eye,iris,0,.0001,.0058,.00565,.0055,.0018,small);
-  ell(eye,iris2,0,.0001,.007,.0047,.0049,.0013,small);
-  ell(eye,pupil,0,.0004,.0078,.0027,.003,.0013,small);
-  ell(eye,catchlight,-.00165,.0025,.009,.00127,.00133,.00045,small);
+  ell(eye,irisRing,-.00075,.00035,.004,.00735,.00645,.0022,small);
+  ell(eye,iris,-.00075,.00035,.0054,.00645,.00570,.00175,small);
+  ell(eye,iris2,-.00075,.00035,.0068,.0050,.0050,.00115,small);
+  ell(eye,pupil,-.00075,.00062,.0078,.0032,.00355,.00105,small);
+  ell(eye,catchlight,-.00240,.00258,.0089,.00103,.00112,.00040,small);
   ell(eye,catchlight,.0028,-.0021,.0088,.00054,.00053,.00022,small);
   curve(eye,[[-.017,-.001,.001],[-.009,.0054,.004],[0,.0073,.005],[.009,.0054,.004],[.017,-.001,.001]],.0013,lid,6,16);
   curve(eye,[[-.015,-.001,.002],[-.007,-.0047,.003],[.004,-.0051,.003],[.013,-.0027,.001]],.0011,eyelid,6,16);
-  const eb=[[-.016,.016],[-.009,.0205],[.002,.0215],[.012,.020],[.018,.017]];
+  const eb=[[-.017,.015],[-.010,.0186],[.001,.020],[.012,.018],[.018,.0155]];
   curve(head,eb.map(([xpos,yy])=>[eyex+xpos,y+yy,faceDepth(eyex+xpos,y+yy)+.0016]),.0020,brow,7,18);
   for(let j=0;j<9;j++){
    const px=eyex-.014+.0031*j,py=y+.0185+.0027*Math.sin(PI*j/9);
    curve(head,[[px,py-.0013,faceDepth(px,py)+.0016],[px+.0028,py+.0014,faceDepth(px+.0028,py)+.0018]],.00039,brow,3,2);
   }
  }
- const nostril=palette('#885349',.89),lipsTop=palette('#a44949',.76,0,{side:T.DoubleSide}),
-  lipsLower=palette('#c66f6e',.64,0,{side:T.DoubleSide}),mouthDark=palette('#4b262a',.90),
-  enamel=palette('#ede0d1',.59),lipLine=palette('#925b50',.78);
+ const nostril=palette('#a26d61',.92),lipsTop=palette('#b86463',.68,0,{side:T.DoubleSide}),
+  lipsLower=palette('#cd7e77',.58,0,{side:T.DoubleSide}),mouthDark=palette('#784444',.91),
+  enamel=palette('#efe1d7',.62);
  for(const side of [-1,1]){
   const x=side*.012,y=.120;
-  ell(head,nostril,x,y,faceDepth(x,y)-.0007,.0053,.0019,.0023,small).rotation.z=side*.22;
+  ell(head,nostril,x,y,faceDepth(x,y)-.0008,.0036,.00125,.00145,small).rotation.z=side*.22;
  }
- const yM=.088,zM=faceDepth(0,yM)+.004;
+ const yM=.089,zM=faceDepth(0,yM)+.003;
  const mouth=new T.Group();mouth.position.set(0,yM,zM);head.add(mouth);
- const makeLip=(isTop)=>{
-  const points=[[-.022,0],[-.015,.003],[ -.006,.0037],[0,.0027],[.007,.0037],[.014,.003],[.022,0]];
-  return mesh(mouth,surface(12,40,(u,v)=>{
-   const x=(u-.5)*.044,wave=Math.sin(PI*u)**.77;
-   const arch=bell(x-.006,0,.0048,1)+bell(x+.006,0,.0048,1);
-   const inner=(.0009+.00235*wave)*sign(isTop?1:-1);
-   const outside=isTop?(.0048+.00235*arch)*wave:-.0065*wave;
-   const y=inner*(1-v)+outside*v+(1-wave)*.002;
-   return [x,y,faceDepth(x,yM+y)-zM+.0056+.0039*wave*Math.sin(PI*v)];
+ const lipProfile=(x)=>.0059*(Math.abs(x)/.0245)**2.1-.00065*bell(x,0,.010,1);
+ const makeLip=(isTop)=>mesh(mouth,surface(14,48,(u,v)=>{
+   const x=(u-.5)*.049,w=Math.sin(PI*u)**.91;
+   const arch=bell(x-.0062,0,.0048,1)+bell(x+.0062,0,.0048,1);
+   const inner=(isTop?.00042:-.00053)*w;
+   const outer=isTop?(.0033+.0021*arch)*w:-.0057*w;
+   const y=lipProfile(x)+inner*(1-v)+outer*v;
+   return [x,y,faceDepth(x,yM+y)-zM+.0024+.0044*w*Math.sin(PI*(v*.90+.10))];
   }),isTop?lipsTop:lipsLower);
- };
  const upperLip=makeLip(true),lowerLip=makeLip(false);
- const inner=ell(mouth,mouthDark,0,-.001,-.0002,.0168,.0018,.0045,small);
- const teeth=ell(mouth,enamel,0,.0004,.0020,.014,.00135,.0033,small);
- for(const side of [-1,1]){
-  const x=.021*side;
-  ell(mouth,lipLine,x,.0003,faceDepth(x,yM)-zM+.0038,.0018,.0012,.0014,small);
- }
+ const inner=mesh(mouth,surface(10,44,(u,v)=>{
+   const x=(u-.5)*.047,w=Math.sin(PI*u)**.82,y=lipProfile(x)+(v-.5)*.0042*w-.0005;
+   return [x,y,faceDepth(x,yM+y)-zM+.0031];
+ }),mouthDark);inner.material.side=T.DoubleSide;
+ const teeth=ell(mouth,enamel,0,.00035,.0027,.0132,.00137,.0017,small);
  let smile=0;
  function pose(time,voice=0,blink=0,{still=false}={}){
   const t=still?0:time,voiceAmt=still?0:normal(voice);
@@ -289,14 +286,14 @@ export function createSilvana(){
   smile=voiceAmt;
   body.rotation.y=still?0:n*.025;
   body.rotation.z=still?0:b*.007;
-  head.rotation.x=(still?0:Math.sin(t*1.55)*.018)+voiceAmt*.027;
+  head.rotation.x=-.028+(still?0:Math.sin(t*1.55)*.016)+voiceAmt*.018;
   head.rotation.y=(still?0:Math.sin(t*.89)*.047);
-  head.rotation.z=still?0:Math.sin(t*.96)*.020;
+  head.rotation.z=-.046+(still?0:Math.sin(t*.96)*.017);
   for(const eye of eyes)eye.scale.y=1-(still?0:blink)*.97;
   upperLip.position.y=smile*.0015;
   lowerLip.position.y=-smile*.0075;
-  inner.scale.y=.00155+smile*.0061;inner.position.y=-smile*.0024;
-  teeth.visible=smile>.32;
+  inner.scale.y=.70+smile*2.9;inner.position.y=-smile*.0015;
+  teeth.visible=smile>.43;
   armRigs[0].rotation.set(-.04,-.10,.15);
   armRigs[1].rotation.set(-.47-voiceAmt*.09, -.12, -.46+(still?0:Math.sin(t*1.1)*.025));
  }
@@ -312,12 +309,13 @@ export function mountSilvanaViewer(canvas){
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(42,1,.04,10);
  const actor=createSilvana();scene.add(actor.root);
- const ambient=new T.HemisphereLight('#fff0dd','#938985',1.45);scene.add(ambient);
- const key=new T.DirectionalLight('#fff2e4',2.45);key.position.set(-2.1,3.8,4);scene.add(key);
+ const ambient=new T.HemisphereLight('#fff5eb','#c4a99e',1.90);scene.add(ambient);
+ const key=new T.DirectionalLight('#fff3e7',1.64);key.position.set(-1.4,2.1,4);scene.add(key);
+ const soft=new T.DirectionalLight('#ffe9da',.84);soft.position.set(2.6,1.62,3.9);scene.add(soft);
  const fill=new T.DirectionalLight('#d8e6e1',1.4);fill.position.set(2,2,-3);scene.add(fill);
- let active=false,theta=.19,yaw=.19,elevation=.040,zoom=1.00,w=0,h=0,down=null;
+ let active=false,theta=.23,yaw=.23,elevation=.040,zoom=1.00,w=0,h=0,down=null;
  const orbit=(delta)=>{theta+=delta;canvas.dataset.azimuth=String(theta);if(active)draw(0,0,0,true);};
- const presets={front:.10,profile:PI*.5,back:PI};
+ const presets={front:.20,profile:PI*.5,back:PI};
  const go=(s)=>{if(Object.hasOwn(presets,s)){theta=presets[s];orbit(0);}};
  const hit=(e)=>{if(e.pointerType==='mouse'&&e.button!==0)return;down={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};
  canvas.addEventListener('pointerdown',hit);

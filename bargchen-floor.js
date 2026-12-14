@@ -1,5 +1,5 @@
 import * as T from './bargchen-three-0.169.0.min.js';
-import {createSilvana} from './silvana-character-3d.js?v=mesh-1';
+import {createSilvana} from './silvana-character-3d.js?v=warm-1';
 
 export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{}}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
