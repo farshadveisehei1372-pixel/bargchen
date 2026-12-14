@@ -5,7 +5,7 @@ const stations={entrance:'نمای کامل سالن',left:'خانه و دکور
 const fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2});
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src='/bargchen-rot-'+n+'.webp';}
+function preview(n){poster.src='/bargchen-natural-'+n+'.webp';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
@@ -54,7 +54,7 @@ async function enter(){
  if(fallback){controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});return;}
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
-  const {initWalk}=await import('./bargchen-floor.js?v=rotunda-3');
+  const {initWalk}=await import('./bargchen-floor.js?v=natural-4');
   walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover});
   walk.setProducts(bridge().products());canvas.hidden=false;poster.hidden=true;ready();walk.draw();canvas.focus({preventScroll:true});
   status('روی مدل کالا بزن، یا از گزینهٔ «نمایش روی قفسه» مستقیم کنارش برو.');
