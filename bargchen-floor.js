@@ -29,31 +29,88 @@ export function initWalk(canvas,{pick,location,availability}){
   const tx=textTexture(title,sub,brand?'#123e30':'#225344','#f9f4e3',brand);
   const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tx}));mesh.position.set(x,y,z);group.add(mesh);
  }
- // Room geometry. All dimensions use a single right-handed real 3D space.
+ // Architectural details share geometry and material batches to keep the hall responsive.
+ const tileJoint=mat('#bfb8a7'), oakLight=mat('#c5a274'), oakShade=mat('#826c54'), teal=mat('#2a5b4b'), ivory=mat('#f3e7d4');
+ const glass=mat('#587a6e',.38,.22), shadow=mat('#374136'), led=new T.MeshBasicMaterial({color:'#fff1d2'});
+ const stoneCanvas=document.createElement('canvas');stoneCanvas.width=stoneCanvas.height=384;
+ const stone=stoneCanvas.getContext('2d');stone.fillStyle='#ded1ba';stone.fillRect(0,0,384,384);
+ let seed=1687;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296;};
+ for(let i=0;i<1900;i++){const x=rand()*384,y=rand()*384,r=.45+rand()*1.7;
+  stone.fillStyle=['#a4665053','#fffaea99','#50605238','#9874494f'][i%4];
+  stone.beginPath();stone.ellipse(x,y,r,r*.44,rand()*3,0,Math.PI*2);stone.fill();}
+ const stoneTex=new T.CanvasTexture(stoneCanvas);stoneTex.colorSpace=T.SRGBColorSpace;
+ stoneTex.wrapS=stoneTex.wrapT=T.RepeatWrapping;stoneTex.repeat.set(10,14);stoneTex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ floor.map=stoneTex;
  box(staticRoom,floor,0,-.055,0,13,.1,18);
  box(staticRoom,wall,0,1.7,-8.6,13,3.55,.18);
  box(staticRoom,rear,-6.45,1.7,0,.18,3.55,17.4);box(staticRoom,rear,6.45,1.7,0,.18,3.55,17.4);
- box(staticRoom,wall,0,3.45,0,13,.12,18);box(staticRoom,wall,0,1.7,8.5,13,3.55,.18);
- for(let x=-6;x<=6;x+=1.2)box(staticRoom,mat('#beae94'),x,.002,0,.014,.005,16.9);
- for(let z=-8.4;z<8.5;z+=1.2)box(staticRoom,mat('#beae94'),0,.002,z,12.7,.005,.014);
- for(const x of [-4.7,0,4.7])for(const z of [-5.4,-1.2,3,7.2]){
-  box(staticRoom,dark,x,3.33,z,1.43,.09,.22);box(staticRoom,white,x,3.27,z,1.27,.045,.14);
+ box(staticRoom,ivory,0,3.45,0,13,.12,18);box(staticRoom,wall,0,1.7,8.5,13,3.55,.18);
+ for(let x=-6;x<=6;x+=1.2)box(staticRoom,tileJoint,x,.002,0,.014,.005,16.9);
+ for(let z=-8.4;z<8.5;z+=1.2)box(staticRoom,tileJoint,0,.002,z,12.7,.005,.014);
+ for(const side of [-1,1]){
+  box(staticRoom,green,side*6.31,.1,0,.15,.2,16.6);
+  box(staticRoom,oakShade,side*6.22,3.18,0,.19,.39,16.7);
+  box(staticRoom,led,side*6.11,3.03,0,.035,.035,16.6);
+  for(const z of [-5.3,-1.7,1.9,5.5])box(staticRoom,wood,side*6.23,1.62,z,.2,3.25,.25);
  }
- box(staticRoom,green,0,.013,1,2.1,.014,7.5);box(staticRoom,brass,-1.03,.024,1,.028,.012,7.45);box(staticRoom,brass,1.03,.024,1,.028,.012,7.45);
- for(const x of [-5.6,5.6]){box(staticRoom,brass,x,1.6,-8.47,.07,3.2,.09);box(staticRoom,wood,x,0.44,6.8,.72,.86,.72);}
- sign(staticRoom,'بارچین','سالن نمایش کالاها',0,2.94,-8.38,4.9,.87,true);
+ for(let z=-7.55;z<=7.8;z+=.52)box(staticRoom,wood,0,3.35,z,4.1,.10,.065);
+ for(const x of [-4.6,-1.95,1.95,4.6])for(const z of [-5.7,-1.65,2.4,6.45]){
+  box(staticRoom,dark,x,3.28,z,1.47,.085,.20);box(staticRoom,white,x,3.228,z,1.32,.031,.13);
+ }
+ box(staticRoom,green,0,.012,.4,2.04,.015,8.8);
+ for(const x of [-1.03,1.03])box(staticRoom,brass,x,.024,.4,.032,.011,8.8);
+ for(const z of [-3.6,-1.4,.8,3,4.6]){const marker=box(staticRoom,brass,0,.024,z,.27,.005,.27);marker.rotation.y=Math.PI/4;}
+ box(staticRoom,green,0,1.72,-8.46,12.45,3.30,.11);
+ for(let x=-6.1;x<6.2;x+=.19)box(staticRoom,oakShade,x,1.72,-8.375,.039,3.26,.051);
+ box(staticRoom,brass,0,3.105,-8.315,5.13,.55,.065);
+ sign(staticRoom,'بارچین','B A R G C H E N   •   S H O W R O O M',0,3.105,-8.274,5,.46,true);
+ for(const x of [-5.72,5.72]){box(staticRoom,brass,x,1.62,-8.30,.03,3.22,.04); box(staticRoom,led,x+.11,2.32,-8.28,.04,1.28,.048);}
+ // Concierge, display window frames and sculptural planters.
+ for(const side of [-1,1]){
+  const x=side*5.5;
+  box(staticRoom,glass,x,1.68,7.99,1.7,2.98,.055);
+  for(const offset of [-.88,0,.88])box(staticRoom,dark,x+offset,1.68,7.94,.044,3.04,.11);
+  for(const y of [.23,1.72,3.16])box(staticRoom,dark,x,y,7.94,1.8,.044,.11);
+ }
+ box(staticRoom,teal,4.95,.49,5.6,1.72,.92,.79); box(staticRoom,ivory,4.95,.98,5.6,1.83,.11,.90);
+ box(staticRoom,brass,4.95,.22,5.182,1.64,.032,.021);
+ for(let x=4.18;x<5.74;x+=.083)box(staticRoom,oakLight,x,.55,5.18,.024,.56,.035);
+ box(staticRoom,dark,5.25,1.04,5.68,.37,.09,.24); const deskPOS=box(staticRoom,dark,5.25,1.2,5.72,.31,.25,.04);deskPOS.rotation.x=-.19;
+ sign(staticRoom,'راهنمای خرید','BARGCHEN',4.95,.81,5.15,.84,.19);
+ const leafMats=[mat('#336a49'),mat('#5f8350'),mat('#426b3f')],leafGeo=new T.SphereGeometry(1,7,5);
+ const potGeo=new T.CylinderGeometry(.29,.22,.52,16);
+ for(const [x,z] of [[-5.67,6.28],[5.75,-7.72],[-5.77,-7.77],[5.8,3.82],[-4.8,-5.17],[4.8,-5.17]]){
+  const pot=new T.Mesh(potGeo,ivory);pot.position.set(x,.26,z);staticRoom.add(pot);
+  const soil=new T.Mesh(new T.CylinderGeometry(.26,.26,.025,12),shadow);soil.position.set(x,.526,z);staticRoom.add(soil);
+  for(let i=0;i<13;i++){const a=i*2.39,y=.69+(i%6)*.105,r=.15+(i%4)*.06;
+   const leaf=new T.Mesh(leafGeo,leafMats[i%3]);leaf.position.set(x+Math.cos(a)*r,y,z+Math.sin(a)*r);leaf.scale.set(.12,.28,.062);leaf.rotation.set(.43*Math.cos(a),a,.48*Math.sin(a));staticRoom.add(leaf);}
+ }
  const shelfPositions=[[0,-6.35,0],[-5.48,.65,Math.PI/2],[5.48,.65,-Math.PI/2],[-3.83,-6.35,0],[3.83,-6.35,0],[-5.48,-3.35,Math.PI/2],[5.48,-3.35,-Math.PI/2]];
+ const shelfTitles=[['منتخب بارچین','CURATED PICKS'],['خانه و دکور','HOME COLLECTION'],['دیجیتال','TECH COLLECTION'],['سبک زندگی','EVERYDAY EDIT'],['طرح‌های منتخب','DESIGN EDIT'],['خانه و دکور','LIVING EDIT'],['مد و اکسسوری','ACCESSORIES']];
  const shelves=shelfPositions.map(([x,z,a],i)=>{
   const g=new T.Group();g.position.set(x,0,z);g.rotation.y=a;staticRoom.add(g);
-  box(g,dark,0,1.29,-.39,3.22,2.53,.1);
-  box(g,dark,-1.6,1.31,0,.10,2.62,.92);box(g,dark,1.6,1.31,0,.10,2.62,.92);
+  box(g,oakShade,0,1.25,-.39,3.22,2.51,.1);
+  for(let s=-1.52;s<1.53;s+=.144)box(g,wood,s,1.34,-.325,.044,2.20,.033);
+  box(g,dark,-1.6,1.40,0,.10,2.79,.92);box(g,dark,1.6,1.40,0,.10,2.79,.92);
+  box(g,dark,0,.19,.385,3.28,.22,.18);box(g,brass,0,.114,.48,3.18,.035,.025);
   for(const y of [.29,.88,1.48,2.08,2.48]){
    box(g,wood,0,y,0,3.2,.075,.94);box(g,brass,0,y,.477,3.19,.038,.025);
+   if(y>.4){box(g,led,0,y-.046,.05,3.06,.02,.025);
+    for(const x of [-.93,0,.93]){box(g,green,x,y,.500,.23,.062,.025);box(g,ivory,x,y,.515,.18,.022,.003);}}
   }
-  box(g,green,0,2.51,.44,3.2,.15,.13);
-  sign(g,'قفسه '+(i+1).toLocaleString('fa-IR'),'',0,2.54,.525,1.42,.235);
+  box(g,green,0,2.625,.44,3.27,.33,.15);
+  sign(g,shelfTitles[i][0],shelfTitles[i][1],0,2.625,.521,1.55,.31);
   return g;
  });
+ // Meshes sharing a material in the static architecture render in one draw call.
+ staticRoom.updateMatrixWorld(true);
+ const batches=new Map();
+ staticRoom.traverse(o=>{if(o.isMesh&&(o.geometry===boxGeo||o.geometry===leafGeo)){const key=o.material.uuid+o.geometry.uuid;
+  if(!batches.has(key))batches.set(key,[]);batches.get(key).push(o);}});
+ for(const batch of batches.values()){if(batch.length<3)continue;
+  const mesh=new T.InstancedMesh(batch[0].geometry,batch[0].material,batch.length);
+  batch.forEach((o,i)=>mesh.setMatrixAt(i,o.matrixWorld));mesh.instanceMatrix.needsUpdate=true;
+  batch.forEach(o=>o.removeFromParent());staticRoom.add(mesh);}
  const hemi=new T.HemisphereLight('#fff8e9','#82735f',2.08);scene.add(hemi);
  const key=new T.DirectionalLight('#fff3dd',2.1);key.position.set(1,7,5);scene.add(key);
  const fill=new T.DirectionalLight('#d4edff',.78);fill.position.set(-5,3,-4);scene.add(fill);
@@ -62,7 +119,7 @@ export function initWalk(canvas,{pick,location,availability}){
  const labels={entrance:'ورودی',left:'قفسه‌های چپ',rear:'قفسه‌های روبه‌رو',right:'قفسه‌های راست'};
  function render(){
   frame=0;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  camera.aspect=w/h;camera.fov=w<h?72:60;
+  camera.aspect=w/h;camera.fov=w<h?69:55;
   camera.updateProjectionMatrix();renderer.setSize(w,h,false);
   camera.position.set(x,1.62,z);camera.rotation.set(pitch,yaw,0,'YXZ');renderer.render(scene,camera);
  }
@@ -124,17 +181,21 @@ export function initWalk(canvas,{pick,location,availability}){
  function setProducts(products){
   generation++;stock.clear();targets.length=0;textures.splice(0).forEach(t=>t.dispose());materials.splice(0).forEach(m=>m.dispose());
   const colors=['#217363','#7a5832','#636b8c','#844f5d','#2d658e','#527348'];
+  const faces=new Map();
+  const featured=[['headphones','bag','mug'],['lamp','clock','mug'],['speaker','headphones','clock'],['clock','mug','lamp'],['bag','bangle','glasses'],['lamp','mug','clock'],['glasses','bangle','bag']];
+  if(!products.length){tick();return;}
   const placements=[];
   for(const row of [1,0,2])for(let s=0;s<shelves.length;s++)for(let column=0;column<3;column++)placements.push([s,row,column]);
-  for(let i=0;i<Math.min(placements.length,products.length);i++){
-   const p=products[i],[s,row,col]=placements[i];const [sx,sz,theta]=shelfPositions[s];
-   const localX=(col-1)*.92, depth=.22, y=[.29,.88,1.48][row],h=.41+(i%3)*.035;
-   const c=colors[i%colors.length];const sides=mat(c,.62);
-   const texture=productTexture(p,c),face=new T.MeshBasicMaterial({map:texture});
-   materials.push(sides,face);
-   const mesh=new T.Mesh(boxGeo,[sides,sides,sides,sides,face,sides]);
-   mesh.position.set(sx+localX*Math.cos(theta)+depth*Math.sin(theta),y+.052+h/2,sz-localX*Math.sin(theta)+depth*Math.cos(theta));
-   mesh.rotation.y=theta;mesh.scale.set(.68,h,.34);mesh.userData.id=p.id;stock.add(mesh);targets.push(mesh);
+  for(let i=0;i<placements.length;i++){
+   const [s,row,col]=placements[i];const [sx,sz,theta]=shelfPositions[s];
+   const p=products.find(it=>it.model===featured[s][(col+row)%3])??products[i%products.length];
+   if(!faces.has(p.id)){const c=colors[products.indexOf(p)%colors.length],sides=mat(c,.62);
+    const face=new T.MeshBasicMaterial({map:productTexture(p,c)});
+    materials.push(sides,face);faces.set(p.id,[sides,sides,sides,sides,face,sides]);}
+   const localX=(col-1)*.92, depth=.235, y=[.29,.88,1.48][row],h=.34+((products.indexOf(p)+1)%4)*.043;
+   const mesh=new T.Mesh(boxGeo,faces.get(p.id));
+   mesh.position.set(sx+localX*Math.cos(theta)+depth*Math.sin(theta),y+.041+h/2,sz-localX*Math.sin(theta)+depth*Math.cos(theta));
+   mesh.rotation.y=theta;mesh.scale.set(.53+((row+i)%3)*.033,h,.32);mesh.userData.id=p.id;stock.add(mesh);targets.push(mesh);
   }
   tick();
  }
