@@ -1,14 +1,14 @@
 import * as T from './bargchen-three-0.169.0.min.js';
 
-export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
+export function initWalk(canvas,{pick,location,availability,hover=()=>{},concierge=()=>{}}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.45));
  renderer.outputColorSpace=T.SRGBColorSpace;
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
- const scene=new T.Scene();scene.background=new T.Color('#cbbfb1');scene.fog=new T.Fog('#cbbfb1',27,46);
- const camera=new T.PerspectiveCamera(63,1,.055,43);camera.rotation.order='YXZ';
+ const scene=new T.Scene();scene.background=new T.Color('#cbbfb1');scene.fog=new T.Fog('#cbbfb1',34,54);
+ const camera=new T.PerspectiveCamera(63,1,.055,52);camera.rotation.order='YXZ';
  const room=new T.Group(), inventory=new T.Group();scene.add(room,inventory);
- const PI=Math.PI,TAU=2*PI,R=9.6, N=14,STEP=TAU/N, tiers=[.28,1.06,1.84,2.62];
+ const PI=Math.PI,TAU=2*PI,R=12.38, N=18,STEP=TAU/N, tiers=[.28,1.06,1.84,2.62];
  const rad=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r];
  const pigment=(color,roughness=.66,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
  const glow=color=>new T.MeshBasicMaterial({color});
@@ -131,28 +131,28 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
  const floortx=new T.CanvasTexture(floorCanvas);floortx.colorSpace=T.SRGBColorSpace;
  floortx.wrapS=floortx.wrapT=T.RepeatWrapping;floortx.repeat.set(7,7);
  const terrazzo=pigment('#e0d6c6',.53);terrazzo.map=floortx;terrazzo.bumpMap=floortx;terrazzo.bumpScale=.013;
- make(room,new T.CircleGeometry(11.45,176),terrazzo,0,-.013,0).rotation.x=-PI/2;
- band(room,jadeInlay,6.35,1.23,.005);
- band(room,brass,5.73,.014,.011);band(room,brass,6.97,.016,.011);
- band(room,copper,9.37,.032,.011);
+ make(room,new T.CircleGeometry(14.20,176),terrazzo,0,-.013,0).rotation.x=-PI/2;
+ band(room,jadeInlay,8.58,1.40,.005);
+ band(room,brass,7.88,.014,.011);band(room,brass,9.28,.016,.011);
+ band(room,copper,12.13,.032,.011);
  band(room,brass,2.23,.035,.01);band(room,brass,3.54,.035,.01);
  for(let i=0;i<72;i++){
-  const a=i/72*TAU,[x,z]=rad(a,8.26);
+  const a=i/72*TAU,[x,z]=rad(a,10.96);
   const marker=box(room,i%6===0?ledGold:brass,x,.016,z,i%6===0?.12:.035,.008,.075);marker.rotation.y=-a;
  }
  const innerwall=new T.MeshStandardMaterial({color:'#ddd5c5',map:plaster,bumpMap:plaster,bumpScale:.02,roughness:.91,side:T.BackSide});
  const ceiling=new T.MeshStandardMaterial({color:'#dbd0c0',map:plaster,roughness:.9,side:T.DoubleSide});
- make(room,new T.CylinderGeometry(11.32,11.32,5.15,112,1,true),innerwall,0,2.52,0);
- make(room,new T.CircleGeometry(11.3,112),ceiling,0,5.07,0).rotation.x=PI/2;
- for(const [r,y,m,t] of [[10.85,4.91,oakShade,.056],[10.49,4.86,led,.020],[8.1,4.88,cream,.075],[7.95,4.83,led,.025],[4.48,4.92,cream,.125],[4.42,4.86,led,.023],[2.12,4.81,brass,.043],[2.03,4.75,led,.024]]){
+ make(room,new T.CylinderGeometry(14.05,14.05,5.15,112,1,true),innerwall,0,2.52,0);
+ make(room,new T.CircleGeometry(14.02,112),ceiling,0,5.07,0).rotation.x=PI/2;
+ for(const [r,y,m,t] of [[13.60,4.91,oakShade,.056],[13.21,4.86,led,.020],[10.52,4.88,cream,.075],[10.37,4.83,led,.025],[4.48,4.92,cream,.125],[4.42,4.86,led,.023],[2.12,4.81,brass,.043],[2.03,4.75,led,.024]]){
   crown(room,m,r,t,y);
  }
  for(let i=0;i<50;i++){
-  const a=i*TAU/50,[x,z]=rad(a,8.35);
-  const o=box(room,i%5===0?oakShade:oak,x,4.94,z,.105,.055,4.20);o.rotation.y=-a;
+  const a=i*TAU/50,[x,z]=rad(a,11.52);
+  const o=box(room,i%5===0?oakShade:oak,x,4.94,z,.105,.055,3.85);o.rotation.y=-a;
  }
  for(let i=0;i<28;i++){
-  const a=i*TAU/28,[x,z]=rad(a,8.1);disk(room,deep,x,4.66,z,.105,.23);disk(room,led,x,4.53,z,.078,.025);
+  const a=i*TAU/28,[x,z]=rad(a,10.51);disk(room,deep,x,4.66,z,.105,.23);disk(room,led,x,4.53,z,.078,.025);
  }
  // Low central display, so both the arc and the floor stay open for navigation.
  
@@ -246,7 +246,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
    box(g,cream,1.982,3.03,-.69,.041,1.23,.074);box(g,cream,-1.982,3.03,-.69,.041,1.23,.074);
    box(g,cream,0,4.11,-.66,.19,.075,.075);
   }
-  const [ax,az]=rad(a+STEP/2,10.43),arch=new T.Group();arch.position.set(ax,0,az);arch.rotation.y=-(a+STEP/2);room.add(arch);
+  const [ax,az]=rad(a+STEP/2,13.21),arch=new T.Group();arch.position.set(ax,0,az);arch.rotation.y=-(a+STEP/2);room.add(arch);
   box(arch,oakShade,0,2.15,0,.25,4.3,.46);box(arch,brass,0,2.32,.236,.05,3.42,.033);
   box(arch,led,0,2.26,.265,.022,2.43,.017);
  }
@@ -254,26 +254,53 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
  const leaves=[pigment('#526f3c'),pigment('#3e7145'),pigment('#74935a')];
  const plantGeo=new T.CylinderGeometry(.31,.22,.50,18),soilGeo=new T.CylinderGeometry(.278,.278,.023,18);
  for(const a of [.23,.23+PI/2,.23+PI,.23+3*PI/2]){
-  const [x,z]=rad(a,8.36);make(room,plantGeo,cream,x,.26,z);make(room,soilGeo,pebble,x,.515,z);
+  const [x,z]=rad(a,11.13);make(room,plantGeo,cream,x,.26,z);make(room,soilGeo,pebble,x,.515,z);
   for(let i=0;i<16;i++){const b=i*2.39,r=.13+(i%6)*.031;
    const o=ball(room,leaves[i%3],x+Math.cos(b)*r,.63+i*.041,z+Math.sin(b)*r,.076,.24,.036);o.rotation.set(.57*Math.sin(b),b,.61*Math.cos(b));}
  }
- const counter=new T.Group();const [cx,cz]=rad(-2.72,8.2);counter.position.set(cx,0,cz);counter.rotation.y=2.72;room.add(counter);
+ const counter=new T.Group();const deskAngle=-2.72;const [cx,cz]=rad(deskAngle,10.20);counter.position.set(cx,0,cz);counter.rotation.y=2.72;room.add(counter);
  rounded(counter,jade,0,.53,0,1.67,1.02,.52,.085);rounded(counter,cream,0,1.04,0,1.76,.10,.64,.04);
  for(let j=0;j<17;j++)box(counter,maple,-.74+j*.093,.48,.276,.022,.82,.022);
- sign(counter,'راهنمای خرید','INFORMATION',1.09,.21,0,.76,.304);box(counter,pebble,.46,1.15,.048,.29,.12,.17);
- batch(room);
+ sign(counter,'میز سیلوانا','SILVANA  /  CONCIERGE',1.37,.26,0,.71,.304);
+ box(counter,pebble,.52,1.13,.065,.37,.11,.21);
+ rounded(counter,deep,.53,1.28,-.056,.29,.20,.032,.019);
+ rounded(counter,led,.53,1.28,-.035,.25,.153,.008,.015);
+ box(counter,brass,0,.10,.291,1.46,.015,.017);
+ const conciergeTarget=make(counter,new T.BoxGeometry(1.82,1.68,.78),new T.MeshBasicMaterial({visible:false}),0,.99,-.036);
+ // Place the original cutout behind the counter, in world coordinates with a contact shadow.
+ const avatarMat=new T.MeshBasicMaterial({transparent:true,alphaTest:.16,side:T.DoubleSide});
+ const host=make(counter,new T.PlaneGeometry(.68,1.69),avatarMat,-.30,.865,-.455);host.visible=false;
+ contact(counter,-.30,.014,-.47,.72,.48);
+ const deskBadge=new T.Group();deskBadge.position.set(-.31,1.87,-.47);counter.add(deskBadge);
+ rounded(deskBadge,deep,0,0,0,.45,.16,.03,.021);sign(deskBadge,'سیلوانا','',.40,.135,0,0,.017,'#193d30','#fff0c8');
+ // Small islands, each with a bench and a backlit wayfinding marker, break up the wider floor.
+ for(const a of [.51,2.25,4.61]){
+  const island=new T.Group(),[ix,iz]=rad(a,5.25);island.position.set(ix,0,iz);island.rotation.y=-a;room.add(island);
+  contact(island,0,.012,0,2.30,1.16);
+  rounded(island,oakShade,0,.20,0,1.95,.36,.53,.074);
+  rounded(island,jade,0,.42,0,2.07,.15,.65,.075);
+  for(const x of [-.66,.66])box(island,brass,x,.121,.254,.052,.23,.033);
+  for(let k=0;k<8;k++)box(island,maple,0,.26-k*.023,.278,1.74,.008,.016);
+  const marker=new T.Group();marker.position.set(1.37,0,-.43);island.add(marker);
+  rounded(marker,deep,0,.59,0,.32,1.18,.15,.04);
+  sign(marker,'مسیر سالن','AISLE',.28,.28,0,.79,.092);
+  box(marker,ledGold,0,.265,.085,.18,.014,.026);
+ }
+ 
+ batch(room,new Set([host,conciergeTarget]));
+ new T.TextureLoader().load('/silvana-concierge.webp?v=1',tex=>{tex.colorSpace=T.SRGBColorSpace;avatarMat.map=tex;avatarMat.needsUpdate=true;host.visible=true;tick();});
+ 
  const hemi=new T.HemisphereLight('#f0eadc','#8c7764',1.62);scene.add(hemi);
  const sun=new T.DirectionalLight('#fff2df',2.04);sun.position.set(-4.2,4.25,4.6);scene.add(sun);
  const fill=new T.DirectionalLight('#d9e7ea',.82);fill.position.set(4,4,-5.7);scene.add(fill);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
- sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.intensity=.60;
- Object.assign(sun.shadow.camera,{left:-12,right:12,top:11,bottom:-11,near:.15,far:23});
+ sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.intensity=.60;
+ Object.assign(sun.shadow.camera,{left:-15,right:15,top:14,bottom:-14,near:.15,far:32});
  sun.shadow.bias=-.00026;sun.shadow.normalBias=.033;
  room.traverse(o=>{if(o.isMesh&&!o.material.transparent&&o.material.isMeshStandardMaterial)o.receiveShadow=true;});
  const lamps=new T.Group();scene.add(lamps);
- for(const a of [0,Math.PI/2,Math.PI,3*Math.PI/2]){const [x,z]=rad(a,6);
-  const light=new T.PointLight('#fff0d9',28,10,2);light.position.set(x,4.23,z);lamps.add(light);}
+ for(const a of [0,Math.PI/2,Math.PI,3*Math.PI/2]){const [x,z]=rad(a,8);
+  const light=new T.PointLight('#fff0d9',32,12,2);light.position.set(x,4.23,z);lamps.add(light);}
  
  // Catalog silhouettes, dimensions and materials follow the existing eight product types.
  // These are interactive 3D representations, not photography or an assertion of exact manufacturing specs.
@@ -438,8 +465,15 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
  }
  const demoCardGeo=new T.PlaneGeometry(.33,.171);
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- const stops={entrance:{bay:-1,tier:1},left:{bay:1,tier:1},rear:{bay:0,tier:1},right:{bay:9,tier:1},upper:{bay:2,tier:3}};
- let frame=0,x=0,z=7.6,y=1.93,yaw=0,pitch=-.057,zoom=59,activeBay=0;
+ const stops={entrance:{pose:[0,10.04,1.98,0,-.041,60],label:'نمای کامل سالن'},
+  panorama:{pose:[0,8.38,3.98,0,-.285,70],label:'پانوراما از بالا'},
+  table:{pose:[.08,3.70,1.45,0,-.18,49],label:'میز تجربه'},
+  concierge:{pose:[...rad(deskAngle,6.53),1.56,-deskAngle,-.04,48],label:'میز سیلوانا'},
+  left:{bay:1,tier:1,label:'خانه و دکور'},rear:{bay:0,tier:1,label:'دیجیتال'},
+  right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},
+  lifestyle:{bay:12,tier:1,label:'سبک زندگی'},featured:{bay:10,tier:1,label:'منتخب بارچین'},
+  lower:{bay:3,tier:0,label:'قفسهٔ پایین'},upper:{bay:2,tier:3,label:'قفسهٔ بالا'}};
+ let frame=0,x=0,z=10.04,y=1.98,yaw=0,pitch=-.057,zoom=59,activeBay=0;
  let orbitAngle=0;
  function currentTier(){return y<1.17?0:y<1.96?1:y<2.66?2:3;}
  function nearestHeading(){
@@ -473,20 +507,22 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
    if(dir.startsWith('strafe')){nx+=Math.cos(yaw)*d;nz-=Math.sin(yaw)*d;}
    else if(dir==='forward'||dir==='back'){nx-=Math.sin(yaw)*d;nz-=Math.cos(yaw)*d;}
    const r=Math.hypot(nx,nz);
-   if(r>8.38){nx*=8.38/r;nz*=8.38/r;}
-   if(Math.hypot(nx,nz)>=1.90||y>2.65||Math.hypot(x,z)<1.9){x=nx;z=nz;}
+   if(r>11.32){nx*=11.32/r;nz*=11.32/r;}
+   const blocked=(a,b)=>Math.hypot(a-cx,b-cz)<.84&&y<2.1 ||
+    [.51,2.25,4.61].some(theta=>{const [sx,sz]=rad(theta,5.25);return Math.hypot(a-sx,b-sz)<.67&&y<1.6;});
+   if((!blocked(nx,nz)||blocked(x,z))&&(Math.hypot(nx,nz)>=1.90||y>2.65||Math.hypot(x,z)<1.9)){x=nx;z=nz;}
   }
   observe();tick();
  }
- function lookAtBay(n,t=1){
+ function lookAtBay(n,t=1,label){
   n=(n+N)%N;t=clamp(Number(t),0,3);activeBay=n;orbitAngle=n*STEP;
-  [x,z]=rad(orbitAngle,6.91);yaw=-orbitAngle;
-  y=[.79,1.54,2.27,3.04][t];pitch=-.034;zoom=51;observe(guides[n%guides.length][0]);tick();
+  [x,z]=rad(orbitAngle,9.52);yaw=-orbitAngle;
+  y=[.79,1.54,2.27,3.04][t];pitch=-.034;zoom=51;observe(label??guides[n%guides.length][0]);tick();
  }
  function station(n){
   const s=stops[n];if(!s)return;
-  if(s.bay<0){x=0;z=7.64;y=1.94;yaw=0;pitch=-.041;zoom=59;activeBay=0;observe('نمای کامل سالن');tick();}
-  else lookAtBay(s.bay,s.tier);
+  if(s.pose){[x,z,y,yaw,pitch,zoom]=s.pose;nearestHeading();observe(s.label);tick();}
+  else lookAtBay(s.bay,s.tier,s.label);
  }
  function tier(n){lookAtBay(nearestHeading(),n);}
  function hunt(id){
@@ -502,7 +538,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
  const ray=new T.Raycaster();let down=null,pointAt=0,hoverId=null;
  function hitAt(ev){
   const r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1),camera);
-  const hit=ray.intersectObjects(targets,false)[0];return hit?.distance<19?hit.object.userData.id:null;
+  const hit=ray.intersectObjects([...targets,conciergeTarget],false)[0];return hit?.distance<25?(hit.object===conciergeTarget?'concierge':hit.object.userData.id):null;
  }
  canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0&&e.pointerType==='mouse')return;canvas.focus({preventScroll:true});
@@ -511,14 +547,14 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
  canvas.addEventListener('pointermove',e=>{
   if(!down){
    if(e.pointerType!=='mouse'||e.timeStamp-pointAt<55)return;pointAt=e.timeStamp;
-   const id=hitAt(e);if(id!==hoverId){hoverId=id;canvas.style.cursor=id?'pointer':'';hover(productsById.get(id)??null);}return;
+   const id=hitAt(e);if(id!==hoverId){hoverId=id;canvas.style.cursor=id?'pointer':'';hover(id==='concierge'?{name:'سیلوانا، راهنمای خرید'}:productsById.get(id)??null);}return;
   }
   if(e.pointerId!==down.id)return;
   if(Math.abs(e.clientX-down.startX)+Math.abs(e.clientY-down.startY)>5)down.changed=true;
   if(down.changed){yaw+=(e.clientX-down.x)*.0045;pitch=clamp(pitch+(e.clientY-down.y)*.0035,-1.14,1.16);tick();}
   down.x=e.clientX;down.y=e.clientY;
  });
- canvas.addEventListener('pointerup',e=>{if(down&&!down.changed){const id=hitAt(e);if(id!=null)pick(id);}if(down?.changed)observe();down=null;});
+ canvas.addEventListener('pointerup',e=>{if(down&&!down.changed){const id=hitAt(e);if(id==='concierge')concierge();else if(id!=null)pick(id);}if(down?.changed)observe();down=null;});
  canvas.addEventListener('pointerleave',()=>{if(!down){hoverId=null;hover(null);canvas.style.cursor='';}});
  canvas.addEventListener('pointercancel',()=>{down=null;});
  station('entrance');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick};

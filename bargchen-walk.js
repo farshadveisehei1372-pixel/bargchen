@@ -1,21 +1,96 @@
 const $=q=>document.querySelector(q);
 let walk=null,loading=false,opening=false,fallback=false,current='entrance';
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
-const stations={entrance:'نمای کامل سالن',left:'خانه و دکور',rear:'دیجیتال',right:'مد و اکسسوری',upper:'قفسهٔ بالا'};
+const stations={entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز تجربه',concierge:'میز سیلوانا',
+ left:'خانه و دکور',rear:'دیجیتال',right:'مد و اکسسوری',decor:'روشنایی و دکور',lifestyle:'سبک زندگی',
+ featured:'منتخب بارچین',lower:'قفسهٔ پایین',upper:'قفسهٔ بالا'};
+const cameraSelect=$('#bwalk-camera-select');
+for(const [id,label] of Object.entries(stations)){const option=document.createElement('option');option.value=id;option.textContent=label;cameraSelect.append(option);}
+cameraSelect.addEventListener('change',()=>selectStation(cameraSelect.value));
+const byModel={headphones:'rear',speaker:'rear',bag:'right',glasses:'right',bangle:'right',lamp:'decor',clock:'left',mug:'lifestyle'};
+const cameraByBay=['rear','left','right','featured','decor','lifestyle','rear'];
+const panel=$('#silvana-panel'), launcher=$('#silvana-launch'), reply=$('#silvana-reply'), results=$('#silvana-result'),
+ audioPref=$('#silvana-audio');
+let canTalk=true,player=null;
+function stopVoice(){if(player){player.pause();player=null;}}
+function readSilvana(key){
+ stopVoice();if(!canTalk)return;
+ const clip=new Audio('/silvana-guide-'+key+'.mp3?v=1');player=clip;
+ clip.play().catch(()=>{if(player===clip)player=null;});
+}
+function say(key,message){reply.textContent=message;readSilvana(key);}
+function showSilvana(from){
+ if(!panel.hidden){if(from==='launcher'){hideSilvana();return;}panel.scrollIntoView({block:'nearest'});return;}
+ panel.hidden=false;launcher.setAttribute('aria-expanded','true');
+ say('hello','سلام! من سیلوانا هستم. اسم کالا رو بگو یا یکی از بخش‌های سالن رو انتخاب کن.');
+ panel.scrollIntoView({block:'nearest'});$('#silvana-close').focus({preventScroll:true});
+}
+function hideSilvana(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');stopVoice();launcher.focus({preventScroll:true});}
+launcher.addEventListener('click',()=>showSilvana('launcher'));
+$('#silvana-close').addEventListener('click',hideSilvana);
+panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hideSilvana();}});
+audioPref.addEventListener('click',()=>{
+ canTalk=!canTalk;audioPref.setAttribute('aria-pressed',String(canTalk));
+ audioPref.textContent=canTalk?'صدا روشن':'صدا خاموش';
+ audioPref.setAttribute('aria-label',canTalk?'خاموش کردن صدای سیلوانا':'روشن کردن صدای سیلوانا');
+ if(canTalk)readSilvana('hello');else stopVoice();
+});
+const suggestions={
+ home:{camera:'left',models:['lamp','clock','mug'],text:'برای خانه و دکور، چراغ رومیزی، ساعت و ماگ رو ببین.'},
+ digital:{camera:'rear',models:['headphones','speaker'],text:'در دیجیتال، هدفون بی‌سیم و اسپیکر بلوتوثی رو ببین.'},
+ style:{camera:'right',models:['bag','glasses','bangle'],text:'برای مد و اکسسوری، کیف، عینک و اکسسوری روزمره رو ببین.'}
+};
+const aliases={headphones:'هدست هدفون هندزفری',speaker:'اسپیکر بلندگو پخش صدا',bag:'کیف ساک',lamp:'چراغ روشنایی آباژور نور',clock:'ساعت زمان',mug:'ماگ لیوان فنجان سرامیک',glasses:'عینک آفتابی',bangle:'اکسسوری دستبند بَنگِل زیورآلات'};
+const norm=s=>s.toLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function productButtons(products,camera){
+ results.replaceChildren();
+ if(camera){
+  const button=document.createElement('button');button.type='button';button.textContent='برو به نمای این بخش';
+  button.addEventListener('click',()=>jump(()=>selectStation(camera)));results.append(button);
+ }
+ for(const p of products){
+  const btn=document.createElement('button');btn.type='button';btn.textContent=p.name+' · '+fa.format(p.price)+' تومان';
+  btn.addEventListener('click',()=>{stopVoice();bridge().details(p.id);});results.append(btn);
+  const locate=document.createElement('button');locate.type='button';locate.textContent='روی قفسه';
+  locate.setAttribute('aria-label','روی قفسه: '+p.name);locate.addEventListener('click',()=>jump(()=>locateProduct(p)));
+  results.append(locate);
+ }
+}
+function jump(act){
+ act();$('.bwalk-stage').scrollIntoView({block:'start'});
+ if(!fallback)canvas.focus({preventScroll:true});
+}
+function locateProduct(p){
+ if(fallback){selectStation(byModel[p.model]||'entrance');return;}
+ walk?.hunt(p.id);
+}
+panel.querySelectorAll('[data-silvana]').forEach(button=>button.addEventListener('click',()=>{
+ const key=button.dataset.silvana;
+ if(key==='buy'){results.replaceChildren();say(key,'کالا رو باز کن، تعداد رو مشخص کن و به سبد اضافه کن. از فهرست عادی فروشگاه هم می‌تونی ادامه بدی.');return;}
+ const group=suggestions[key];
+ say(key,group.text);productButtons(bridge().products().filter(p=>group.models.includes(p.model)),group.camera);
+}));
+$('#silvana-search').addEventListener('submit',ev=>{
+ ev.preventDefault();const q=norm($('#silvana-query').value);
+ const words=q.split(' ').filter(x=>x.length>1&&!['میخوام','می','خوام','میشه','دارین','دارید','رو','لطفا','بده','یه','یک','قیمت','چند'].includes(x));
+ const matches=words.length?bridge().products().map(p=>({p,n:words.filter(w=>norm(p.name+' '+(aliases[p.model]||'')).includes(w)).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).map(x=>x.p):[];
+ if(matches.length){say('found',matches.length===1?'این کالا رو پیدا کردم: '+matches[0].name+'.':'این کالاها با جست‌وجوت جورند.');productButtons(matches.slice(0,4));}
+ else{results.replaceChildren();say('other','با این اسم کالایی توی فهرست فعلی پیدا نکردم. اسم کوتاه‌تری مثل «چراغ»، «کیف» یا «هدفون» امتحان کن.');}
+});
 const fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2});
 const guide=$('#bwalk-guide'),bayMap=$('#bwalk-bays');
 const names=['دیجیتال','خانه و دکور','مد و اکسسوری','منتخب بارچین','دکور و روشنایی','سبک زندگی','تکنولوژی'];
 const znum=new Intl.NumberFormat('fa-IR',{minimumIntegerDigits:2,useGrouping:false});
-bayMap.replaceChildren(...Array.from({length:14},(_,i)=>{
+bayMap.replaceChildren(...Array.from({length:18},(_,i)=>{
  const b=document.createElement('button');b.type='button';b.dataset.bay=String(i);b.textContent=znum.format(i+1);
  b.setAttribute('aria-label','قفسهٔ '+znum.format(i+1)+'، '+names[i%7]);
  b.setAttribute('aria-pressed','false');
- b.addEventListener('click',()=>{if(fallback)return;walk?.bay(i);$('#shelf-walk').scrollIntoView();});
+ b.addEventListener('click',()=>{if(fallback)selectStation(cameraByBay[i%cameraByBay.length]);else walk?.bay(i);$('.bwalk-stage').scrollIntoView({block:'start'});});
  return b;
 }));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src='/bargchen-portal-'+n+'.webp?v=portal-6';}
+function preview(n){poster.src='/bargchen-gallery-'+n+'.webp?v=silvana-1';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
@@ -24,11 +99,11 @@ function showHUD(v){
 }
 function hover(p){
  hint.hidden=!p;
- hint.textContent=p?p.name+' • '+fa.format(p.price)+' تومان':'';
+ hint.textContent=p?(p.price!=null?p.name+' • '+fa.format(p.price)+' تومان':p.name):'';
 }
 function selectStation(n){
  if(!Object.hasOwn(stations,n))return;
- current=n;
+ current=n;cameraSelect.value=n;
  if(fallback){preview(n);$('#bwalk-loc').textContent=stations[n];}
  else walk?.station(n);
  controls.querySelectorAll('[data-station]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.station===n)));
@@ -40,22 +115,22 @@ function refreshCatalog(){
   const name=document.createElement('span');name.textContent=p.name;
   const price=document.createElement('small');price.textContent=fa.format(p.price)+' تومان';
   choose.append(name,price);choose.addEventListener('click',()=>bridge().details(p.id));card.append(choose);
-  if(!fallback){
+  {
    const locate=document.createElement('button');locate.className='rot-locate';locate.type='button';locate.textContent='نمایش روی قفسه';
    locate.setAttribute('aria-label','نمایش روی قفسه: '+p.name);
-   locate.addEventListener('click',()=>{walk?.hunt(p.id);$('#shelf-walk').scrollIntoView();canvas.focus({preventScroll:true});});
+   locate.addEventListener('click',()=>{jump(()=>locateProduct(p));});
    card.append(locate);
   }return card;
  }));catalog.hidden=false;
 }
 function ready(){
  $('#bwalk-cover').hidden=true;$('#bwalk-hud').hidden=false;controls.hidden=false;
- guide.hidden=fallback;$('#bwalk-alt').hidden=fallback;controls.querySelectorAll('[data-spatial]').forEach(b=>b.hidden=fallback);
+ guide.hidden=fallback;launcher.hidden=false;$('#bwalk-camera-dock').hidden=false;$('#bwalk-alt').hidden=fallback;controls.querySelectorAll('[data-spatial]').forEach(b=>b.hidden=fallback);
  refreshCatalog();selectStation(current);
 }
 function lowMode(){
  fallback=true;hover(null);canvas.hidden=true;poster.hidden=false;ready();
- $('#bwalk-help').textContent='با دکمه‌های بخش‌های سالن بین نماها برو؛ جزئیات و قیمت کالاها در فهرست زیره.';
+ $('#bwalk-help').textContent='با دکمه‌های بخش‌های سالن بین ۱۲ نمای ثابت برو؛ جزئیات و قیمت کالاها در فهرست زیره.';
  status('نمای زنده در این مرورگر در دسترس نیست؛ می‌تونی نمای بخش‌ها و قفسهٔ بالا رو عوض کنی و کالا انتخاب کنی.');
  controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});
 }
@@ -66,10 +141,10 @@ async function enter(){
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=portal-6'),
+   import('./bargchen-floor.js?v=silvana-1'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
-  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover});
+  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,concierge:()=>showSilvana('model')});
   walk.setProducts(bridge().products());canvas.hidden=false;poster.hidden=true;ready();walk.draw();canvas.focus({preventScroll:true});
   status('روی مدل کالا بزن، یا از گزینهٔ «نمایش روی قفسه» مستقیم کنارش برو.');
  }catch{lowMode();}
@@ -78,7 +153,7 @@ async function enter(){
 async function openDoor(ev){
  if(ev.currentTarget.tagName==='A' && (ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey))return;
  ev.preventDefault();if(opening||loading)return;
- const trigger=ev.currentTarget;opening=true;trigger.classList.add('bwalk-opening');
+ const trigger=$('#bwalk-hero-cta');opening=true;trigger.classList.add('bwalk-opening');
  try{
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
    await new Promise(resolve=>setTimeout(resolve,695));
@@ -86,6 +161,7 @@ async function openDoor(ev){
  }finally{trigger.classList.remove('bwalk-opening');opening=false;}
 }
 $('#bwalk-hero-cta')?.addEventListener('click',openDoor);
+$('#bwalk-side-entry')?.addEventListener('click',openDoor);
 let held=null;
 function stopHold(){if(!held)return;clearTimeout(held.to);clearInterval(held.int);held=null;}
 controls.addEventListener('pointerdown',ev=>{
