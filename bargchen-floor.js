@@ -1,7 +1,7 @@
 import * as T from './bargchen-three-0.169.0.min.js';
 import {createSilvana} from './silvana-character-3d.js?v=studio-1';
 
-export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{}}){
+export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{},television=()=>{},tvVideo=null}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.45));
  renderer.outputColorSpace=T.SRGBColorSpace;
@@ -300,6 +300,33 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  contact(counter,-.265,.016,-.47,.65,.42);
  const deskBadge=new T.Group();deskBadge.position.set(-.265,1.880,-.49);counter.add(deskBadge);
  rounded(deskBadge,deep,0,0,0,.45,.16,.03,.021);sign(deskBadge,'سیلوانا','',.40,.135,0,0,.017,'#193d30','#fff0c8');
+ // A small 16:9 boutique information television mounted on a slim freestanding MDF pillar.
+ const tvX=-2.83,tvZ=3.12;const tv=new T.Group();tv.position.set(tvX,0,tvZ);room.add(tv);
+ const tvCase=pigment('#252b2b',.47,.27),tvBezel=pigment('#171c1c',.68),tvGlass=new T.MeshBasicMaterial({color:'#102326',toneMapped:false});
+ const screenPoster=new T.TextureLoader().load('/bargchen-tv-poster.webp?v=1',tex=>{tex.colorSpace=T.SRGBColorSpace;if(tvGlass.map===tvTexture)return;tvGlass.color.set('#ffffff');tvGlass.map=tex;tvGlass.needsUpdate=true;tick();});
+ const tvTexture=tvVideo?new T.VideoTexture(tvVideo):null;if(tvTexture)tvTexture.colorSpace=T.SRGBColorSpace;
+ rounded(tv,mdfInset,0,.065,0,.77,.13,.47,.045);
+ rounded(tv,mdf,0,.68,-.06,.22,1.29,.19,.035);
+ rounded(tv,tvCase,0,1.49,0,1.33,.79,.114,.044);
+ rounded(tv,tvBezel,0,1.502,.060,1.28,.738,.018,.036);
+ make(tv,new T.PlaneGeometry(1.218,.685),tvGlass,0,1.506,.073);
+ box(tv,ledGold,.553,1.13,.073,.018,.009,.006);
+ sign(tv,'تلویزیون سالن','BARGCHEN TV',.63,.163,0,.99,.049,'#283e36','#f6e2bb');
+ contact(tv,0,.019,.02,1.29,.83);
+ const televisionTarget=make(tv,new T.BoxGeometry(1.46,.94,.18),new T.MeshBasicMaterial({visible:false}),0,1.48,.018);
+ function showTVFrame(){
+  if(!tvTexture||tvVideo.readyState<2)return;
+  if(tvGlass.map!==tvTexture){tvGlass.map=tvTexture;tvGlass.color.set('#ffffff');tvGlass.needsUpdate=true;}
+  tick();
+ }
+ let tvPumping=false;
+ function tvFrames(active){
+  if(tvPumping||!tvTexture||!active()||tvVideo.paused)return;
+  const enqueue=cb=>tvVideo.requestVideoFrameCallback?tvVideo.requestVideoFrameCallback(cb):requestAnimationFrame(cb);
+  const next=()=>{if(!active()||tvVideo.paused){tvPumping=false;return;}showTVFrame();enqueue(next);};
+  tvPumping=true;enqueue(next);
+ }
+ if(tvTexture&&tvVideo){tvVideo.addEventListener('seeked',showTVFrame);tvVideo.addEventListener('pause',showTVFrame);}
  // Small islands, each with a bench and a backlit wayfinding marker, break up the wider floor.
  for(const a of [.51,2.25,4.61]){
   const island=new T.Group(),[ix,iz]=rad(a,5.25);island.position.set(ix,0,iz);island.rotation.y=-a;room.add(island);
@@ -314,7 +341,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   box(marker,ledGold,0,.265,.085,.18,.014,.026);
  }
  
- const movingMeshes=new Set([conciergeTarget]);
+ const movingMeshes=new Set([conciergeTarget,televisionTarget]);
  host.traverse(o=>movingMeshes.add(o));
  batch(room,movingMeshes);
   const hemi=new T.HemisphereLight('#f0eadc','#8c7764',1.62);scene.add(hemi);
@@ -496,6 +523,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   panorama:{pose:[0,8.38,3.98,0,-.285,70],label:'پانوراما از بالا'},
   table:{pose:[.08,3.70,1.45,0,-.18,49],label:'میز تجربه'},
   concierge:{pose:[...rad(deskAngle,7.75),1.48,-deskAngle,-.025,41],label:'میز سیلوانا'},
+  tv:{pose:[tvX,tvZ+2.32,1.48,0,.01,41],label:'تلویزیون سالن'},
   left:{bay:1,tier:1,label:'خانه و دکور'},rear:{bay:0,tier:1,label:'دیجیتال'},
   right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},
   lifestyle:{bay:12,tier:1,label:'سبک زندگی'},featured:{bay:10,tier:1,label:'منتخب بارچین'},
@@ -573,7 +601,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  const ray=new T.Raycaster();let down=null,pointAt=0,hoverId=null;
  function hitAt(ev){
   const r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1),camera);
-  const hit=ray.intersectObjects([...targets,conciergeTarget],false)[0];return hit?.distance<25?(hit.object===conciergeTarget?'concierge':hit.object.userData.id):null;
+  const hit=ray.intersectObjects([...targets,conciergeTarget,televisionTarget],false)[0];return hit?.distance<25?(hit.object===conciergeTarget?'concierge':hit.object===televisionTarget?'tv':hit.object.userData.id):null;
  }
  canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0&&e.pointerType==='mouse')return;canvas.focus({preventScroll:true});
@@ -582,16 +610,16 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  canvas.addEventListener('pointermove',e=>{
   if(!down){
    if(e.pointerType!=='mouse'||e.timeStamp-pointAt<55)return;pointAt=e.timeStamp;
-   const id=hitAt(e);if(id!==hoverId){hoverId=id;canvas.style.cursor=id?'pointer':'';hover(id==='concierge'?{name:'سیلوانا، راهنمای خرید'}:productsById.get(id)??null);}return;
+   const id=hitAt(e);if(id!==hoverId){hoverId=id;canvas.style.cursor=id?'pointer':'';hover(id==='concierge'?{name:'سیلوانا، راهنمای خرید'}:id==='tv'?{name:'تلویزیون سالن؛ برای پخش بزن'}:productsById.get(id)??null);}return;
   }
   if(e.pointerId!==down.id)return;
   if(Math.abs(e.clientX-down.startX)+Math.abs(e.clientY-down.startY)>5)down.changed=true;
   if(down.changed){yaw+=(e.clientX-down.x)*.0045;pitch=clamp(pitch+(e.clientY-down.y)*.0035,-1.14,1.16);tick();}
   down.x=e.clientX;down.y=e.clientY;
  });
- canvas.addEventListener('pointerup',e=>{if(down&&!down.changed){const id=hitAt(e);if(id==='concierge')concierge();else if(id!=null)pick(id);}if(down?.changed)observe();down=null;});
+ canvas.addEventListener('pointerup',e=>{if(down&&!down.changed){const id=hitAt(e);if(id==='concierge')concierge();else if(id==='tv')television();else if(id!=null)pick(id);}if(down?.changed)observe();down=null;});
  canvas.addEventListener('pointerleave',()=>{if(!down){hoverId=null;hover(null);canvas.style.cursor='';}});
  canvas.addEventListener('pointercancel',()=>{down=null;});
  if(motion)motion.onScene((t,voice,blink,still)=>{actor.pose(t,voice,blink,{still});tick();});
- station('entrance');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick};
+ station('entrance');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick,tvFrames};
 }

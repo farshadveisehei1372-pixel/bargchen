@@ -507,10 +507,7 @@ h1 em{font-style:normal;color:var(--em)}
 .ordtxt{white-space:pre-wrap;background:#F4F9F5;border:1px dashed #9CCDAA;border-radius:12px;padding:12px;font-size:12px;line-height:2;direction:rtl;max-height:220px;overflow:auto}
 .enamad{margin-top:10px;border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:10px;color:#C1D9C9;font-size:11px;line-height:1.9}
 .ord{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;font-size:13px;line-height:1.9}
-#musicBtn.mute{opacity:.55;text-decoration:line-through}
-#musicBtn.wait{animation:mpulse 1.8s ease-in-out infinite}
 @keyframes mpulse{0%,100%{box-shadow:0 0 0 0 rgba(22,134,83,.5)}50%{box-shadow:0 0 0 9px rgba(22,134,83,0)}}
-@media(prefers-reduced-motion:reduce){#musicBtn.wait{animation:none}}
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;scroll-behavior:auto!important}
  .promo-card{transform:none!important}
@@ -1093,6 +1090,24 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  #shelf-walk .bwalk-portico-shell{--portico-height:clamp(535px,89svh,760px)}
  #shelf-walk .bwalk-full-door{--door-side:7.1%}
 }
+
+/* A dedicated TV inside the showroom; the rest of the site stays quiet. */
+#barg-tv-launch[hidden],#barg-tv-inroom[hidden]{display:none}
+#barg-tv-launch{position:absolute;z-index:5;bottom:16px;right:13px;border:1px solid #e8c99680;border-radius:12px;background:#1a322df5;color:#fff4d8;display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 13px;font:700 .79rem "Bargchen Vazirmatn",sans-serif;box-shadow:0 6px 18px #131c1b67}
+#barg-tv-launch svg{width:19px;height:19px}
+#barg-tv{width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:16px;border:1px solid #bca371;border-radius:19px;background:#122d2a;color:#fff2d6;box-shadow:0 20px 70px #080f0e90;overflow:auto;direction:rtl}
+#barg-tv::backdrop{background:#101b1bc2}
+#barg-tv header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#barg-tv h2{margin:0;font:800 clamp(1.05rem,3vw,1.42rem) "Bargchen Estedad",sans-serif}
+#barg-tv header small,#barg-tv-status{color:#d6e5de;font-size:.81rem}
+#barg-tv video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#0b1413;border-radius:12px;margin:auto;direction:ltr}
+#barg-tv .tv-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:11px}
+#barg-tv button,#barg-tv a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 11px;border:1px solid #c9ab7f80;border-radius:10px;background:#23453c;color:#fff2d6;font:700 .8rem "Bargchen Vazirmatn",sans-serif;text-decoration:none}
+#barg-tv button[aria-current="true"]{background:#ffe5a7;color:#27312b;border-color:#ffe5a7}
+#barg-tv-status{margin:8px 0 0;min-height:1.55em}
+#barg-tv details{margin-top:7px;font-size:.8rem;color:#d9e8e0}
+#barg-tv :focus-visible,#barg-tv-launch:focus-visible{outline:2px solid #ffd788;outline-offset:3px}
+@media(max-width:600px){#barg-tv-launch{right:7px;bottom:7px;padding:4px 8px}#barg-tv{padding:10px}}
 </style>
 </head>
 <body>
@@ -1111,7 +1126,6 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
    <div class="notification-panel" id="notificationPanel" hidden><strong>اعلان‌های بارچین</strong><p>در حال حاضر اعلان تازه‌ای ندارید. پس از فعال‌شدن ثبت سفارش آنلاین، وضعیت سفارش‌ها و پیام‌های فروشگاه در این قسمت نمایش داده می‌شوند.</p></div>
   </div>
   <a class="icon-btn" id="authBtn" href="#page-login" aria-label="ورود یا ثبت‌نام" title="ورود یا ثبت‌نام" style="text-decoration:none">♙</a>
-  <button class="icon-btn" id="musicBtn" aria-pressed="false" aria-label="موسیقی آرام" title="موسیقی آرام" onclick="toggleMusic()">♪</button>
   <button class="icon-btn set-btn" aria-label="تنظیمات نمایش" aria-expanded="false" onclick="toggleSettings()">⚙</button>
   <button class="icon-btn" aria-label="علاقه‌مندی‌ها" onclick="showFav()">♡<span class="count" id="favcount">۰</span></button>
   <button class="icon-btn" aria-label="سبد خرید" onclick="showCart()">🛒<span class="count" id="count">۰</span></button>
@@ -1187,14 +1201,26 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
    <button id="bwalk-side-entry" type="button" aria-label="باز کردن در فروشگاه از لبهٔ چپ"><span aria-hidden="true">❯</span> ورود</button>
   </div>
   <button id="silvana-launch" type="button" aria-controls="silvana-panel" aria-expanded="false" hidden><img src="/silvana-studio-preview.webp?v=1" alt="" width="44" height="44" loading="lazy"><span><strong>سیلوانا</strong><small>راهنمای صوتی خرید</small></span></button>
-  <div id="bwalk-hud" hidden><span>بارچین • سالن فروش</span><span id="bwalk-loc">نمای کامل سالن</span><span id="bwalk-alt">ارتفاع دید: ۱٫۹ متر</span></div><div id="bwalk-hover" role="presentation" hidden></div><label id="bwalk-camera-dock" hidden>دوربین <select id="bwalk-camera-select" aria-label="انتخاب دوربین سالن"></select></label></div>
+  <button type="button" id="barg-tv-launch" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-2-13 5 2.5-5 2.5Z"/></svg>تلویزیون سالن</button><div id="bwalk-hud" hidden><span>بارچین • سالن فروش</span><span id="bwalk-loc">نمای کامل سالن</span><span id="bwalk-alt">ارتفاع دید: ۱٫۹ متر</span></div><div id="bwalk-hover" role="presentation" hidden></div><label id="bwalk-camera-dock" hidden>دوربین <select id="bwalk-camera-select" aria-label="انتخاب دوربین سالن"></select></label></div>
   <div class="bwalk-stone-column is-right" aria-hidden="true">
    <svg class="edge-cap" viewBox="0 0 200 138" preserveAspectRatio="none" focusable="false"><use href="#bwalk-column-art"/></svg>
    <svg class="edge-shaft" viewBox="0 138 200 335" preserveAspectRatio="none" focusable="false"><use href="#bwalk-column-art"/></svg>
    <svg class="edge-plinth" viewBox="0 473 200 77" preserveAspectRatio="none" focusable="false"><use href="#bwalk-column-art"/></svg>
  </div>
  </div>
-  <section id="silvana-panel" hidden aria-labelledby="silvana-title">
+  <dialog id="barg-tv" aria-labelledby="barg-tv-title">
+ <header><div><small>پخش از داخل فروشگاه</small><h2 id="barg-tv-title">تلویزیون بارچین</h2></div><button id="barg-tv-close" type="button" aria-label="بستن تلویزیون">بستن ×</button></header>
+ <video id="barg-tv-video" controls playsinline loop preload="none" poster="/bargchen-tv-poster.webp?v=1" aria-label="تبلیغات تصویری بارچین و پوستارکو">
+  <source src="/bargchen-tv-spots.webm?v=1" type="video/webm">
+  <source src="/bargchen-tv-spots.mp4?v=1" type="video/mp4">
+  <track src="/bargchen-tv-fa.vtt?v=1" kind="captions" srclang="fa" label="فارسی">
+ </video>
+ <div class="tv-actions"><button type="button" data-tv-channel="bargchen" aria-current="true">تبلیغ بارچین</button><button type="button" data-tv-channel="pustar">تبلیغ پوستارکو</button><a id="tv-bargchen-link" href="#products">محصولات بارچین</a><a href="https://pustar.ir/" target="_blank" rel="noopener">سایت پوستارکو ↗</a></div>
+ <div class="tv-actions"><button type="button" id="barg-tv-inroom">پخش روی تلویزیون سه‌بعدی</button></div>
+ <p id="barg-tv-status" role="status">دو تبلیغ به‌ترتیب پخش می‌شن.</p>
+ <details><summary>متن تبلیغ‌ها</summary><p>بارچین: وارد سالن سه‌بعدی بشید. چراغ رومیزی، ماگ سرامیکی و هدفون بی‌سیم رو از نزدیک ببینید و کالای دلخواهتون رو انتخاب کنید.</p><p>پوستارکو: مشاوره خرید و تأمین بسته‌بندی آرایشی و بهداشتی، از تیوپ خالی، چندلایه و لمینتی تا رول ABL. برای مشاوره و استعلام به سایت پوستارکو سر بزنید.</p></details>
+ </dialog>
+<section id="silvana-panel" hidden aria-labelledby="silvana-title">
     <div class="silvana-portrait-unit"><div class="silvana-window"><canvas id="silvana-model-view" tabindex="0" aria-label="مدل سه‌بعدی سیلوانا؛ با کشیدن یا کلیدهای چپ و راست بچرخان" hidden></canvas><img class="silvana-figure" src="/silvana-studio-preview.webp?v=1" width="124" height="245" loading="lazy" alt="سیلوانا، راهنمای مجازی بارچین"></div><div id="silvana-orbit" role="group" aria-label="زاویهٔ مدل سیلوانا" hidden><button type="button" data-view="front">روبه‌رو</button><button type="button" data-view="profile">نیم‌رخ</button><button type="button" data-view="back">پشت</button></div></div>
     <div class="silvana-main">
      <header><div><small>میز راهنمای سالن</small><h2 id="silvana-title">سیلوانا، همراه خریدت</h2></div><div class="silvana-tools"><button id="silvana-audio" type="button" aria-pressed="true" aria-label="خاموش کردن صدای سیلوانا">صدا روشن</button><button id="silvana-close" type="button" aria-label="بستن راهنما">×</button></div></header>
@@ -1390,7 +1416,6 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
 <div class="set-pop" id="settings" hidden>
  <h4>تنظیمات نمایش</h4>
  <label><input type="checkbox" id="setMotion" onchange="setCfg('motion',this.checked)"><span>حرکت و چرخش سه‌بعدی<small>برای صرفه‌جویی در باتری خاموش کنید</small></span></label>
- <label><input type="checkbox" id="setMusic" onchange="toggleMusic(this.checked)"><span>موسیقی آرام پس‌زمینه<small>با اولین لمس صفحه شروع می‌شود</small></span></label>
  <button class="linkbtn" onclick="resetData()">پاک‌کردن سبد، علاقه‌مندی‌ها و تنظیمات ذخیره‌شده</button>
 </div>
 <div class="cmpbar" id="cmpbar" hidden><div id="cmpChips"></div><button class="primary" id="cmpGo" onclick="openCompare()" disabled>مقایسه</button></div>
@@ -1904,81 +1929,6 @@ function deleteAccount(){
  logout();toast('حساب از این مرورگر حذف شد');
 }
 
-/* ---------- ambient music (WebAudio، بدون فایل صوتی) ---------- */
-let musicOn=store.get('music',true);
-const Music=(function(){
- let ac,master,bus,timer,started=false,nextBar=0,bar=0;
- const mtof=m=>440*Math.pow(2,(m-69)/12);
- const CH=[[48,55,59,64],[45,52,60,64],[41,48,57,64],[43,50,59,64]];
- const SC=[72,74,76,79,81,84,86];
- function init(){
-  if(ac)return true;
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
-  ac=new AC();master=ac.createGain();master.gain.value=0;
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
-  const len=Math.floor(ac.sampleRate*3.2),buf=ac.createBuffer(2,len,ac.sampleRate);
-  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
-  const conv=ac.createConvolver();conv.buffer=buf;
-  const wet=ac.createGain();wet.gain.value=.55;const dry=ac.createGain();dry.gain.value=.7;
-  const dl=ac.createDelay(1);dl.delayTime.value=.46;const fb=ac.createGain();fb.gain.value=.3;
-  const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=1800;
-  bus=ac.createGain();
-  bus.connect(dry);bus.connect(conv);bus.connect(dl);dl.connect(fl);fl.connect(fb);fb.connect(dl);fl.connect(conv);
-  conv.connect(wet);dry.connect(lp);wet.connect(lp);lp.connect(master);master.connect(ac.destination);
-  return true;
- }
- function note(m,t,dur,type,vol,att){
-  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=mtof(m);o.detune.value=(Math.random()-.5)*8;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.1);
- }
- function schedBar(t){
-  const ch=CH[bar%4];bar++;
-  ch.forEach(m=>{note(m,t,9.5,'triangle',.05,2.4);note(m-12,t,9.5,'sine',.03,2.8)});
-  for(let b=0;b<8;b++){
-   if(Math.random()<.45)continue;
-   const m=SC[Math.floor(Math.random()*SC.length)],tt=t+b*1+Math.random()*.15;
-   note(m,tt,3.6,'sine',.055,.02);note(m+12,tt,2,'sine',.012,.02);
-  }
- }
- function tick(){while(nextBar<ac.currentTime+2.5){schedBar(nextBar);nextBar+=8}}
- function fade(v,sec){const n=ac.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(v,n+sec)}
- return{
-  start(){
-   if(!init())return false;
-   ac.resume();
-   if(!started){started=true;nextBar=ac.currentTime+.1;tick();timer=setInterval(tick,500)}
-   fade(.55,4);return true;
-  },
-  stop(){if(!ac)return;fade(0,.7);setTimeout(()=>{if(!musicOn&&ac)ac.suspend()},900)},
-  suspend(){if(ac&&started)ac.suspend()},
-  resume(){if(ac&&started&&musicOn)ac.resume()},
-  get started(){return started}
- };
-})();
-function musicUI(){
- const b=document.getElementById('musicBtn');if(!b)return;
- b.classList.toggle('mute',!musicOn);b.classList.toggle('wait',musicOn&&!Music.started);
- b.setAttribute('aria-pressed',String(musicOn&&Music.started));
- b.title=musicOn?(Music.started?'قطع موسیقی':'پخش موسیقی آرام'):'پخش موسیقی آرام';
- const c=document.getElementById('setMusic');if(c)c.checked=musicOn;
-}
-function toggleMusic(v){
- musicOn=typeof v==='boolean'?v:!musicOn;store.set('music',musicOn);
- if(musicOn)Music.start();else Music.stop();musicUI();
-}
-(function(){
- musicUI();
- const evs=['pointerdown','keydown','touchend'];
- const go=e=>{
-  if(e.target&&e.target.closest&&e.target.closest('#musicBtn,#setMusic'))return;
-  evs.forEach(n=>removeEventListener(n,go,true));
-  if(musicOn){Music.start();musicUI()}
- };
- if(musicOn){evs.forEach(n=>addEventListener(n,go,true));setTimeout(()=>{if(!Music.started&&musicOn)toast('♪ موسیقی آرام با اولین لمس صفحه شروع می‌شود')},1800)}
- document.addEventListener('visibilitychange',()=>document.hidden?Music.suspend():Music.resume());
-})();
-
 /* ---------- depth UI ---------- */
 (function(){
  const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches,coarse=matchMedia('(hover:none)').matches;
@@ -2380,6 +2330,6 @@ window.bargchenShelfWalk=Object.freeze({
  details:id=>{if(byId(id))openDetail(id,'spec');}
 });
 </script>
-<script type="module" src="/bargchen-walk.js?v=studio-1"></script>
+<script type="module" src="/bargchen-walk.js?v=tv-1"></script>
 </body>
 </html>
