@@ -1799,17 +1799,41 @@ function ckNext(e){e.preventDefault();const g=i=>document.getElementById(i).valu
  if(A.addr.length<10){err.textContent='آدرس را کامل‌تر بنویسید';return false}
  ck.addr=A;ck.save=document.getElementById('aS').checked;ck.step=2;renderCk();return false}
 function orderText(o){return ['سفارش '+o.code,'تاریخ: '+o.date,'',...o.items.map(i=>'• '+i.n+' × '+fnum(i.q)+' = '+toman(i.p*i.q)),'','جمع کالاها: '+toman(o.total),'ارسال: '+(o.free?'رایگان':'پس از تأیید اعلام می‌شود'),'پرداخت: '+o.pay,'','گیرنده: '+o.addr.rcv+' ('+o.addr.mob+')','آدرس: '+o.addr.prov+'، '+o.addr.city+'، '+o.addr.addr,'کدپستی: '+o.addr.zip].join('\n')}
+let orderSending=false, pendingOrderUnconfirmed=null;
 async function placeOrder(){
  const err=document.getElementById('ckErr');
+ if(orderSending)return;
+ if(pendingOrderUnconfirmed){err.textContent='رسید این درخواست هنوز مشخص نیست. برای جلوگیری از ثبت تکراری، با فروشگاه تماس بگیرید و کد بررسی '+pendingOrderUnconfirmed+' را بگویید. سبد خرید شما محفوظ است.';return;}
  if(!document.getElementById('ckT').checked){err.textContent='برای ثبت سفارش باید قوانین را بپذیرید';return}
  const t=ckTotals(),pm=SHOP.payments.find(p=>p.id===ck.pay);
  const o={code:'BC-'+Date.now().toString(36).toUpperCase().slice(-6),date:new Date().toLocaleDateString('fa-IR'),items:cart.map(x=>({id:x.id,n:x.n,q:x.q,p:x.p})),total:t.sub,free:t.free,pay:pm?pm.t:'',addr:ck.addr,status:'ثبت شد، در انتظار تأیید فروشگاه',sent:false};
  o.text=orderText(o);
- const btn=document.getElementById('ckGo');btn.disabled=true;btn.textContent='در حال ثبت…';
- if(SHOP.orderEndpoint){try{const r=await fetch(SHOP.orderEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order:o})});if(!r.ok)throw new Error('http '+r.status);const j=await r.json().catch(()=>({}));if(j&&j.ok===false)throw new Error('rejected');o.sent=true}catch(e){toast('ارتباط با فروشگاه برقرار نشد؛ سفارش در همین مرورگر ذخیره شد')}}
+ const btn=document.getElementById('ckGo');
+ if(!SHOP.orderEndpoint){err.textContent='ثبت آنلاین فعلاً در دسترس نیست. سبد خرید شما محفوظ است.';return}
+ btn.disabled=true;btn.textContent='در حال ثبت…';orderSending=true;err.textContent='';
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),16000);
+ try{
+  const r=await fetch(SHOP.orderEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order:o}),signal:ctl.signal});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok||j?.ok!==true||j.code!==o.code||!Number.isSafeInteger(j.id)||j.id<1){
+   if(!r.ok&&j?.ok===false&&[400,413,503].includes(r.status)){
+    err.textContent='ثبت سفارش کامل نشد. سبد خرید محفوظ است؛ کمی بعد دوباره تلاش کنید.';
+   }else{
+    pendingOrderUnconfirmed=o.code;
+    err.textContent='رسید فروشگاه دریافت نشد؛ برای جلوگیری از ثبت تکراری، با فروشگاه تماس بگیرید. کد بررسی: '+o.code+'؛ سبد شما محفوظ است.';
+   }
+   return;
+  }
+  o.sent=true;
+ }catch{
+  pendingOrderUnconfirmed=o.code;
+  err.textContent='رسید فروشگاه دریافت نشد؛ برای جلوگیری از ثبت تکراری، با فروشگاه تماس بگیرید. کد بررسی: '+o.code+'؛ سبد شما محفوظ است.';
+  return;
+ }finally{clearTimeout(timeout);orderSending=false;btn.disabled=false;btn.textContent='ثبت سفارش';}
  orders.push(o);store.set('orders',orders);
  if(ck.save&&!acct.addrs.some(a=>a.addr===ck.addr.addr&&a.zip===ck.addr.zip)){acct.addrs.push({...ck.addr});if(!acct.name)acct.name=ck.addr.rcv;if(!acct.phone)acct.phone=ck.addr.mob;saveAcctStore()}
- cart=[];updateCart();ck.done=o;renderCk();
+ const submitted=new Map(o.items.map(i=>[i.id,i.q]));
+ cart=cart.map(i=>({...i,q:Math.max(0,i.q-(submitted.get(i.id)||0))})).filter(i=>i.q>0);updateCart();ck.done=o;renderCk();
 }
 function copyOrder(){const t=ck.done.text;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('کپی شد'),()=>selOrder());else selOrder()}
 function selOrder(){const r=document.createRange();r.selectNodeContents(document.getElementById('ordTxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('متن انتخاب شد؛ کپی کنید')}
