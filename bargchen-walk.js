@@ -1,5 +1,5 @@
 const $=q=>document.querySelector(q);
-let walk=null,loading=false;
+let walk=null,loading=false,opening=false;
 const canvas=$('#bwalk-canvas');
 function status(msg){$('#bwalk-status').textContent=msg;}
 async function enter(ev){
@@ -21,8 +21,20 @@ async function enter(ev){
  }
  finally{loading=false;}
 }
-$('#bwalk-hero-cta')?.addEventListener('click',enter);
-$('#bwalk-enter')?.addEventListener('click',enter);
+async function openDoor(ev){
+ if(ev.currentTarget.tagName==='A' && (ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey))return;
+ ev.preventDefault();
+ if(opening||loading)return;
+ const trigger=ev.currentTarget;
+ opening=true;trigger.classList.add('bwalk-opening');
+ try{
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   await new Promise(resolve=>setTimeout(resolve,510));
+  await enter();
+ }finally{trigger.classList.remove('bwalk-opening');opening=false;}
+}
+$('#bwalk-hero-cta')?.addEventListener('click',openDoor);
+$('#bwalk-enter')?.addEventListener('click',openDoor);
 $('#bwalk-controls')?.addEventListener('click',ev=>{
  const b=ev.target.closest('button');
  if(!b||!walk)return;
