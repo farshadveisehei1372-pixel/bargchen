@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html class="avenue-theme" lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>بارچین | فروشگاه آنلاین BARGCHEN</title>
 <meta name="description" content="بارچین؛ فروشگاه آنلاین محصولات منتخب خانه، دیجیتال و مد، با نمایش سه‌بعدی محصول از همه زاویه‌ها.">
-<meta name="theme-color" content="#007A4F">
+<meta name="theme-color" content="#142C28">
 <link rel="canonical" href="https://bargchen.ir/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23007A4F'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3EB%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -1133,13 +1133,96 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  .street-enter-label{bottom:24px;padding:5px 8px;min-height:40px;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){.street-glass,.street-entry::before,.street-enter-label{transition:none}}
+
+/* One continuous blue-hour shopping street, from the entrance through the footer. */
+html.avenue-theme,html.avenue-theme body{background:#15232b!important;color:#fff4db!important}
+html.avenue-theme body{isolation:isolate}
+html.avenue-theme body::before{background:#10231f!important}
+.avenue-world{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#15232b;}
+.avenue-world picture,.avenue-world img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.avenue-world img{object-fit:cover;object-position:center 55%}
+.avenue-world::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#091d2790 0%,#101e2867 34%,#131e258c 73%,#171a20c7),linear-gradient(90deg,transparent 0%,#0d192332 38%,#0d192332 62%,transparent)}
+.avenue-theme .announcement{background:#172820d9!important;border-color:#85775566!important;color:#f8e8ce!important}
+.avenue-theme .top{background:linear-gradient(102deg,#122b2bef,#19362eea)!important;border-bottom:1px solid #caad744d!important;box-shadow:0 10px 24px #10222157;}
+.avenue-theme .top .icon-btn{color:#18533f!important;background:#fff9ed!important;border-color:#a2ab87!important}
+.avenue-theme .top .icon-btn:hover{background:#f9edcf!important;}
+.avenue-theme .avenue-nav-wrap{position:relative}
+.avenue-theme .nav{
+ background:linear-gradient(90deg,#172e2acb,#102721f0 90%);border:1px solid #c1a77c4a;border-top:0;
+ border-radius:0 0 15px 15px;padding-inline:14px;box-shadow:0 5px 16px #09151246;
+}
+.avenue-theme .nav a,.avenue-theme .nav .mega-btn{background:transparent!important;color:#fff1d4!important}
+.avenue-theme .nav a.hot,.avenue-theme .nav a:hover,.avenue-theme .nav .mega-btn:hover{color:#ffdc94!important}
+.avenue-theme #shelf-walk{padding-top:18px;padding-bottom:34px}
+.avenue-theme #shelf-walk .section-head h1{font-size:clamp(1.65rem,3.8vw,3.15rem);line-height:1.35}
+.avenue-theme .street-enter-label{bottom:27%}
+.avenue-theme #home>.avenue-quarter{position:relative;isolation:isolate;display:flow-root;margin:0 0 28px;padding-block:12px 0}
+.avenue-quarter::before{
+ content:"";inset:0 -10px 8px;position:absolute;z-index:-1;pointer-events:none;border-radius:26px;
+ background-image:linear-gradient(180deg,#172c3300,#15242b5e 25%,#15242b38 71%,#15242b00),var(--quarter-art);
+ background-position:center,center 53%;background-size:cover;
+ mask-image:linear-gradient(180deg,transparent,#000 17%,#000 85%,transparent);opacity:.72;
+}
+.avenue-windows{--quarter-art:url('/bargchen-avenue-windows.webp?v=1')}
+.avenue-collections{--quarter-art:url('/bargchen-avenue-walk.webp?v=1')}
+.avenue-market{--quarter-art:url('/bargchen-avenue-lamps.webp?v=1')}
+.avenue-quarter .section{padding-bottom:48px}
+.avenue-theme #home .section-head{
+ color:#fff6e3;background:linear-gradient(107deg,#122725dd,#162d2bd9 66%,#162d2bc9);
+ border:1px solid #d5b98259;border-inline-start:3px solid #e1bc7f;border-radius:14px;
+ padding:clamp(10px,1.9vw,22px) clamp(13px,2.4vw,27px);box-shadow:0 8px 26px #081e2260;
+}
+.avenue-theme #home .section-head h1,.avenue-theme #home .section-head h2{color:#fff3dc!important}
+.avenue-theme #home .section-head .kicker{color:#efc886!important}
+.avenue-theme #home .section-head p{background:transparent!important;color:#f2e5cf!important}
+.avenue-theme #shelf-walk>.section-head{background:linear-gradient(90deg,#142c2ad1,#132925ef);margin-top:7px}
+.avenue-theme .street-lane-label{box-shadow:0 2px 8px #08171a88}
+.avenue-theme #home :is(.trust,.category-hub-grid,.show-panel,.show-stage,.product,.toolbar,.hero){
+ border-color:#ae996c!important;box-shadow:0 3px 0 #805f38a0,0 13px 22px #17201a69!important;
+}
+.avenue-theme #home :is(.product,.toolbar,.category-hub-grid,.show-panel,.show-stage){background:#fffcf4f5!important}
+.avenue-theme #home :is(.product .stage,.category-chip-art){background:radial-gradient(ellipse at 45% 28%,#fffdf7,#e9e9dc)!important}
+.avenue-theme #home .hero{background:linear-gradient(98deg,#fffcf4fb 0%,#fbf8edee 48%,#ede2c9b8),url('/bargchen-avenue-windows.webp?v=1') center/cover!important}
+.avenue-theme .barg-slider{border-color:#b7a074;background:linear-gradient(100deg,#f9f4e3f5,#fffbebeb 50%,#ded7b8cc),url('/bargchen-avenue-lamps.webp?v=1') center/cover}
+.avenue-theme .barg-slider-label{color:#2d5a48}
+.avenue-theme #home .trust{background:#efe8d9f4!important;margin-bottom:43px}
+.avenue-theme .trust-item::before{display:none}
+.avenue-theme .avenue-step{
+ width:100%;min-height:clamp(72px,11vw,147px);position:relative;overflow:hidden;
+ border:1px solid #d3b48080;border-radius:15px;box-shadow:0 10px 26px #0f201e60;
+ background:linear-gradient(90deg,#1225222a,#1d282144),url('/bargchen-avenue-pavers.webp?v=1') center 53%/cover;
+ margin:14px 0 22px;
+}
+.avenue-theme .avenue-step::before,.avenue-theme .avenue-step::after{content:"";position:absolute;left:0;right:0;height:4px;background:linear-gradient(180deg,#ecdbad76,#77614462);box-shadow:0 2px 6px #131c22a0}
+.avenue-theme .avenue-step::before{top:0}.avenue-theme .avenue-step::after{bottom:0}
+html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 52%,#132524ed),url('/bargchen-avenue-walk.webp?v=1') center/cover no-repeat fixed!important}
+.avenue-theme .footer{
+ background:linear-gradient(90deg,#102524ee,#142b29db 70%,#102524f1),url('/bargchen-avenue-walk.webp?v=1') center 67%/cover!important;
+ border-top:1px solid #bca47994!important;color:#fff3df!important;box-shadow:0 -15px 40px #0d1d2494
+}
+.avenue-theme .footer h4{color:#ffdd9e!important}
+.avenue-theme .footer a,.avenue-theme .footer p{color:#fff1da!important}
+.avenue-theme .bottombar{background:#142c28f5!important;border-color:#d6be856d!important}
+@media(max-width:700px){
+ .avenue-world img{object-position:center}
+ .avenue-world::after{background:linear-gradient(180deg,#10232c94,#12262c62 45%,#132027a8)}
+ .avenue-theme .nav{border-radius:0 0 10px 10px;padding-inline:7px}
+ .avenue-theme #shelf-walk{padding-top:11px;padding-bottom:23px}
+ .avenue-theme .street-enter-label{bottom:32%}
+ .avenue-theme #home>.avenue-quarter{margin-bottom:20px}
+ .avenue-quarter::before{inset-inline:-6px;background-position:center,center 58%;opacity:.59}
+ .avenue-quarter .section{padding-bottom:31px}
+ .avenue-theme #home .section-head{margin-bottom:13px;padding:8px 11px}
+ .avenue-theme .avenue-step{min-height:74px;margin-top:8px}
+ .avenue-theme #home .trust{margin-bottom:26px}
+}
 </style>
 </head>
 <body>
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
 
 
-<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="avenue-world" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/bargchen-avenue-mobile.webp?v=1"><img src="/bargchen-avenue-walk.webp?v=1" width="1440" height="960" alt="" decoding="async" fetchpriority="low"></picture></div>
 <canvas id="fg3d" aria-hidden="true"></canvas>
 <div class="announcement">✦ پیشنهادهای منتخب بارچین <b>تا ۳۰٪ فرصت خرید ویژه</b> — کیفیتی که در جزئیات دیده می‌شود</div>
 <div class="top"><div class="wrap"><header class="header">
@@ -1156,7 +1239,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
   <button class="icon-btn" aria-label="سبد خرید" onclick="showCart()">🛒<span class="count" id="count">۰</span></button>
  </div>
 </header></div></div>
-<div class="wrap"><nav class="nav" aria-label="منوی اصلی"><a class="hot" href="#home">خانه</a><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" onclick="toggleMega()">دسته‌بندی‌ها ▾</button><a href="#showroom">اتاق نمایش</a><a href="#products">محصولات</a><a href="#offers">پیشنهادهای ویژه</a><a href="#about">درباره بارچین</a><a href="#contact">تماس با ما</a></nav></div>
+<div class="wrap avenue-nav-wrap"><nav class="nav" aria-label="منوی اصلی"><a class="hot" href="#home">خانه</a><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" onclick="toggleMega()">دسته‌بندی‌ها ▾</button><a href="#showroom">اتاق نمایش</a><a href="#products">محصولات</a><a href="#offers">پیشنهادهای ویژه</a><a href="#about">درباره بارچین</a><a href="#contact">تماس با ما</a></nav></div>
 
 
 <div class="progress3d" id="p3d" aria-hidden="true"></div>
@@ -1197,6 +1280,8 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
   <p id="bwalk-status" role="status"></p><div id="bwalk-guide" hidden><div class="bwalk-guide-title"><strong>راهنمای قفسه‌ها</strong><small>شمارهٔ روی تابلو را پیدا کن و مستقیم به همان بخش برو.</small></div><div id="bwalk-bays" role="group" aria-label="رفتن به شمارهٔ قفسه"></div></div><div id="bwalk-catalog" aria-label="کالاهای سالن" hidden></div>
 </section>
 
+<div class="avenue-step" aria-hidden="true"></div>
+<div class="avenue-quarter avenue-windows">
 <section class="barg-slider" id="bargSlider" aria-label="اسلایدر محصولات و طراحی بارچین">
  <div class="barg-slides">
   <article class="barg-slide active" data-slide="0">
@@ -1240,6 +1325,8 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  <div class="trust-item"><span class="trust-icon">⌂</span><div><b>تنوع برای زندگی</b><small>از خانه تا تکنولوژی</small></div></div>
 </section>
 
+</div>
+<div class="avenue-quarter avenue-collections">
 <section class="section category-hub" id="categories">
  <div class="section-head"><div><span class="kicker">SHOP BY CATEGORY</span><h2>از کدام دسته خرید می‌کنید؟</h2><p>دسته‌بندی دلخواهتان را انتخاب کنید تا محصولات همان بخش را ببینید</p></div><button class="view-all" onclick="filter('همه',this)">همه محصولات ←</button></div>
  <div class="category-hub-grid">
@@ -1315,6 +1402,9 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  </div>
 </section>
 
+</div>
+<div class="avenue-step" aria-hidden="true"></div>
+<div class="avenue-quarter avenue-market">
 <section class="section special-deals" id="offers" hidden aria-label="محصولات تخفیف‌دار">
   <div class="deals-shell">
     <div class="deals-products">
@@ -1350,6 +1440,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  <div class="recent-row" id="recentRow"></div>
 </section>
 
+</div>
 </main>
 
 <footer class="footer" id="about"><div class="wrap">
@@ -1929,14 +2020,14 @@ function deleteAccount(){
  if(!window.THREE){root.classList.add('no-gl');return}
  const T=THREE;
  const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let FR,BR;
+ let FR;
  try{
   FR=new T.WebGLRenderer({canvas:document.getElementById('fg3d'),antialias:true,alpha:true});
-  BR=new T.WebGLRenderer({canvas:document.getElementById('bg3d'),antialias:true,alpha:true});
+
  }catch(e){root.classList.add('no-gl');return}
  FR.autoClear=false;FR.setClearColor(0x000000,0);
  FR.toneMapping=T.ACESFilmicToneMapping;FR.toneMappingExposure=1.05;
- BR.setClearColor(0x000000,0);
+
 
  /* environment for reflections */
  function makeEnv(){
@@ -2162,36 +2253,12 @@ function deleteAccount(){
  };
  window.__setShow=function(key){const s=cache.show;if(s&&s.key!==key)setModel(s,key,true)};
 
- /* ---- background leaves ---- */
- const bgScene=new T.Scene();bgScene.fog=new T.Fog(0xeaf3ea,12,42);
- const bgCam=new T.PerspectiveCamera(50,1,.1,80);bgCam.position.set(0,0,14);
- bgScene.add(new T.AmbientLight(0xffffff,.9));
- const bl=new T.DirectionalLight(0xffffff,.9);bl.position.set(4,8,6);bgScene.add(bl);
- function leafGeo(){
-  const sh=new T.Shape();sh.moveTo(0,0);sh.bezierCurveTo(.95,.35,.8,1.3,0,2);sh.bezierCurveTo(-.8,1.3,-.95,.35,0,0);
-  const g=new T.ShapeGeometry(sh,12);const p=g.attributes.position,cols=[];
-  const a=new T.Color(0x0e6840),b=new T.Color(0x8fd3a8);
-  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,Math.abs(x)*.5-y*.05);const c=a.clone().lerp(b,y/2);cols.push(c.r,c.g,c.b)}
-  g.setAttribute('color',new T.Float32BufferAttribute(cols,3));g.computeVertexNormals();return g;
- }
- const LG=leafGeo();
- const LM=[0xffffff,0xe3f6e8,0xcdeed6,0xf1fbe8].map(c=>new T.MeshLambertMaterial({color:c,vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.82}));
- const leaves=[],N=innerWidth<700?44:80;
- for(let i=0;i<N;i++){
-  const m=Mesh(LG,LM[i%4]);m.scale.setScalar(.5+Math.random()*1.1);
-  m.position.set((Math.random()-.5)*36,4-Math.random()*46,-9+Math.random()*13);
-  m.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);
-  m.userData={sp:new T.Vector3((Math.random()-.5)*.5,(Math.random()-.5)*.5,(Math.random()-.5)*.5),ph:Math.random()*6,bx:m.position.x,bz:m.position.z};
-  bgScene.add(m);leaves.push(m);
- }
-
  /* ---- loop ---- */
- let mx=0,my=0,camY=0,last=performance.now();
+ let mx=0,my=0,last=performance.now();
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
  function resize(){
   const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,2);
-  [FR,BR].forEach(r=>{r.setPixelRatio(pr);r.setSize(w,h,false)});
-  bgCam.aspect=w/h;bgCam.updateProjectionMatrix();
+  FR.setPixelRatio(pr);FR.setSize(w,h,false);
  }
  addEventListener('resize',resize);resize();
  const ease=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
@@ -2201,12 +2268,6 @@ function deleteAccount(){
   if(document.hidden)return;
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000,C=window.__cfg||{motion:true,leaves:true},mo=(RM||!C.motion)?0:1;
   const H=innerHeight,W=innerWidth,sy=scrollY;
-  const maxS=Math.max(1,document.documentElement.scrollHeight-H);
-  /* leaves */
-  const targetY=-(sy/maxS)*38;camY+=(targetY-camY)*Math.min(1,dt*4);
-  bgCam.position.set(mx*1.6,camY-my*.8,14);bgCam.lookAt(mx*.6,camY,0);
-  if(C.leaves)leaves.forEach(l=>{const u=l.userData;l.rotation.x+=u.sp.x*dt*mo;l.rotation.y+=u.sp.y*dt*mo;l.rotation.z+=u.sp.z*dt*mo;l.position.x=u.bx+Math.sin(t*.35+u.ph)*.6*mo});
-  if(C.leaves)BR.render(bgScene,bgCam);else if(!BR.__c){BR.clear();BR.__c=1}
   /* products */
   FR.setScissorTest(false);FR.clear();FR.setScissorTest(true);
   for(const s of slots){
