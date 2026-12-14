@@ -1085,6 +1085,14 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  #silvana-orbit{grid-template-columns:1fr}
  #silvana-orbit button{min-height:30px}
 }
+
+/* Tall, full-width shop entrance; the existing columns remain the frame edges. */
+#shelf-walk .bwalk-portico-shell{--portico-height:clamp(710px,102svh,1170px)}
+#shelf-walk .bwalk-full-door{--door-head:22%;--door-side:7.8%}
+@media(max-width:600px){
+ #shelf-walk .bwalk-portico-shell{--portico-height:clamp(535px,89svh,760px)}
+ #shelf-walk .bwalk-full-door{--door-side:7.1%}
+}
 </style>
 </head>
 <body>
@@ -1109,7 +1117,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
   <button class="icon-btn" aria-label="سبد خرید" onclick="showCart()">🛒<span class="count" id="count">۰</span></button>
  </div>
 </header></div></div>
-<div class="wrap"><nav class="nav" aria-label="منوی اصلی"><a class="hot" href="#home">خانه</a><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" onclick="toggleMega()">دسته‌بندی‌ها ▾</button><a href="#showroom">اتاق نمایش</a><a href="#products">محصولات</a><a href="#special">پیشنهادهای ویژه</a><a href="#about">درباره بارچین</a><a href="#contact">تماس با ما</a></nav></div>
+<div class="wrap"><nav class="nav" aria-label="منوی اصلی"><a class="hot" href="#home">خانه</a><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" onclick="toggleMega()">دسته‌بندی‌ها ▾</button><a href="#showroom">اتاق نمایش</a><a href="#products">محصولات</a><a href="#offers">پیشنهادهای ویژه</a><a href="#about">درباره بارچین</a><a href="#contact">تماس با ما</a></nav></div>
 
 
 <div class="progress3d" id="p3d" aria-hidden="true"></div>
@@ -1162,7 +1170,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
    <svg class="edge-shaft" viewBox="0 138 200 335" preserveAspectRatio="none" focusable="false"><use href="#bwalk-column-art"/></svg>
    <svg class="edge-plinth" viewBox="0 473 200 77" preserveAspectRatio="none" focusable="false"><use href="#bwalk-column-art"/></svg>
  </div>
-  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-gallery-entrance.webp?v=silvana-1" alt="" fetchpriority="high" width="1246" height="789"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی فروشگاه" aria-describedby="bwalk-help"></canvas><div id="bwalk-cover" class="bwalk-grand-cover">
+  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-studio-entrance.webp?v=1" alt="" fetchpriority="high" width="1246" height="789"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی فروشگاه" aria-describedby="bwalk-help"></canvas><div id="bwalk-cover" class="bwalk-grand-cover">
 
    <a class="bwalk-full-door" href="#shelf-walk" id="bwalk-hero-cta" aria-label="ورود به سالن سه‌بعدی بارچین">
     <span class="bwalk-stone-portico" aria-hidden="true"></span>
@@ -1178,7 +1186,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
    </a>
    <button id="bwalk-side-entry" type="button" aria-label="باز کردن در فروشگاه از لبهٔ چپ"><span aria-hidden="true">❯</span> ورود</button>
   </div>
-  <button id="silvana-launch" type="button" aria-controls="silvana-panel" aria-expanded="false" hidden><img src="/silvana-warm-preview.webp?v=1" alt="" width="44" height="44" loading="lazy"><span><strong>سیلوانا</strong><small>راهنمای صوتی خرید</small></span></button>
+  <button id="silvana-launch" type="button" aria-controls="silvana-panel" aria-expanded="false" hidden><img src="/silvana-studio-preview.webp?v=1" alt="" width="44" height="44" loading="lazy"><span><strong>سیلوانا</strong><small>راهنمای صوتی خرید</small></span></button>
   <div id="bwalk-hud" hidden><span>بارچین • سالن فروش</span><span id="bwalk-loc">نمای کامل سالن</span><span id="bwalk-alt">ارتفاع دید: ۱٫۹ متر</span></div><div id="bwalk-hover" role="presentation" hidden></div><label id="bwalk-camera-dock" hidden>دوربین <select id="bwalk-camera-select" aria-label="انتخاب دوربین سالن"></select></label></div>
   <div class="bwalk-stone-column is-right" aria-hidden="true">
    <svg class="edge-cap" viewBox="0 0 200 138" preserveAspectRatio="none" focusable="false"><use href="#bwalk-column-art"/></svg>
@@ -1187,7 +1195,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  </div>
  </div>
   <section id="silvana-panel" hidden aria-labelledby="silvana-title">
-    <div class="silvana-portrait-unit"><div class="silvana-window"><canvas id="silvana-model-view" tabindex="0" aria-label="مدل سه‌بعدی سیلوانا؛ با کشیدن یا کلیدهای چپ و راست بچرخان" hidden></canvas><img class="silvana-figure" src="/silvana-warm-preview.webp?v=1" width="124" height="245" loading="lazy" alt="سیلوانا، راهنمای مجازی بارچین"></div><div id="silvana-orbit" role="group" aria-label="زاویهٔ مدل سیلوانا" hidden><button type="button" data-view="front">روبه‌رو</button><button type="button" data-view="profile">نیم‌رخ</button><button type="button" data-view="back">پشت</button></div></div>
+    <div class="silvana-portrait-unit"><div class="silvana-window"><canvas id="silvana-model-view" tabindex="0" aria-label="مدل سه‌بعدی سیلوانا؛ با کشیدن یا کلیدهای چپ و راست بچرخان" hidden></canvas><img class="silvana-figure" src="/silvana-studio-preview.webp?v=1" width="124" height="245" loading="lazy" alt="سیلوانا، راهنمای مجازی بارچین"></div><div id="silvana-orbit" role="group" aria-label="زاویهٔ مدل سیلوانا" hidden><button type="button" data-view="front">روبه‌رو</button><button type="button" data-view="profile">نیم‌رخ</button><button type="button" data-view="back">پشت</button></div></div>
     <div class="silvana-main">
      <header><div><small>میز راهنمای سالن</small><h2 id="silvana-title">سیلوانا، همراه خریدت</h2></div><div class="silvana-tools"><button id="silvana-audio" type="button" aria-pressed="true" aria-label="خاموش کردن صدای سیلوانا">صدا روشن</button><button id="silvana-close" type="button" aria-label="بستن راهنما">×</button></div></header>
      <p id="silvana-reply" role="status">سلام! دنبال چه محصولی می‌گردی؟</p>
@@ -1356,10 +1364,6 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  <div class="recent-row" id="recentRow"></div>
 </section>
 
-<section class="promo" id="special">
- <div class="promo-card" data-tilt><span class="kicker">DESIGN YOUR SPACE</span><h3>زیبایی در جزئیات خانه</h3><p>انتخاب‌هایی که به فضای روزمره شخصیت می‌بخشند؛ ساده، کاربردی و چشم‌نواز.</p><button class="secondary" onclick="filter('خانه')">دیدن محصولات خانه ←</button></div>
- <div class="promo-card" data-tilt><span class="kicker">TECH MEETS LIFE</span><h3>تکنولوژی، به سبک تو</h3><p>ابزارهای کاربردی و طراحی مدرن برای همراهی در لحظه‌های هر روز.</p><button class="secondary" onclick="filter('دیجیتال')">کشف دنیای دیجیتال ←</button></div>
-</section>
 </main>
 
 <footer class="footer" id="about"><div class="wrap">
@@ -2376,6 +2380,6 @@ window.bargchenShelfWalk=Object.freeze({
  details:id=>{if(byId(id))openDetail(id,'spec');}
 });
 </script>
-<script type="module" src="/bargchen-walk.js?v=silvana-warm-1"></script>
+<script type="module" src="/bargchen-walk.js?v=studio-1"></script>
 </body>
 </html>

@@ -101,6 +101,42 @@ function collarCut(center){
   [center*.009,1.162,.126],[center*.023,1.294,.126]
  ];
 }
+let silvanaPhotoData=null;
+const pendingSilvanaFaces=[];
+function useFacePhoto(geo){
+ const paint=({data,width,height})=>{
+  const col=geo.getAttribute('color'),pts=geo.getAttribute('position'),sc=new T.Color(),bc=new T.Color();
+  for(let i=0;i<pts.count;i++){
+   const x=pts.getX(i),y=pts.getY(i),z=pts.getZ(i);
+   const maxX=(()=>{let j=1;while(j<headR.length-1&&headR[j][0]<y)j++;const a=headR[j-1],b=headR[j];return T.MathUtils.lerp(a[1],b[1],(y-a[0])/(b[0]-a[0]))})(), angle=Math.abs(x)/Math.max(.001,maxX);
+   if(z<.025||y<.011||y>.267||angle>.93)continue;
+   const nearEye=Math.max(bell(x-.0355,y-.174,.018,.008),bell(x+.0355,y-.174,.018,.008));
+   const nearLip=bell(x,y-.089,.025,.010);
+   const nearNose=bell(x,y-.119,.015,.006);
+   const f=.94*(1-T.MathUtils.smoothstep(angle,.57,.92))*T.MathUtils.smoothstep(y,.018,.047)*(1-T.MathUtils.smoothstep(y,.227,.268))*(1-.98*nearEye)*(1-.20*nearLip)*(1-.51*nearNose);
+   if(f<.012)continue;
+   const u=Math.min(width-1,Math.max(0,Math.round((x+.090)/.180*(width-1))));
+   const v=Math.min(height-1,Math.max(0,Math.round((.28-y)/.28*(height-1))));
+   const ix=(v*width+u)*4;sc.setRGB(data[ix]/255,data[ix+1]/255,data[ix+2]/255,T.SRGBColorSpace);
+   bc.setRGB(col.getX(i),col.getY(i),col.getZ(i)).lerp(sc,f);
+   col.setXYZ(i,bc.r,bc.g,bc.b);
+  }
+  col.needsUpdate=true;
+ };
+ if(silvanaPhotoData){paint(silvanaPhotoData);return;}
+ pendingSilvanaFaces.push(paint);
+ if(pendingSilvanaFaces.length!==1)return;
+ const img=new Image();
+ img.onload=()=>{
+  const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+  silvanaPhotoData=ctx.getImageData(0,0,canvas.width,canvas.height);
+  for(const cb of pendingSilvanaFaces.splice(0))cb(silvanaPhotoData);
+ };
+ img.onerror=()=>pendingSilvanaFaces.splice(0);
+ img.src=new URL('./silvana-photo-albedo.webp?v=1',import.meta.url).href;
+}
+
 export function createSilvana(){
  const root=new T.Group();root.name='Silvana / full 3D character';
  const body=new T.Group();body.name='Tailored blazer and limbs';root.add(body);
@@ -173,10 +209,10 @@ export function createSilvana(){
  const head=new T.Group();head.name='Face, jewelry, and layered hair';head.position.set(0,1.476,.010);head.scale.set(1.055,.955,1.012);body.add(head);
  const skinBase=new T.Color('#dfaa8d'),rose=new T.Color('#d78b81'),skinShade=new T.Color('#ca9683'),creamSkin=new T.Color('#e9b69a');
  const headMat=new T.MeshPhysicalMaterial({color:'#fff8f1',roughness:.79,specularIntensity:.21,vertexColors:true,side:T.DoubleSide});
- mesh(head,surface(58,72,(u,v)=>facePoint((u+.5)*TAU,v),(u,v,[x,y,z])=>{
+ const faceGeo=surface(148,170,(u,v)=>facePoint((u+.5)*TAU,v),(u,v,[x,y,z])=>{
   const c=Math.max(0,Math.cos((u+.5)*TAU)),blush=.63*bell(Math.abs(x)-.055,y-.120,.022,.023)*c+.10*bell(x,y-.134,.018,.020)*c;
   return skinBase.clone().lerp(skinShade,.12*(1-c)+.16*bell(Math.abs(x)-.049,y-.184,.029,.017)*c).lerp(creamSkin,.24*bell(x,y-.163,.048,.095)*c).lerp(rose,blush);
- }),headMat);
+ });mesh(head,faceGeo,headMat);useFacePhoto(faceGeo);
  for(const side of [-1,1]){
   const outer=ell(head,ear,side*.076,.120,-.002,.015,.034,.016);
   outer.rotation.y=side*.19;
@@ -231,12 +267,12 @@ export function createSilvana(){
   G.setAttribute('normal',new T.Float32BufferAttribute(mergedNormals,3));G.setIndex(mergedIdx);mesh(head,G,mt);
  }
  const eyes=[];
- const ivory=palette('#e7d8d1',.58),iris=palette('#795738',.55),iris2=palette('#9b804a',.51),
+ const ivory=palette('#d2bcb3',.66),iris=palette('#795738',.55),iris2=palette('#9b804a',.51),
   irisRing=palette('#533829',.49),pupil=palette('#221b19',.45),lid=palette('#855748',.89),brow=palette('#65463a',.91),
   eyelid=palette('#d2a08c',.85),catchlight=new T.MeshBasicMaterial({color:'#fff8e4'});
  for(const side of [-1,1]){
   const eyex=side*.0355,y=.174,z=faceDepth(eyex,y);
-  const eye=new T.Group();eye.position.set(eyex,y,z+.0053);eye.rotation.y=side*.265;head.add(eye);eyes.push(eye);eye.scale.x=1.075;
+  const eye=new T.Group();eye.position.set(eyex,y,z+.0053);eye.rotation.y=side*.265;head.add(eye);eyes.push(eye);eye.scale.x=1.01;
   const shape=new T.Shape();shape.moveTo(-.016,0);shape.quadraticCurveTo(-.005,.0085,.004,.0065);
   shape.quadraticCurveTo(.011,.005,.016,0);shape.quadraticCurveTo(.005,-.009,-.007,-.0047);shape.quadraticCurveTo(-.012,-.003,-.016,0);
   mesh(eye,new T.ExtrudeGeometry(shape,{depth:.0025,bevelEnabled:true,bevelSize:.0009,bevelThickness:.001,bevelSegments:2,steps:1,curveSegments:12}),ivory,0,0,0);
@@ -290,6 +326,8 @@ export function createSilvana(){
   head.rotation.y=(still?0:Math.sin(t*.89)*.047);
   head.rotation.z=-.046+(still?0:Math.sin(t*.96)*.017);
   for(const eye of eyes)eye.scale.y=1-(still?0:blink)*.97;
+  const texturedMouth=Boolean(silvanaPhotoData);
+  const opening=!texturedMouth||smile>.17;upperLip.visible=lowerLip.visible=inner.visible=opening;
   upperLip.position.y=smile*.0015;
   lowerLip.position.y=-smile*.0075;
   inner.scale.y=.70+smile*2.9;inner.position.y=-smile*.0015;

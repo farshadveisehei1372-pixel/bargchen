@@ -1,5 +1,5 @@
 import * as T from './bargchen-three-0.169.0.min.js';
-import {createSilvana} from './silvana-character-3d.js?v=warm-1';
+import {createSilvana} from './silvana-character-3d.js?v=studio-1';
 
 export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{}}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
@@ -60,7 +60,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  }
  function batch(root,exclude=new Set()){
   root.updateMatrixWorld(true);const batches=new Map();
-  root.traverse(o=>{if(!o.isMesh||(o.material.map&&o.material!==aoMaterial)||exclude.has(o)||o.isInstancedMesh)return;
+  root.traverse(o=>{if(!o.isMesh||(o.material.map&&o.material!==aoMaterial&&o.material.map!==mdfFinish)||exclude.has(o)||o.isInstancedMesh)return;
    const k=o.geometry.uuid+o.material.uuid;
    if(!batches.has(k))batches.set(k,[]);batches.get(k).push(o);
   });
@@ -102,6 +102,19 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   for(let i=0;i<55;i++){const x=nr()*w,y=nr()*h,r=10+nr()*42;const p=g.createRadialGradient(x,y,0,x,y,r);p.addColorStop(0,'#a9956c18');p.addColorStop(1,'#a9956c00');g.fillStyle=p;g.fillRect(x-r,y-r,r*2,r*2);}
  });
  for(const m of [oak,oakShade,maple]){m.map=woodFinish;m.bumpMap=woodFinish;m.bumpScale=.014;}
+ // The same matte champagne-oak MDF finish is used across every display bay.
+ const mdfFinish=texture(512,256,(g,w,h)=>{
+  g.fillStyle='#d9bb96';g.fillRect(0,0,w,h);
+  for(let i=0;i<620;i++){
+   const y=nr()*h,n=nr()*8,shift=nr()*3;g.strokeStyle=i%4?'#6e4a300a':'#fff4d63a';
+   g.lineWidth=.25+nr()*.60;g.beginPath();for(let x=0;x<=w;x+=16){const v=y+Math.sin(x*.012+n)*shift;x?g.lineTo(x,v):g.moveTo(x,v)}g.stroke();
+  }
+  for(let i=0;i<3200;i++){g.fillStyle=i%2?'#875e3609':'#fff5dc1b';g.fillRect(nr()*w,nr()*h,.9,.55);}
+ });
+ const mdf=pigment('#eddbc3',.78),mdfInset=pigment('#d3b796',.82),mdfEdge=pigment('#c59b72',.57),
+  mdfLine=pigment('#7b6048',.8),metalPin=pigment('#8f7a5e',.50,.44);
+ for(const m of [mdf,mdfInset,mdfEdge]){m.map=mdfFinish;m.bumpMap=mdfFinish;m.bumpScale=.003;}
+ // Cache mapped static panels together with their material; retain independent sign and light washes.
  cream.map=plaster;cream.bumpMap=plaster;cream.bumpScale=.007;
  jade.map=fabricFinish;jade.bumpMap=fabricFinish;jade.bumpScale=.007;
  const aoTex=texture(96,96,(g,w,h)=>{
@@ -143,17 +156,25 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  }
  const innerwall=new T.MeshStandardMaterial({color:'#ddd5c5',map:plaster,bumpMap:plaster,bumpScale:.02,roughness:.91,side:T.BackSide});
  const ceiling=new T.MeshStandardMaterial({color:'#dbd0c0',map:plaster,roughness:.9,side:T.DoubleSide});
- make(room,new T.CylinderGeometry(14.05,14.05,5.15,112,1,true),innerwall,0,2.52,0);
- make(room,new T.CircleGeometry(14.02,112),ceiling,0,5.07,0).rotation.x=PI/2;
- for(const [r,y,m,t] of [[13.60,4.91,oakShade,.056],[13.21,4.86,led,.020],[10.52,4.88,cream,.075],[10.37,4.83,led,.025],[4.48,4.92,cream,.125],[4.42,4.86,led,.023],[2.12,4.81,brass,.043],[2.03,4.75,led,.024]]){
+ make(room,new T.CylinderGeometry(14.05,14.05,6.85,112,1,true),innerwall,0,3.37,0);
+ make(room,new T.CircleGeometry(14.02,112),ceiling,0,6.77,0).rotation.x=PI/2;
+ // High clerestory, suspended light rails and a sculpted central ceiling medallion.
+ for(const [r,y,m,t] of [[13.62,6.51,mdfEdge,.066],[13.31,6.44,led,.026],[10.61,6.50,cream,.079],[10.44,6.45,led,.024],[5.60,6.57,mdfEdge,.077],[5.48,6.48,led,.023],[2.98,6.63,cream,.153],[2.93,6.52,led,.022],[8.46,5.94,deep,.043],[8.46,5.885,led,.017]]){
   crown(room,m,r,t,y);
  }
- for(let i=0;i<50;i++){
-  const a=i*TAU/50,[x,z]=rad(a,11.52);
-  const o=box(room,i%5===0?oakShade:oak,x,4.94,z,.105,.055,3.85);o.rotation.y=-a;
- }
- for(let i=0;i<28;i++){
-  const a=i*TAU/28,[x,z]=rad(a,10.51);disk(room,deep,x,4.66,z,.105,.23);disk(room,led,x,4.53,z,.078,.025);
+ const grille=pigment('#aaa08f',.82);
+ for(let i=0;i<36;i++){
+  const a=i*TAU/36,[x,z]=rad(a,11.72);
+  const o=box(room,mdf,x,6.62,z,.112,.103,3.83);o.rotation.y=-a;
+  if(i%2===0){
+   const [sx,sz]=rad(a,8.46);disk(room,grille,sx,6.27,sz,.017,.74);disk(room,deep,sx,6.64,sz,.072,.036);
+   disk(room,deep,sx,5.81,sz,.107,.144);disk(room,led,sx,5.732,sz,.081,.017);
+  }
+  if(i%6===0){
+   const vent=new T.Group();vent.position.set(x,6.56,z);vent.rotation.y=-a;room.add(vent);
+   box(vent,cream,0,0,0,.58,.035,.25);
+   for(let q=-4;q<=4;q++)box(vent,grille,q*.053,-.021,0,.017,.007,.18);
+  }
  }
  // Low central display, so both the arc and the floor stay open for navigation.
  
@@ -199,16 +220,17 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   g.fillStyle=gradient;g.fillRect(0,0,w,h);
  });
  const washMat=new T.MeshBasicMaterial({map:backwash,transparent:true,opacity:.83,depthWrite:false});
- const glassGeo=new T.PlaneGeometry(3.82,.73),washGeo=new T.PlaneGeometry(4.0,.76);
+ const glassGeo=new T.PlaneGeometry(3.82,1.21),washGeo=new T.PlaneGeometry(4.0,.76);
  const bays=[]; const bayRing=new T.TorusGeometry(1,.018,10,40,Math.PI);
  for(let i=0;i<N;i++){
   const a=i*STEP,[x,z]=rad(a,R);const g=new T.Group();g.position.set(x,0,z);g.rotation.y=-a;room.add(g);bays.push(g);
   const [title,subtitle]=guides[i%guides.length];
-  const windowFrame=new T.Group();windowFrame.position.set(0,4.23,-1.11);g.add(windowFrame);
-  rounded(windowFrame,oakShade,0,0,0,3.98,.85,.105,.049);
+  const windowFrame=new T.Group();windowFrame.position.set(0,5.32,-1.22);g.add(windowFrame);
+  rounded(windowFrame,mdfEdge,0,0,0,4.02,1.36,.135,.049);
   make(windowFrame,glassGeo,highGlass,0,0,.067);
-  for(const xx of [-1.04,0,1.04])box(windowFrame,oakShade,xx,0,.078,.031,.74,.032);
-  box(windowFrame,oak,0,-.372,.095,3.88,.044,.23);
+  for(const xx of [-1.04,0,1.04])box(windowFrame,mdfEdge,xx,0,.081,.044,1.24,.032);
+  box(windowFrame,mdf,0,-.622,.095,3.88,.048,.29)
+  box(windowFrame,mdfEdge,0,.218,.088,3.87,.043,.041);;
   // Adjustable spot heads and recessed cable track above each window bay.
   box(g,trackCase,0,4.724,.36,3.15,.048,.077);
   for(const xx of [-1.12,1.12]){
@@ -220,35 +242,40 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
    disk(g,trackRim,xx,4.68,.35,.035,.068);
   }
   contact(g,0,.017,.32,4.75,2.1);
-  box(g,deep,0,1.77,-.67,4.22,3.56,.16);
-  box(g,i%3===0?jade:i%3===1?oakShade:cream,0,1.79,-.56,4.04,3.41,.095);
-  for(let j=0;j<11;j++)box(g,i%3===2?oak:maple,-1.91+j*.382,1.58,-.496,.020,2.94,.035);
+  box(g,mdfInset,0,1.77,-.67,4.22,3.56,.16);
+  box(g,mdf,0,1.79,-.56,4.04,3.41,.095);
+  for(let j=0;j<7;j++)box(g,mdfInset,-1.71+j*.57,1.62,-.507,.013,3.16,.009);
   for(const xx of [-2.08,2.08]){
-   box(g,deep,xx,1.82,0,.15,3.65,1.19);box(g,brass,xx,1.87,.612,.014,3.58,.024);
-   box(g,led,xx*.95,1.69,.55,.010,2.82,.017);
+   box(g,mdf,xx,1.82,0,.15,3.65,1.19);box(g,mdfEdge,xx,1.82,.600,.154,3.64,.026);
+   box(g,led,xx*.95,1.69,.55,.009,2.82,.014);
+   for(let j=0;j<20;j++)box(g,mdfLine,xx*.963,.44+j*.129,-.30,.009,.011,.012);
   }
   for(const y of tiers){
-   box(g,oak,0,y,0,4.05,.079,1.12);box(g,brass,0,y,.595,4.03,.026,.034);
-   box(g,trackCase,0,y-.046,.36,3.75,.024,.044);
-   box(g,led,0,y-.061,.361,3.66,.008,.024);make(g,washGeo,washMat,0,y+.42,-.467);
-   for(const xb of [-1.25,0,1.25]){
-    const gg=rounded(g,deep,xb,y+.005,.619,.65,.089,.045,.02);gg.rotation.x=-.14;
-   }
+   box(g,mdf,0,y,0,4.05,.072,1.12);rounded(g,mdfEdge,0,y,.561,4.08,.070,.077,.022);
+   box(g,mdfLine,0,y-.043,.365,3.73,.014,.042);
+   box(g,led,0,y-.052,.363,3.58,.007,.021);make(g,washGeo,washMat,0,y+.42,-.467);
+   for(const xb of [-1.25,0,1.25]){const gg=rounded(g,mdfInset,xb,y+.005,.616,.65,.089,.045,.02);gg.rotation.x=-.14;}
   }
-  box(g,oakShade,0,.097,.40,4.08,.18,.35);box(g,brass,0,.135,.585,4.08,.021,.022);
-  rounded(g,deep,0,3.47,.22,4.11,.33,.70,.07);
-  box(g,ledGold,0,3.265,.54,3.82,.013,.018);
-  sign(g,title,subtitle,1.73,.26,0,3.49,.582,'#293a31','#ebdfce');
+  for(const x of [-1.38,0,1.38]){
+   rounded(g,mdf, x,.146,.490,1.32,.19,.28,.018);
+   rounded(g,mdfEdge,x,.166,.639,.202,.019,.019,.007);
+   for(const q of [-1,1])box(g,metalPin,x+q*.079,.166,.652,.013,.012,.010);
+  }
+  box(g,mdfInset,0,.044,.365,4.08,.078,.39);
+  rounded(g,mdf,0,3.47,.22,4.11,.36,.70,.09);
+  rounded(g,mdfEdge,0,3.47,.57,4.075,.302,.044,.072);
+  box(g,ledGold,0,3.264,.54,3.82,.013,.017);
+  sign(g,title,subtitle,1.73,.239,0,3.48,.600,'#435747','#f7ecd9');
   const bayNo=String(i+1).padStart(2,'0').replace(/[0-9]/g,k=>'۰۱۲۳۴۵۶۷۸۹'[k]);
   sign(g,bayNo,'',.253,.19,-1.69,3.49,.582,'#384b3f','#fff2de');
-  if(i%2===0){
-   const a=make(g,bayRing,cream,0,3.63,-.69,1.98,.83,1.64);a.rotation.z=0;
-   const band=make(g,bayRing,brass,0,3.63,-.709,1.93,.783,1.11);
+  {
+   const a=make(g,bayRing,mdf,0,3.64,-.69,1.98,.87,1.64);a.rotation.z=0;
+   const band=make(g,bayRing,brass,0,3.64,-.709,1.93,.816,1.11);
    box(g,cream,1.982,3.03,-.69,.041,1.23,.074);box(g,cream,-1.982,3.03,-.69,.041,1.23,.074);
    box(g,cream,0,4.11,-.66,.19,.075,.075);
   }
   const [ax,az]=rad(a+STEP/2,13.21),arch=new T.Group();arch.position.set(ax,0,az);arch.rotation.y=-(a+STEP/2);room.add(arch);
-  box(arch,oakShade,0,2.15,0,.25,4.3,.46);box(arch,brass,0,2.32,.236,.05,3.42,.033);
+  box(arch,mdfInset,0,3.24,0,.25,6.48,.46);box(arch,brass,0,2.32,.236,.05,3.42,.033);
   box(arch,led,0,2.26,.265,.022,2.43,.017);
  }
  // Plant leaves, information kiosk and boutique fixtures.
@@ -465,7 +492,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  }
  const demoCardGeo=new T.PlaneGeometry(.33,.171);
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- const stops={entrance:{pose:[0,10.04,1.98,0,-.041,60],label:'نمای کامل سالن'},
+ const stops={entrance:{pose:[0,10.34,2.20,0,.054,66],label:'نمای کامل سالن'},
   panorama:{pose:[0,8.38,3.98,0,-.285,70],label:'پانوراما از بالا'},
   table:{pose:[.08,3.70,1.45,0,-.18,49],label:'میز تجربه'},
   concierge:{pose:[...rad(deskAngle,7.75),1.48,-deskAngle,-.025,41],label:'میز سیلوانا'},
@@ -473,7 +500,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},
   lifestyle:{bay:12,tier:1,label:'سبک زندگی'},featured:{bay:10,tier:1,label:'منتخب بارچین'},
   lower:{bay:3,tier:0,label:'قفسهٔ پایین'},upper:{bay:2,tier:3,label:'قفسهٔ بالا'}};
- let frame=0,x=0,z=10.04,y=1.98,yaw=0,pitch=-.057,zoom=59,activeBay=0;
+ let frame=0,x=0,z=10.34,y=2.20,yaw=0,pitch=.054,zoom=66,activeBay=0;
  let orbitAngle=0;
  function currentTier(){return y<1.17?0:y<1.96?1:y<2.66?2:3;}
  function nearestHeading(){
