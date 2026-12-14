@@ -4,7 +4,7 @@ let walk=null,loading=false,opening=false,fallback=false,current='entrance';
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
 const stations={entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز تجربه',concierge:'میز سیلوانا',
  left:'خانه و دکور',rear:'دیجیتال',right:'مد و اکسسوری',decor:'روشنایی و دکور',lifestyle:'سبک زندگی',
- featured:'منتخب بارچین',lower:'قفسهٔ پایین',upper:'قفسهٔ بالا',tv:'تلویزیون سالن'};
+ featured:'منتخب بارچین',lower:'قفسهٔ پایین',upper:'قفسهٔ بالا'};
 const cameraSelect=$('#bwalk-camera-select');
 for(const [id,label] of Object.entries(stations)){const option=document.createElement('option');option.value=id;option.textContent=label;cameraSelect.append(option);}
 cameraSelect.addEventListener('change',()=>selectStation(cameraSelect.value));
@@ -33,67 +33,61 @@ for(const button of orbitBar.querySelectorAll('button')){
   for(const other of orbitBar.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
  });
 }
-const tvDialog=$('#barg-tv'),tvVideo=$('#barg-tv-video'),tvLaunch=$('#barg-tv-launch'),tvMsg=$('#barg-tv-status');
-const channelButtons=[...tvDialog.querySelectorAll('[data-tv-channel]')];
-const tvBreak=12.5;let tvSeek=null,lastTvFocus=null,tvFailed=false,inRoom=false;
-function tvLabel(){
- const active=tvVideo.currentTime>=tvBreak?'pustar':'bargchen';
- for(const b of channelButtons)b.setAttribute('aria-current',String(b.dataset.tvChannel===active));
+const tvCorner=$('#barg-tv-corner'),tvVideo=$('#barg-tv-video'),tvPower=$('#barg-tv-power'),tvMsg=$('#barg-tv-state');
+let tvEntered=false,tvVisible=true,tvPowered=false,tvRequested=false,tvAttempt=0;
+const tvStorage='bc_showroom_tv';
+let tvAllowed=true;
+try{tvAllowed=localStorage.getItem(tvStorage)!=='off';}catch{}
+const tvInFrame=()=>tvEntered&&tvVisible&&tvPowered&&!document.hidden&&!tvVideo.paused;
+function tvUI(){
+ tvCorner.classList.toggle('powered',tvPowered);
+ tvPower.setAttribute('aria-pressed',String(tvPowered));
+ tvPower.querySelector('span').textContent=tvPowered?'خاموش کن':'روشن کن';
+ walk?.setTVPower(tvPowered);
+}
+function stopTv(){
+ tvAttempt++;tvRequested=false;tvVideo.pause();tvPowered=false;tvUI();
 }
 function tvPlay(){
- if(tvFailed)return;
- tvVideo.play().then(()=>{tvMsg.textContent='بارچین و پوستارکو به‌ترتیب پخش می‌شن. کنترل صدا روی خود تلویزیونه.';}).catch(err=>{
-  if(err.name!=='AbortError'&&tvDialog.open)tvMsg.textContent='برای شروع، دکمهٔ پخش روی تلویزیون رو بزن.';
+ if(!tvEntered||!tvVisible||document.hidden||!tvAllowed||tvRequested||tvPowered)return;
+ const attempt=++tvAttempt;tvRequested=true;tvMsg.textContent='';
+ tvVideo.muted=false;tvVideo.play().then(()=>{
+  if(attempt!==tvAttempt)return;
+  tvRequested=false;tvPowered=true;tvUI();walk?.tvFrames(tvInFrame);
+ }).catch(e=>{
+  if(attempt!==tvAttempt)return;
+  tvRequested=false;tvPowered=false;tvUI();
+  if(e.name!=='AbortError')tvMsg.textContent=e.name==='NotAllowedError'?'برای پخش صدا، «روشن کن» رو بزن.':'پخش آماده نیست. دوباره روشن کن.';
  });
 }
-function switchAd(name){
- tvSeek=name==='pustar'?tvBreak:0;
- if(tvVideo.readyState>0){tvVideo.currentTime=tvSeek;tvSeek=null;tvLabel();}
- tvPlay();
-}
-tvVideo.addEventListener('loadedmetadata',()=>{if(tvSeek!==null){tvVideo.currentTime=tvSeek;tvSeek=null;}tvLabel();});
-tvVideo.addEventListener('timeupdate',tvLabel);
-tvVideo.addEventListener('seeked',()=>walk?.draw());
-tvVideo.addEventListener('pause',()=>walk?.draw());
-tvVideo.addEventListener('error',()=>{tvFailed=true;tvMsg.textContent='ویدیو فعلاً در دسترس نیست. متن تبلیغ‌ها و لینک‌ها همین‌جا هستن.';});
-for(const button of channelButtons)button.addEventListener('click',()=>switchAd(button.dataset.tvChannel));
-function openTv(){
- if(tvDialog.open)return;
- lastTvFocus=document.activeElement;
- if(!panel.hidden)hideSilvana();else stopVoice();
- inRoom=false;selectStation('tv',false);tvInRoom.hidden=fallback||!walk;tvDialog.showModal();tvPlay();
-}
-tvLaunch.addEventListener('click',openTv);
-const tvInRoom=$('#barg-tv-inroom');
-$('#barg-tv-close').addEventListener('click',()=>tvDialog.close());
-$('#tv-bargchen-link').addEventListener('click',()=>tvDialog.close('products'));
-tvInRoom.addEventListener('click',()=>{
- if(!walk||fallback)return;
- tvDialog.close('room');inRoom=true;selectStation('tv',false);
- tvVideo.play().catch(()=>{inRoom=false;openTv();});
+tvPower.addEventListener('click',()=>{
+ if(tvPowered||tvRequested){
+  tvAllowed=false;try{localStorage.setItem(tvStorage,'off');}catch{}
+  stopTv();tvMsg.textContent='';
+ }else{
+  tvAllowed=true;try{localStorage.setItem(tvStorage,'on');}catch{}
+  tvVisible=true;tvPlay();
+ }
 });
-tvDialog.addEventListener('close',()=>{
- const intoRoom=tvDialog.returnValue==='room';inRoom=intoRoom;
- if(!intoRoom)tvVideo.pause();
- walk?.draw();
- if(intoRoom){canvas.focus({preventScroll:true});walk?.tvFrames(inFrame);}
- else if(tvDialog.returnValue!=='products')(lastTvFocus?.isConnected?lastTvFocus:tvLaunch)?.focus({preventScroll:true});
- tvDialog.returnValue='';
+tvVideo.addEventListener('error',()=>{stopTv();tvMsg.textContent='ویدیو فعلاً در دسترس نیست.';});
+new IntersectionObserver(es=>{
+ const was=tvVisible;tvVisible=es[0].isIntersecting;
+ if(tvEntered&&!tvVisible)stopTv();
+ else if(tvEntered&&tvVisible&&!was)tvPlay();
+},{threshold:.08}).observe($('.bwalk-stage'));
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)stopTv();else tvPlay();
 });
-const inFrame=()=>inRoom&&!tvDialog.open&&!document.hidden;
-tvVideo.addEventListener('playing',()=>walk?.tvFrames(inFrame));
-new IntersectionObserver(es=>{if(inRoom&&!tvDialog.open&&!es[0].isIntersecting){inRoom=false;tvVideo.pause();}},{threshold:.1}).observe(canvas);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){inRoom=false;tvVideo.pause();}});
 let canTalk=true,player=null;
-function stopVoice(){if(player){player.pause();player=null;}motion.voice(null,'');}
+function stopVoice(){if(player){player.pause();player=null;}motion.voice(null,'');tvVideo.volume=1;}
 function readSilvana(key){
  stopVoice();if(!canTalk)return;
- const clip=new Audio('/silvana-guide-'+key+'.mp3?v=1');player=clip;motion.voice(clip,key);
- clip.play().catch(()=>{if(player===clip){player=null;motion.voice(null,'');}});
+ const clip=new Audio('/silvana-guide-'+key+'.mp3?v=1');player=clip;motion.voice(clip,key);tvVideo.volume=.12;
+ clip.addEventListener('ended',()=>{if(player===clip)stopVoice();},{once:true});
+ clip.play().catch(()=>{if(player===clip)stopVoice();});
 }
 function say(key,message){reply.textContent=message;readSilvana(key);}
 function showSilvana(from){
- tvVideo.pause();
  if(!panel.hidden){if(from==='launcher'){hideSilvana();return;}panel.scrollIntoView({block:'nearest'});return;}
  panel.hidden=false;motion.portrait(true);setupSilvanaModel();launcher.setAttribute('aria-expanded','true');
  say('hello','سلام! من سیلوانا هستم. اسم کالا رو بگو یا یکی از بخش‌های سالن رو انتخاب کن.');
@@ -175,13 +169,12 @@ function hover(p){
  hint.hidden=!p;
  hint.textContent=p?(p.price!=null?p.name+' • '+fa.format(p.price)+' تومان':p.name):'';
 }
-function selectStation(n,open=true){
+function selectStation(n){
  if(!Object.hasOwn(stations,n))return;
  current=n;cameraSelect.value=n;
- if(fallback){if(n!=='tv')preview(n);$('#bwalk-loc').textContent=stations[n];}
+ if(fallback){preview(n);$('#bwalk-loc').textContent=stations[n];}
  else walk?.station(n);
  controls.querySelectorAll('[data-station]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.station===n)));
- if(n==='tv'&&open)openTv();
 }
 function refreshCatalog(){
  catalog.replaceChildren(...bridge().products().map(p=>{
@@ -201,7 +194,7 @@ function refreshCatalog(){
 function ready(){
  $('#bwalk-cover').hidden=true;$('#bwalk-hud').hidden=false;controls.hidden=false;
  guide.hidden=fallback;launcher.hidden=false;$('#bwalk-camera-dock').hidden=false;$('#bwalk-alt').hidden=fallback;controls.querySelectorAll('[data-spatial]').forEach(b=>b.hidden=fallback);
- tvLaunch.hidden=false;refreshCatalog();selectStation(current,false);
+ tvCorner.hidden=false;tvUI();walk?.tvFrames(tvInFrame);refreshCatalog();selectStation(current);
 }
 function lowMode(){
  fallback=true;motion.detail(false);hover(null);canvas.hidden=true;poster.hidden=false;ready();
@@ -216,10 +209,10 @@ async function enter(){
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=tv-1'),
+   import('./bargchen-floor.js?v=tv-corner-1'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
-  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model'),television:openTv,tvVideo});
+  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model'),tvVideo});
   walk.setProducts(bridge().products());canvas.hidden=false;poster.hidden=true;ready();walk.draw();canvas.focus({preventScroll:true});
   status('روی مدل کالا بزن، یا از گزینهٔ «نمایش روی قفسه» مستقیم کنارش برو.');
  }catch{lowMode();}
@@ -228,7 +221,7 @@ async function enter(){
 async function openDoor(ev){
  if(ev.currentTarget.tagName==='A' && (ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey))return;
  ev.preventDefault();if(opening||loading)return;
- const trigger=$('#bwalk-hero-cta');opening=true;trigger.classList.add('bwalk-opening');
+ const trigger=$('#bwalk-hero-cta');opening=true;tvEntered=true;tvVisible=true;tvCorner.hidden=false;tvPlay();trigger.classList.add('bwalk-opening');
  try{
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
    await new Promise(resolve=>setTimeout(resolve,695));
