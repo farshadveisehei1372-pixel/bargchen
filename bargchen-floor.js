@@ -50,7 +50,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
   const ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,640,192);
   ctx.strokeStyle='#c2a370';ctx.lineWidth=4;ctx.strokeRect(7,7,626,178);
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
-  ctx.fillStyle=fg;ctx.font='bold 62px Tahoma,Arial,sans-serif';ctx.fillText(title,320,sub?72:96,594);
+  ctx.fillStyle=fg;ctx.font='800 61px Bargchen Estedad, Tahoma, Arial, sans-serif';ctx.fillText(title,320,sub?72:96,594);
   if(sub){ctx.direction='ltr';ctx.font='31px Tahoma,Arial,sans-serif';ctx.fillText(sub,320,139,590);}
   const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;
   tx.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
@@ -155,12 +155,23 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
   const a=i*TAU/28,[x,z]=rad(a,8.1);disk(room,deep,x,4.66,z,.105,.23);disk(room,led,x,4.53,z,.078,.025);
  }
  // Low central display, so both the arc and the floor stay open for navigation.
- disk(room,deep,0,.088,0,1.82,.17);disk(room,brass,0,.173,0,1.84,.045);
- disk(room,cream,0,.227,0,1.72,.1);disk(room,jade,0,.283,0,1.59,.035);
- crown(room,brass,1.70,.014,.28);contact(room,0,.019,0,4.45,4.45);
- const centerSign=new T.Group();centerSign.position.set(0,.58,-.8);centerSign.rotation.y=0;room.add(centerSign);
+ 
+ 
+ 
+ // A timber product table with an open base keeps the middle of the store legible.
+ const table=new T.Group();room.add(table);
+ const stoneFoot=pigment('#646b5b',.58);stoneFoot.map=plaster;
+ for(const xx of [-1.12,1.12]){
+  rounded(table,oakShade,xx,.34,0,.105,.68,.85,.042);
+  rounded(table,stoneFoot,xx,.032,0,.20,.064,.91,.025);
+ }
+ rounded(table,oakShade,0,.649,0,3.23,.084,1.25,.224);
+ rounded(table,maple,0,.733,0,3.31,.084,1.28,.222);
+ rounded(table,cream,0,.786,0,3.04,.018,1.10,.160);
+ contact(table,0,.021,0,3.94,1.78);
+ const centerSign=new T.Group();centerSign.position.set(0,1.019,-.47);centerSign.rotation.y=0;room.add(centerSign);
  rounded(centerSign,deep,0,0,0,1.13,.37,.09,.055);
- sign(centerSign,'بارچین','ROTUNDA',1,.29,0,0,.055);
+ sign(centerSign,'میز تجربه','BARGCHEN',1,.28,0,0,.055);
  const guides=[
   ['دیجیتال','STUDIO AUDIO',['headphones','speaker']],
   ['خانه و دکور','HOME STUDIO',['lamp','clock','mug']],
@@ -184,7 +195,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
  });
  const washMat=new T.MeshBasicMaterial({map:backwash,transparent:true,opacity:.83,depthWrite:false});
  const glassGeo=new T.PlaneGeometry(3.82,.73),washGeo=new T.PlaneGeometry(4.0,.76);
- const bays=[];
+ const bays=[]; const bayRing=new T.TorusGeometry(1,.018,10,40,Math.PI);
  for(let i=0;i<N;i++){
   const a=i*STEP,[x,z]=rad(a,R);const g=new T.Group();g.position.set(x,0,z);g.rotation.y=-a;room.add(g);bays.push(g);
   const [title,subtitle]=guides[i%guides.length];
@@ -212,6 +223,14 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
   rounded(g,deep,0,3.47,.22,4.11,.33,.70,.07);
   box(g,ledGold,0,3.265,.54,3.82,.013,.018);
   sign(g,title,subtitle,1.73,.26,0,3.49,.582,'#293a31','#ebdfce');
+  const bayNo=String(i+1).padStart(2,'0').replace(/[0-9]/g,k=>'۰۱۲۳۴۵۶۷۸۹'[k]);
+  sign(g,bayNo,'',.253,.19,-1.69,3.49,.582,'#384b3f','#fff2de');
+  if(i%2===0){
+   const a=make(g,bayRing,cream,0,3.63,-.69,1.98,.83,1.64);a.rotation.z=0;
+   const band=make(g,bayRing,brass,0,3.63,-.709,1.93,.783,1.11);
+   box(g,cream,1.982,3.03,-.69,.041,1.23,.074);box(g,cream,-1.982,3.03,-.69,.041,1.23,.074);
+   box(g,cream,0,4.11,-.66,.19,.075,.075);
+  }
   const [ax,az]=rad(a+STEP/2,10.43),arch=new T.Group();arch.position.set(ax,0,az);arch.rotation.y=-(a+STEP/2);room.add(arch);
   box(arch,oakShade,0,2.15,0,.25,4.3,.46);box(arch,brass,0,2.32,.236,.05,3.42,.033);
   box(arch,led,0,2.26,.265,.022,2.43,.017);
@@ -365,13 +384,13 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
     if(!price[key]){
      const can=document.createElement('canvas');can.width=384;can.height=66;const c=can.getContext('2d');
      c.fillStyle='#263e35';c.fillRect(0,0,384,66);c.fillStyle='#fff0cb';c.textAlign='center';c.textBaseline='middle';c.direction='rtl';
-     c.font='bold 29px Tahoma,Arial';c.fillText(p.price.toLocaleString('fa-IR')+' تومان',192,33);
+     c.font='700 29px Bargchen Vazirmatn, Tahoma, Arial';c.fillText(p.price.toLocaleString('fa-IR')+' تومان',192,33);
      const texture=new T.CanvasTexture(can);texture.colorSpace=T.SRGBColorSpace;price[key]=new T.MeshBasicMaterial({map:texture});priceMaps.push(texture);
     }
     const label=make(g,priceGeo,price[key],x,tiers[t]+.006,.647);label.rotation.x=-.14;
    }
   }
-  const plinth=new T.Group();plinth.position.set(0,.315,0);inventory.add(plinth);
+  const plinth=new T.Group();plinth.position.set(0,.795,0);inventory.add(plinth);
   for(let j=0;j<3;j++){const p=products[[0,2,6][j]]??products[j];const x=(j-1)*.69;
    const pedestal=[.105,.171,.061][j];disk(plinth,j===1?cream:oak,x,pedestal/2,0,.27,pedestal);
    const o=model(p.model);o.position.set(x,pedestal+.004,0);o.rotation.y=(j-1)*.21;o.scale.setScalar(1.28);plinth.add(o);contact(plinth,x,pedestal+.002,0,.51,.51);
@@ -466,5 +485,5 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{}}){
  canvas.addEventListener('pointerup',e=>{if(down&&!down.changed){const id=hitAt(e);if(id!=null)pick(id);}if(down?.changed)observe();down=null;});
  canvas.addEventListener('pointerleave',()=>{if(!down){hoverId=null;hover(null);canvas.style.cursor='';}});
  canvas.addEventListener('pointercancel',()=>{down=null;});
- station('entrance');return{setProducts,move,station,tier,circle,hunt,draw:tick};
+ station('entrance');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick};
 }

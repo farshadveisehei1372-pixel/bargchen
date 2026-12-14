@@ -3,12 +3,23 @@ let walk=null,loading=false,opening=false,fallback=false,current='entrance';
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
 const stations={entrance:'نمای کامل سالن',left:'خانه و دکور',rear:'دیجیتال',right:'مد و اکسسوری',upper:'قفسهٔ بالا'};
 const fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2});
+const guide=$('#bwalk-guide'),bayMap=$('#bwalk-bays');
+const names=['دیجیتال','خانه و دکور','مد و اکسسوری','منتخب بارچین','دکور و روشنایی','سبک زندگی','تکنولوژی'];
+const znum=new Intl.NumberFormat('fa-IR',{minimumIntegerDigits:2,useGrouping:false});
+bayMap.replaceChildren(...Array.from({length:14},(_,i)=>{
+ const b=document.createElement('button');b.type='button';b.dataset.bay=String(i);b.textContent=znum.format(i+1);
+ b.setAttribute('aria-label','قفسهٔ '+znum.format(i+1)+'، '+names[i%7]);
+ b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',()=>{if(fallback)return;walk?.bay(i);$('#shelf-walk').scrollIntoView();});
+ return b;
+}));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src='/bargchen-natural-'+n+'.webp';}
+function preview(n){poster.src='/bargchen-atelier-'+n+'.webp';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
+ bayMap.querySelectorAll('[data-bay]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.bay)===v.bay)));
  controls.querySelectorAll('[data-tier]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tier)===v.tier)));
 }
 function hover(p){
@@ -39,7 +50,7 @@ function refreshCatalog(){
 }
 function ready(){
  $('#bwalk-cover').hidden=true;$('#bwalk-hud').hidden=false;controls.hidden=false;
- $('#bwalk-alt').hidden=fallback;controls.querySelectorAll('[data-spatial]').forEach(b=>b.hidden=fallback);
+ guide.hidden=fallback;$('#bwalk-alt').hidden=fallback;controls.querySelectorAll('[data-spatial]').forEach(b=>b.hidden=fallback);
  refreshCatalog();selectStation(current);
 }
 function lowMode(){
@@ -54,7 +65,10 @@ async function enter(){
  if(fallback){controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});return;}
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
-  const {initWalk}=await import('./bargchen-floor.js?v=natural-4');
+  const [{initWalk}]=await Promise.all([
+   import('./bargchen-floor.js?v=atelier-5'),
+   Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
+  ]);
   walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover});
   walk.setProducts(bridge().products());canvas.hidden=false;poster.hidden=true;ready();walk.draw();canvas.focus({preventScroll:true});
   status('روی مدل کالا بزن، یا از گزینهٔ «نمایش روی قفسه» مستقیم کنارش برو.');
