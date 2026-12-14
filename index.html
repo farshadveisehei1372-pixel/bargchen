@@ -1058,7 +1058,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  position:absolute;display:block;width:100%!important;height:100%!important;max-height:none!important;
  inset:0;object-position:18% top;object-fit:cover;
 }
-.silvana-window canvas{opacity:0}
+.silvana-window canvas{opacity:1}
 .silvana-window.is-animated canvas{opacity:1}
 .silvana-window.is-animated img{visibility:hidden}
 @media(max-width:850px){#shelf-walk .bwalk-portico-shell{--column-width:clamp(46px,8.7vw,72px)}}
@@ -1066,6 +1066,24 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  #shelf-walk .bwalk-portico-shell{--column-width:clamp(27px,9vw,54px);border-radius:16px}
  #shelf-walk .bwalk-full-door{--door-side:7.1%}
  .silvana-window{align-self:start;width:clamp(66px,21vw,100px)}
+}
+
+/* The optional close-up renderer uses actual geometry and pointer/keyboard orbit. */
+#silvana-panel .silvana-portrait-unit{align-self:start;min-width:0}
+#silvana-panel .silvana-window{width:clamp(115px,21vw,220px);aspect-ratio:3/4}
+#silvana-panel .silvana-window .silvana-figure{object-position:center center}
+#silvana-panel .silvana-window.is-model{background:radial-gradient(ellipse at 38% 30%,#607164,#303f38 70%,#1c3229)}
+#silvana-panel .silvana-window.is-model .silvana-figure{display:none!important}
+#silvana-model-view{opacity:1;cursor:grab;touch-action:none}
+#silvana-model-view:active{cursor:grabbing}
+#silvana-model-view:focus-visible{outline:2px solid #e5bf83;outline-offset:-3px}
+#silvana-orbit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:5px}
+#silvana-orbit button{padding-inline:3px;min-width:0;white-space:nowrap;min-height:31px;font-size:.68rem}
+#silvana-orbit button[aria-pressed=true]{background:#627f63;border-color:#e4c28e}
+@media(max-width:600px){
+ #silvana-panel .silvana-window{width:clamp(78px,27vw,160px)}
+ #silvana-orbit{grid-template-columns:1fr}
+ #silvana-orbit button{min-height:30px}
 }
 </style>
 </head>
@@ -1160,7 +1178,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
    </a>
    <button id="bwalk-side-entry" type="button" aria-label="باز کردن در فروشگاه از لبهٔ چپ"><span aria-hidden="true">❯</span> ورود</button>
   </div>
-  <button id="silvana-launch" type="button" aria-controls="silvana-panel" aria-expanded="false" hidden><img src="/silvana-concierge.webp?v=1" alt="" width="44" height="44" loading="lazy"><span><strong>سیلوانا</strong><small>راهنمای صوتی خرید</small></span></button>
+  <button id="silvana-launch" type="button" aria-controls="silvana-panel" aria-expanded="false" hidden><img src="/silvana-mesh-preview.webp?v=mesh-1" alt="" width="44" height="44" loading="lazy"><span><strong>سیلوانا</strong><small>راهنمای صوتی خرید</small></span></button>
   <div id="bwalk-hud" hidden><span>بارچین • سالن فروش</span><span id="bwalk-loc">نمای کامل سالن</span><span id="bwalk-alt">ارتفاع دید: ۱٫۹ متر</span></div><div id="bwalk-hover" role="presentation" hidden></div><label id="bwalk-camera-dock" hidden>دوربین <select id="bwalk-camera-select" aria-label="انتخاب دوربین سالن"></select></label></div>
   <div class="bwalk-stone-column is-right" aria-hidden="true">
    <svg class="edge-cap" viewBox="0 0 200 138" preserveAspectRatio="none" focusable="false"><use href="#bwalk-column-art"/></svg>
@@ -1169,7 +1187,7 @@ body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f
  </div>
  </div>
   <section id="silvana-panel" hidden aria-labelledby="silvana-title">
-    <div class="silvana-window"><canvas id="silvana-portrait-motion" width="256" height="384" role="img" aria-label="سیلوانا، راهنمای مجازی بارچین"></canvas><img class="silvana-figure" src="/silvana-concierge.webp?v=1" width="124" height="245" loading="lazy" alt="سیلوانا، راهنمای مجازی بارچین"></div>
+    <div class="silvana-portrait-unit"><div class="silvana-window"><canvas id="silvana-model-view" tabindex="0" aria-label="مدل سه‌بعدی سیلوانا؛ با کشیدن یا کلیدهای چپ و راست بچرخان" hidden></canvas><img class="silvana-figure" src="/silvana-mesh-preview.webp?v=mesh-1" width="124" height="245" loading="lazy" alt="سیلوانا، راهنمای مجازی بارچین"></div><div id="silvana-orbit" role="group" aria-label="زاویهٔ مدل سیلوانا" hidden><button type="button" data-view="front">روبه‌رو</button><button type="button" data-view="profile">نیم‌رخ</button><button type="button" data-view="back">پشت</button></div></div>
     <div class="silvana-main">
      <header><div><small>میز راهنمای سالن</small><h2 id="silvana-title">سیلوانا، همراه خریدت</h2></div><div class="silvana-tools"><button id="silvana-audio" type="button" aria-pressed="true" aria-label="خاموش کردن صدای سیلوانا">صدا روشن</button><button id="silvana-close" type="button" aria-label="بستن راهنما">×</button></div></header>
      <p id="silvana-reply" role="status">سلام! دنبال چه محصولی می‌گردی؟</p>
@@ -2334,6 +2352,6 @@ window.bargchenShelfWalk=Object.freeze({
  details:id=>{if(byId(id))openDetail(id,'spec');}
 });
 </script>
-<script type="module" src="/bargchen-walk.js?v=silvana-live-2"></script>
+<script type="module" src="/bargchen-walk.js?v=silvana-mesh-1"></script>
 </body>
 </html>

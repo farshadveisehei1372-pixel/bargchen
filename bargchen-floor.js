@@ -1,4 +1,5 @@
 import * as T from './bargchen-three-0.169.0.min.js';
+import {createSilvana} from './silvana-character-3d.js?v=mesh-1';
 
 export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{}}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
@@ -267,11 +268,10 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  rounded(counter,led,.53,1.28,-.035,.25,.153,.008,.015);
  box(counter,brass,0,.10,.291,1.46,.015,.017);
  const conciergeTarget=make(counter,new T.BoxGeometry(1.82,1.68,.78),new T.MeshBasicMaterial({visible:false}),0,.99,-.036);
- // Place the original cutout behind the counter, in world coordinates with a contact shadow.
- const avatarMat=new T.MeshBasicMaterial({transparent:true,alphaTest:.16,side:T.DoubleSide});
- const host=make(counter,new T.PlaneGeometry(.68,1.69),avatarMat,-.30,.865,-.455);host.visible=false;
- contact(counter,-.30,.014,-.47,.72,.48);
- const deskBadge=new T.Group();deskBadge.position.set(-.31,1.87,-.47);counter.add(deskBadge);
+ const actor=createSilvana();const host=actor.root;
+ host.position.set(-.265,.004,-.465);host.rotation.y=.095;counter.add(host);
+ contact(counter,-.265,.016,-.47,.65,.42);
+ const deskBadge=new T.Group();deskBadge.position.set(-.265,1.880,-.49);counter.add(deskBadge);
  rounded(deskBadge,deep,0,0,0,.45,.16,.03,.021);sign(deskBadge,'سیلوانا','',.40,.135,0,0,.017,'#193d30','#fff0c8');
  // Small islands, each with a bench and a backlit wayfinding marker, break up the wider floor.
  for(const a of [.51,2.25,4.61]){
@@ -287,15 +287,10 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   box(marker,ledGold,0,.265,.085,.18,.014,.026);
  }
  
- batch(room,new Set([host,conciergeTarget]));
- if(motion){motion.ready.then(surface=>{
-   const tex=new T.CanvasTexture(surface);tex.colorSpace=T.SRGBColorSpace;
-   tex.generateMipmaps=false;tex.minFilter=T.LinearFilter;
-   avatarMat.map=tex;avatarMat.needsUpdate=true;host.visible=true;
-   motion.onScene(()=>{tex.needsUpdate=true;tick();});tick();
- });}else new T.TextureLoader().load('/silvana-concierge.webp?v=1',tex=>{tex.colorSpace=T.SRGBColorSpace;avatarMat.map=tex;avatarMat.needsUpdate=true;host.visible=true;tick();});
- 
- const hemi=new T.HemisphereLight('#f0eadc','#8c7764',1.62);scene.add(hemi);
+ const movingMeshes=new Set([conciergeTarget]);
+ host.traverse(o=>movingMeshes.add(o));
+ batch(room,movingMeshes);
+  const hemi=new T.HemisphereLight('#f0eadc','#8c7764',1.62);scene.add(hemi);
  const sun=new T.DirectionalLight('#fff2df',2.04);sun.position.set(-4.2,4.25,4.6);scene.add(sun);
  const fill=new T.DirectionalLight('#d9e7ea',.82);fill.position.set(4,4,-5.7);scene.add(fill);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -473,7 +468,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  const stops={entrance:{pose:[0,10.04,1.98,0,-.041,60],label:'نمای کامل سالن'},
   panorama:{pose:[0,8.38,3.98,0,-.285,70],label:'پانوراما از بالا'},
   table:{pose:[.08,3.70,1.45,0,-.18,49],label:'میز تجربه'},
-  concierge:{pose:[...rad(deskAngle,7.46),1.48,-deskAngle,-.038,44],label:'میز سیلوانا'},
+  concierge:{pose:[...rad(deskAngle,7.75),1.48,-deskAngle,-.025,41],label:'میز سیلوانا'},
   left:{bay:1,tier:1,label:'خانه و دکور'},rear:{bay:0,tier:1,label:'دیجیتال'},
   right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},
   lifestyle:{bay:12,tier:1,label:'سبک زندگی'},featured:{bay:10,tier:1,label:'منتخب بارچین'},
@@ -570,5 +565,6 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  canvas.addEventListener('pointerup',e=>{if(down&&!down.changed){const id=hitAt(e);if(id==='concierge')concierge();else if(id!=null)pick(id);}if(down?.changed)observe();down=null;});
  canvas.addEventListener('pointerleave',()=>{if(!down){hoverId=null;hover(null);canvas.style.cursor='';}});
  canvas.addEventListener('pointercancel',()=>{down=null;});
+ if(motion)motion.onScene((t,voice,blink,still)=>{actor.pose(t,voice,blink,{still});tick();});
  station('entrance');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick};
 }

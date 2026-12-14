@@ -1,4 +1,4 @@
-import {makeSilvanaMotion} from './silvana-motion.js?v=2';
+import {makeSilvanaMotion} from './silvana-motion.js?v=mesh-1';
 const $=q=>document.querySelector(q);
 let walk=null,loading=false,opening=false,fallback=false,current='entrance';
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
@@ -12,7 +12,27 @@ const byModel={headphones:'rear',speaker:'rear',bag:'right',glasses:'right',bang
 const cameraByBay=['rear','left','right','featured','decor','lifestyle','rear'];
 const panel=$('#silvana-panel'), launcher=$('#silvana-launch'), reply=$('#silvana-reply'), results=$('#silvana-result'),
  audioPref=$('#silvana-audio');
-const motion=makeSilvanaMotion($('#silvana-portrait-motion'));
+const motion=makeSilvanaMotion();
+const modelCanvas=$('#silvana-model-view'),orbitBar=$('#silvana-orbit');
+let model=null,creatingModel=null;
+function setupSilvanaModel(){
+ if(model){modelCanvas.hidden=false;orbitBar.hidden=false;model.show(true);motion.onViewer((t,v,b,still)=>model.draw(t,v,b,still));return;}
+ if(creatingModel)return;
+ creatingModel=import('./silvana-character-3d.js?v=mesh-1').then(({mountSilvanaViewer})=>{
+  const viewer=mountSilvanaViewer(modelCanvas);
+  if(!viewer)return;
+  model=viewer;
+  if(panel.hidden)return;
+  modelCanvas.hidden=false;orbitBar.hidden=false;
+  viewer.show(true);
+  motion.onViewer((time,voice,blink,still)=>viewer.draw(time,voice,blink,still));
+ }).catch(()=>{});
+}
+for(const button of orbitBar.querySelectorAll('button')){
+ button.addEventListener('click',()=>{model?.go(button.dataset.view);
+  for(const other of orbitBar.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
+ });
+}
 let canTalk=true,player=null;
 function stopVoice(){if(player){player.pause();player=null;}motion.voice(null,'');}
 function readSilvana(key){
@@ -23,11 +43,11 @@ function readSilvana(key){
 function say(key,message){reply.textContent=message;readSilvana(key);}
 function showSilvana(from){
  if(!panel.hidden){if(from==='launcher'){hideSilvana();return;}panel.scrollIntoView({block:'nearest'});return;}
- panel.hidden=false;motion.portrait(true);launcher.setAttribute('aria-expanded','true');
+ panel.hidden=false;motion.portrait(true);setupSilvanaModel();launcher.setAttribute('aria-expanded','true');
  say('hello','سلام! من سیلوانا هستم. اسم کالا رو بگو یا یکی از بخش‌های سالن رو انتخاب کن.');
  panel.scrollIntoView({block:'nearest'});$('#silvana-close').focus({preventScroll:true});
 }
-function hideSilvana(){panel.hidden=true;motion.portrait(false);launcher.setAttribute('aria-expanded','false');stopVoice();launcher.focus({preventScroll:true});}
+function hideSilvana(){panel.hidden=true;model?.show(false);motion.portrait(false);launcher.setAttribute('aria-expanded','false');stopVoice();launcher.focus({preventScroll:true});}
 launcher.addEventListener('click',()=>showSilvana('launcher'));
 $('#silvana-close').addEventListener('click',hideSilvana);
 panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hideSilvana();}});
@@ -92,7 +112,7 @@ bayMap.replaceChildren(...Array.from({length:18},(_,i)=>{
 }));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src=n==='concierge'?'/bargchen-gallery-concierge-live.webp?v=2':'/bargchen-gallery-'+n+'.webp?v=silvana-1';}
+function preview(n){poster.src=n==='concierge'?'/bargchen-mesh-concierge.webp?v=mesh-1':'/bargchen-gallery-'+n+'.webp?v=silvana-1';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
@@ -143,7 +163,7 @@ async function enter(){
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=silvana-live-2'),
+   import('./bargchen-floor.js?v=silvana-mesh-1'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
   walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model')});
