@@ -783,6 +783,28 @@ html,body,.pagev{color:#FFFFFF!important}
  #bwalk-controls{padding:7px;gap:6px}#bwalk-controls button{font-size:.75rem;padding:6px 9px}#bwalk-hud{inset-inline:8px;top:8px}
 }
 
+
+#shelf-walk .bwalk-stage{height:clamp(530px,79svh,865px)}
+#bwalk-alt{margin-inline-start:auto}
+#bwalk-hud span{backdrop-filter:blur(8px)}
+#bwalk-hover{position:absolute;inset:auto 12px 12px auto;pointer-events:none;background:#102e27ed;color:#fff4d8;border:1px solid #c9ab7a75;border-radius:12px;padding:8px 13px;font-size:.81rem}
+#bwalk-controls{display:block}
+#bwalk-controls .rot-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.rot-controls-group{min-width:0;padding:7px;border-radius:12px;background:#d3d8c324;border:1px solid #78968557;display:grid;gap:6px;align-content:start}
+.rot-controls-group b{font-size:.77rem;padding-inline:4px}
+.rot-controls-group>div{display:flex;gap:6px;flex-wrap:wrap}
+#bwalk-controls .rot-controls-group button{min-height:36px;padding:6px 9px;font-size:.77rem;touch-action:manipulation}
+#bwalk-controls .rot-controls-group button:focus-visible,#bwalk-catalog button:focus-visible{outline:2px solid #9a6f2f;outline-offset:2px}
+#bwalk-catalog{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+#bwalk-catalog .rot-catalog-card{display:flex;flex-direction:column;gap:4px;min-width:0}
+#bwalk-catalog .rot-catalog-card button{flex:1}
+#bwalk-catalog .rot-catalog-card .rot-locate{background:none;color:inherit;font-size:.72rem;display:block;text-align:center;padding:5px}
+@media(max-width:600px){
+ #shelf-walk .bwalk-stage{height:clamp(407px,66svh,610px)}
+ #bwalk-controls .rot-control-grid{grid-template-columns:1fr}
+ #bwalk-hud{gap:4px;flex-wrap:wrap}#bwalk-hud span{font-size:.65rem;padding:4px 6px}
+ #bwalk-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -813,14 +835,16 @@ html,body,.pagev{color:#FFFFFF!important}
 <div class="progress3d" id="p3d" aria-hidden="true"></div>
 <main class="wrap" id="home">
 <section class="section bwalk" id="shelf-walk" aria-labelledby="bwalk-title">
-  <div class="section-head"><div><span class="kicker">BARGCHEN  /  THE VIRTUAL SHOWROOM</span><h1 id="bwalk-title">وارد فروشگاه بارچین شو</h1><p>بین راهروها قدم بزن، روی بستهٔ کالا بزن و از همان‌جا به سبد خرید اضافه کن.</p></div><a class="secondary" href="#products">خرید از فهرست</a></div>
-  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-hall-entrance.webp" alt="" fetchpriority="high" width="1246" height="749"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی فروشگاه" aria-describedby="bwalk-help"></canvas><div id="bwalk-cover" class="bwalk-grand-cover">
+  <div class="section-head"><div><span class="kicker">BARGCHEN  /  THE 360° ROTUNDA</span><h1 id="bwalk-title">دورِ سالن گرد بارچین بگرد</h1><p>دور سالن آزادانه حرکت کن، نمای قفسه‌های بالا و پایین رو ببین و خود کالا رو انتخاب کن.</p></div><a class="secondary" href="#products">خرید از فهرست</a></div>
+  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-rot-entrance.webp" alt="" fetchpriority="high" width="1246" height="789"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی فروشگاه" aria-describedby="bwalk-help"></canvas><div id="bwalk-cover" class="bwalk-grand-cover">
    <div class="bwalk-cover-label"><span>◈ BARGCHEN</span><span>۰۱ / ورودی</span></div>
-   <div class="bwalk-cover-entry"><p class="bwalk-cover-eyebrow">سالن فروش مجازی</p><p class="bwalk-cover-title">انتخاب از نزدیک</p><div class="bwalk-hero-link"><a class="bwalk-door-button bwalk-door-trigger" href="#shelf-walk" id="bwalk-hero-cta" aria-label="ورود به سالن سه‌بعدی بارچین"><span class="bwalk-portal" aria-hidden="true"><span class="bwalk-leaf bwalk-leaf-l"></span><span class="bwalk-leaf bwalk-leaf-r"></span></span><span class="bwalk-door-copy"><strong>ورود به سالن سه‌بعدی</strong><small>درِ کشویی را باز کن و بین قفسه‌ها قدم بزن</small></span><span class="bwalk-door-arrow" aria-hidden="true">←</span></a></div></div>
-  </div><div id="bwalk-hud" hidden><span>بارچین • سالن فروش</span><span id="bwalk-loc">ورودی</span></div></div>
-  <div id="bwalk-help" class="bwalk-help">حرکت با کلیدهای جهت یا دکمه‌ها · تغییر زاویه با کشیدن تصویر · انتخاب کالا با کلیک یا لمس</div>
-  <div id="bwalk-controls" aria-label="کنترل سالن" hidden><div><button class="secondary" type="button" data-direction="forward" aria-label="جلو">↑</button><button class="secondary" type="button" data-direction="back" aria-label="عقب">↓</button><button class="secondary" type="button" data-direction="left" aria-label="چرخش چپ">↶</button><button class="secondary" type="button" data-direction="right" aria-label="چرخش راست">↷</button></div><div><button class="secondary" type="button" data-station="entrance">ورودی</button><button class="secondary" type="button" data-station="left">قفسه‌های چپ</button><button class="secondary" type="button" data-station="rear">قفسه‌های روبه‌رو</button><button class="secondary" type="button" data-station="right">قفسه‌های راست</button></div></div>
-  <p id="bwalk-status" role="status"></p><div id="bwalk-catalog" aria-label="کالاهای قفسه" hidden></div>
+   <div class="bwalk-cover-entry"><p class="bwalk-cover-eyebrow">سالن گرد • ۳۶۰ درجه</p><p class="bwalk-cover-title">بگرد. نزدیک شو. انتخاب کن.</p><div class="bwalk-hero-link"><a class="bwalk-door-button bwalk-door-trigger" href="#shelf-walk" id="bwalk-hero-cta" aria-label="ورود به سالن سه‌بعدی بارچین"><span class="bwalk-portal" aria-hidden="true"><span class="bwalk-leaf bwalk-leaf-l"></span><span class="bwalk-leaf bwalk-leaf-r"></span></span><span class="bwalk-door-copy"><strong>ورود به سالن سه‌بعدی</strong><small>درِ کشویی را باز کن و بین قفسه‌ها قدم بزن</small></span><span class="bwalk-door-arrow" aria-hidden="true">←</span></a></div></div>
+  </div><div id="bwalk-hud" hidden><span>بارچین • سالن فروش</span><span id="bwalk-loc">نمای کامل سالن</span><span id="bwalk-alt">ارتفاع دید: ۱٫۹ متر</span></div><div id="bwalk-hover" role="presentation" hidden></div></div>
+  <div id="bwalk-help" class="bwalk-help">حرکت با کلیدهای جهت یا دکمه‌ها · کشیدن تصویر برای نگاه به اطراف · R و F برای ارتفاع دید · انتخاب مستقیم روی مدل کالا</div>
+  <div id="bwalk-controls" aria-label="کنترل سالن" hidden>
+   <div class="rot-control-grid"><div class="rot-controls-group" role="group" aria-label="بخش‌های سالن" ><b>بخش‌های سالن</b><div><button type="button" class="secondary" data-station="entrance" aria-label="ورودی سالن">نمای کامل</button><button type="button" class="secondary" data-station="left" aria-label="قفسه‌های خانه">خانه</button><button type="button" class="secondary" data-station="rear" aria-label="قفسه‌های دیجیتال">دیجیتال</button><button type="button" class="secondary" data-station="right" aria-label="قفسه‌های مد">مد</button><button type="button" class="secondary" data-station="upper" aria-label="نمای قفسه‌های بالا">طبقهٔ بالا</button></div></div><div class="rot-controls-group" role="group" aria-label="حرکت آزاد" data-spatial><b>حرکت آزاد</b><div><button type="button" class="secondary" data-direction="forward" aria-label="جلو">↑</button><button type="button" class="secondary" data-direction="back" aria-label="عقب">↓</button><button type="button" class="secondary" data-direction="strafeleft" aria-label="قدم به چپ">⇤</button><button type="button" class="secondary" data-direction="straferight" aria-label="قدم به راست">⇥</button><button type="button" class="secondary" data-direction="left" aria-label="چرخش چپ">↶</button><button type="button" class="secondary" data-direction="right" aria-label="چرخش راست">↷</button></div></div><div class="rot-controls-group" role="group" aria-label="ارتفاع و نگاه" data-spatial><b>ارتفاع و نگاه</b><div><button type="button" class="secondary" data-direction="up" aria-label="افزایش ارتفاع دید">ارتفاع +</button><button type="button" class="secondary" data-direction="down" aria-label="کاهش ارتفاع دید">ارتفاع −</button><button type="button" class="secondary" data-direction="look-up" aria-label="نگاه به بالا">نگاه ↑</button><button type="button" class="secondary" data-direction="look-down" aria-label="نگاه به پایین">نگاه ↓</button><button type="button" class="secondary" data-direction="closer" aria-label="نزدیک‌نمایی">بزرگ +</button><button type="button" class="secondary" data-direction="wider" aria-label="دورنمایی">بزرگ −</button></div></div><div class="rot-controls-group" role="group" aria-label="رف و گردش" data-spatial><b>رف و گردش</b><div><button type="button" class="secondary" data-tier="0" aria-label="رف اول">۱</button><button type="button" class="secondary" data-tier="1" aria-label="رف دوم">۲</button><button type="button" class="secondary" data-tier="2" aria-label="رف سوم">۳</button><button type="button" class="secondary" data-tier="3" aria-label="رف چهارم">۴</button><button type="button" class="secondary" data-circle="-1" aria-label="قفسهٔ قبلی">قبلی</button><button type="button" class="secondary" data-circle="1" aria-label="قفسهٔ بعدی">بعدی</button></div></div></div>
+  </div>
+  <p id="bwalk-status" role="status"></p><div id="bwalk-catalog" aria-label="کالاهای سالن" hidden></div>
 </section>
 
 <section class="barg-slider" id="bargSlider" aria-label="اسلایدر محصولات و طراحی بارچین">
@@ -1972,6 +1996,6 @@ window.bargchenShelfWalk=Object.freeze({
  details:id=>{if(byId(id))openDetail(id,'spec');}
 });
 </script>
-<script type="module" src="/bargchen-walk.js?v=hall-2"></script>
+<script type="module" src="/bargchen-walk.js?v=rotunda-3"></script>
 </body>
 </html>
