@@ -113,7 +113,7 @@ bayMap.replaceChildren(...Array.from({length:18},(_,i)=>{
 }));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src='/bargchen-studio-'+n+'.webp?v=1';}
+function preview(n){poster.src='/bargchen-real-'+n+'.webp?v=2';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
@@ -164,7 +164,7 @@ async function enter(){
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=street-1'),
+   import('./bargchen-floor.js?v=natural-2'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
   walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model')});

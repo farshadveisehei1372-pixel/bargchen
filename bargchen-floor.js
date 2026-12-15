@@ -5,7 +5,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.45));
  renderer.outputColorSpace=T.SRGBColorSpace;
- renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.97;
  const scene=new T.Scene();scene.background=new T.Color('#cbbfb1');scene.fog=new T.Fog('#cbbfb1',34,54);
  const camera=new T.PerspectiveCamera(63,1,.055,52);camera.rotation.order='YXZ';
  const room=new T.Group(), inventory=new T.Group();scene.add(room,inventory);
@@ -111,7 +111,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   }
   for(let i=0;i<3200;i++){g.fillStyle=i%2?'#875e3609':'#fff5dc1b';g.fillRect(nr()*w,nr()*h,.9,.55);}
  });
- const mdf=pigment('#eddbc3',.78),mdfInset=pigment('#d3b796',.82),mdfEdge=pigment('#c59b72',.57),
+ const mdf=pigment('#ead8bf',.79),mdfInset=pigment('#d4be9e',.86),mdfEdge=pigment('#cfae88',.68),
   mdfLine=pigment('#7b6048',.8),metalPin=pigment('#8f7a5e',.50,.44);
  for(const m of [mdf,mdfInset,mdfEdge]){m.map=mdfFinish;m.bumpMap=mdfFinish;m.bumpScale=.003;}
  // Cache mapped static panels together with their material; retain independent sign and light washes.
@@ -137,22 +137,27 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
 
  // The entire floor plan, including the roof ribs, follows the same circular grid.
  const floorCanvas=document.createElement('canvas');floorCanvas.width=floorCanvas.height=768;
- const ctx=floorCanvas.getContext('2d');ctx.fillStyle='#d4c9b8';ctx.fillRect(0,0,768,768);
+ const ctx=floorCanvas.getContext('2d');ctx.fillStyle='#c9beab';ctx.fillRect(0,0,768,768);
+ // Four low-contrast porcelain tones, with fine grout rather than a glossy blank floor.
+ for(let v=0;v<4;v++)for(let u=0;u<4;u++){
+  ctx.fillStyle=['#d9cebb','#d8ccba','#d6cbb9','#dacfbe'][(Math.imul(v+1,19)+u*13+u*v)%4];
+  ctx.fillRect(u*192+1.3,v*192+1.3,189.5,189.5);
+ }
  let seed=81253;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/4294967296;};
  for(let i=0;i<8000;i++){const a=rand()*768,b=rand()*768,r=.45+rand()*2.2;
   ctx.fillStyle=['#a26e503a','#fbf3dd95','#53624b36','#74583a2e'][i%4];
   ctx.beginPath();ctx.ellipse(a,b,r,r*.49,rand()*TAU,0,TAU);ctx.fill();}
  const floortx=new T.CanvasTexture(floorCanvas);floortx.colorSpace=T.SRGBColorSpace;
- floortx.wrapS=floortx.wrapT=T.RepeatWrapping;floortx.repeat.set(7,7);
- const terrazzo=pigment('#e0d6c6',.53);terrazzo.map=floortx;terrazzo.bumpMap=floortx;terrazzo.bumpScale=.013;
+ floortx.wrapS=floortx.wrapT=T.RepeatWrapping;floortx.repeat.set(9,9);
+ const terrazzo=pigment('#ede3d2',.73);terrazzo.map=floortx;terrazzo.bumpMap=floortx;terrazzo.bumpScale=.006;
  make(room,new T.CircleGeometry(14.20,176),terrazzo,0,-.013,0).rotation.x=-PI/2;
- band(room,jadeInlay,8.58,1.40,.005);
- band(room,brass,7.88,.014,.011);band(room,brass,9.28,.016,.011);
+ band(room,pigment('#9a9384',.83),8.58,.44,.005);
+ band(room,copper,8.36,.010,.011);band(room,copper,8.80,.010,.011);
  band(room,copper,12.13,.032,.011);
  band(room,brass,2.23,.035,.01);band(room,brass,3.54,.035,.01);
  for(let i=0;i<72;i++){
   const a=i/72*TAU,[x,z]=rad(a,10.96);
-  const marker=box(room,i%6===0?ledGold:brass,x,.016,z,i%6===0?.12:.035,.008,.075);marker.rotation.y=-a;
+  if(i%6===0){const marker=box(room,copper,x,.013,z,.080,.003,.042);marker.rotation.y=-a;}
  }
  const innerwall=new T.MeshStandardMaterial({color:'#ddd5c5',map:plaster,bumpMap:plaster,bumpScale:.02,roughness:.91,side:T.BackSide});
  const ceiling=new T.MeshStandardMaterial({color:'#dbd0c0',map:plaster,roughness:.9,side:T.DoubleSide});
@@ -221,13 +226,15 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  });
  const washMat=new T.MeshBasicMaterial({map:backwash,transparent:true,opacity:.83,depthWrite:false});
  const glassGeo=new T.PlaneGeometry(3.82,1.21),washGeo=new T.PlaneGeometry(4.0,.76);
+ const felt=pigment('#c3b9a5',.94);felt.bumpMap=fabricFinish;felt.bumpScale=.006;
+ const paper=pigment('#e5dfd1',.88),clipMetal=pigment('#79736a',.54,.21);
  const bays=[]; const bayRing=new T.TorusGeometry(1,.018,10,40,Math.PI);
  for(let i=0;i<N;i++){
   const a=i*STEP,[x,z]=rad(a,R);const g=new T.Group();g.position.set(x,0,z);g.rotation.y=-a;room.add(g);bays.push(g);
   const [title,subtitle]=guides[i%guides.length];
   const windowFrame=new T.Group();windowFrame.position.set(0,5.32,-1.22);g.add(windowFrame);
   rounded(windowFrame,mdfEdge,0,0,0,4.02,1.36,.135,.049);
-  make(windowFrame,glassGeo,highGlass,0,0,.067);
+  make(windowFrame,glassGeo,highGlass,0,0,.074);
   for(const xx of [-1.04,0,1.04])box(windowFrame,mdfEdge,xx,0,.081,.044,1.24,.032);
   box(windowFrame,mdf,0,-.622,.095,3.88,.048,.29)
   box(windowFrame,mdfEdge,0,.218,.088,3.87,.043,.041);;
@@ -244,10 +251,12 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   contact(g,0,.017,.32,4.75,2.1);
   box(g,mdfInset,0,1.77,-.67,4.22,3.56,.16);
   box(g,mdf,0,1.79,-.56,4.04,3.41,.095);
+  // Fabric liner inside the bays, timber frame and contact joints remain satin-matte.
+  box(g,felt,0,1.84,-.506,3.97,2.88,.014);
   for(let j=0;j<7;j++)box(g,mdfInset,-1.71+j*.57,1.62,-.507,.013,3.16,.009);
   for(const xx of [-2.08,2.08]){
    box(g,mdf,xx,1.82,0,.15,3.65,1.19);box(g,mdfEdge,xx,1.82,.600,.154,3.64,.026);
-   box(g,led,xx*.95,1.69,.55,.009,2.82,.014);
+   box(g,mdfInset,xx*.95,1.69,.55,.009,2.82,.014);
    for(let j=0;j<20;j++)box(g,mdfLine,xx*.963,.44+j*.129,-.30,.009,.011,.012);
   }
   for(const y of tiers){
@@ -276,7 +285,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   }
   const [ax,az]=rad(a+STEP/2,13.21),arch=new T.Group();arch.position.set(ax,0,az);arch.rotation.y=-(a+STEP/2);room.add(arch);
   box(arch,mdfInset,0,3.24,0,.25,6.48,.46);box(arch,brass,0,2.32,.236,.05,3.42,.033);
-  box(arch,led,0,2.26,.265,.022,2.43,.017);
+  box(arch,mdfEdge,0,2.26,.265,.022,2.43,.017);
  }
  // Plant leaves, information kiosk and boutique fixtures.
  const leaves=[pigment('#526f3c'),pigment('#3e7145'),pigment('#74935a')];
@@ -317,9 +326,9 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  const movingMeshes=new Set([conciergeTarget]);
  host.traverse(o=>movingMeshes.add(o));
  batch(room,movingMeshes);
-  const hemi=new T.HemisphereLight('#f0eadc','#8c7764',1.62);scene.add(hemi);
- const sun=new T.DirectionalLight('#fff2df',2.04);sun.position.set(-4.2,4.25,4.6);scene.add(sun);
- const fill=new T.DirectionalLight('#d9e7ea',.82);fill.position.set(4,4,-5.7);scene.add(fill);
+  const hemi=new T.HemisphereLight('#ecf0f3','#b2a292',1.28);scene.add(hemi);
+ const sun=new T.DirectionalLight('#fff4e5',1.62);sun.position.set(-4.2,4.25,4.6);scene.add(sun);
+ const fill=new T.DirectionalLight('#d5e5f1',.58);fill.position.set(4,4,-5.7);scene.add(fill);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.intensity=.60;
  Object.assign(sun.shadow.camera,{left:-15,right:15,top:14,bottom:-14,near:.15,far:32});
@@ -327,7 +336,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  room.traverse(o=>{if(o.isMesh&&!o.material.transparent&&o.material.isMeshStandardMaterial)o.receiveShadow=true;});
  const lamps=new T.Group();scene.add(lamps);
  for(const a of [0,Math.PI/2,Math.PI,3*Math.PI/2]){const [x,z]=rad(a,8);
-  const light=new T.PointLight('#fff0d9',32,12,2);light.position.set(x,4.23,z);lamps.add(light);}
+  const light=new T.PointLight('#ffe8ca',45,13,2);light.position.set(x,4.55,z);lamps.add(light);}
  
  // Catalog silhouettes, dimensions and materials follow the existing eight product types.
  // These are interactive 3D representations, not photography or an assertion of exact manufacturing specs.
@@ -344,7 +353,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  });
  for(const m of [ink,black,blue,sewn,tan]){m.bumpMap=textiles;m.bumpScale=.008;}
  walnut.map=woodFinish;walnut.bumpMap=woodFinish;walnut.bumpScale=.008;
- porcelain.roughness=.24;porcelain.envMapIntensity=1.12;brassPolished.roughness=.28;brassPolished.envMapIntensity=1.27;
+ porcelain.roughness=.33;porcelain.envMapIntensity=.8;brassPolished.roughness=.37;brassPolished.envMapIntensity=.87;
  const proto=new Map();
  function model(type){
   if(proto.has(type))return proto.get(type).clone(true);
@@ -377,7 +386,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
     break;
    case 'mug':
     make(g,new T.CylinderGeometry(.124,.107,.223,28,1,true),new T.MeshStandardMaterial({color:'#c9a48f',roughness:.3,side:T.DoubleSide}),0,.146,0);
-    disk(g,porcelain,0,.038,0,.109,.029);disk(g,coffee,0,.21,0,.112,.012);
+    disk(g,porcelain,0,.038,0,.109,.029);disk(g,porcelain,0,.054,0,.108,.012);
     crown(g,lightface,.122,.009,.256);tor(g,porcelain,.129,.137,0,.085,.023,TAU,26);
     for(let j=0;j<22;j++){const a=j/22*TAU,[x,z]=rad(a,.114);make(g,sphereGeo,porcelain,x,.127,z,.006,.070,.006);}
     break;
@@ -444,10 +453,18 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
      continue;
     }
     const p=allowed[(t+j)%allowed.length]??products[(b*3+j+t)%products.length];
-    const x=(j-1)*1.25,y=tiers[t]+.043,z=.17+((b+j*2+t)%4)*.035;
+    const x=(j-1)*1.25+((b+t+j)%3-1)*.025,y=tiers[t]+.043,z=.15+((b+j*2+t)%4)*.039;
+    // Meter-scale models. Width and distance are consistent across a single SKU.
+    const realScale={headphones:.48,bag:.79,lamp:.91,mug:.47,clock:.56,glasses:.35,speaker:.54,bangle:.36};
+    const scale=realScale[p.model]??.63;
     const product=model(p.model);product.position.set(x,y,z);product.rotation.y=(j-1)*.095+((b+t*3)%5-2)*.036;
-    product.scale.setScalar(1.13+((b+t+j)%3)*.065);g.add(product);contact(g,x,y+.002,z,.80,.63);
-    const hit=make(g,hitGeo,targetMat,x,y+.235,z);hit.userData.id=p.id;targets.push(hit);
+    product.scale.setScalar(scale);g.add(product);
+    contact(g,x,y+.002,z,.66*scale+.12,.54*scale+.11);
+    if(p.model==='bag'||p.model==='headphones'||p.model==='mug'){
+      const tag=rounded(g,paper,x+.19,y+.022,z+.16,.088,.035,.008,.004);tag.rotation.set(-1.22,0,-.17);
+      box(g,clipMetal,x+.21,y+.012,z+.103,.018,.012,.014);
+    }
+    const hit=make(g,hitGeo,targetMat,x,y+.14,z,Math.max(.66,scale),Math.max(.53,scale),.78);hit.userData.id=p.id;targets.push(hit);
     shelfPick.get(p.id).push({bay:b,tier:t});
     const key=p.id;
     if(!price[key]){
@@ -462,7 +479,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   const plinth=new T.Group();plinth.position.set(0,.795,0);inventory.add(plinth);
   for(let j=0;j<3;j++){const p=products[[0,2,6][j]]??products[j];const x=(j-1)*.69;
    const pedestal=[.105,.171,.061][j];disk(plinth,j===1?cream:oak,x,pedestal/2,0,.27,pedestal);
-   const o=model(p.model);o.position.set(x,pedestal+.004,0);o.rotation.y=(j-1)*.21;o.scale.setScalar(1.28);plinth.add(o);contact(plinth,x,pedestal+.002,0,.51,.51);
+   const o=model(p.model);o.position.set(x,pedestal+.004,0);o.rotation.y=(j-1)*.21;o.scale.setScalar([.55,.97,.62][j]);plinth.add(o);contact(plinth,x,pedestal+.002,0,.51,.51);
    const hit=make(plinth,hitGeo,targetMat,x,pedestal+.25,0,.85,1.07,1);hit.userData.id=p.id;targets.push(hit);
    demoSign(plinth,p,x,.397);
    if(j===0||j===2){
@@ -492,7 +509,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  }
  const demoCardGeo=new T.PlaneGeometry(.33,.171);
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- const stops={entrance:{pose:[0,10.34,2.20,0,.054,66],label:'نمای کامل سالن'},
+ const stops={entrance:{pose:[0,8.95,1.67,0,.046,59],label:'نمای کامل سالن'},
   panorama:{pose:[0,8.38,3.98,0,-.285,70],label:'پانوراما از بالا'},
   table:{pose:[.08,3.70,1.45,0,-.18,49],label:'میز تجربه'},
   concierge:{pose:[...rad(deskAngle,7.75),1.48,-deskAngle,-.025,41],label:'میز سیلوانا'},
@@ -500,7 +517,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},
   lifestyle:{bay:12,tier:1,label:'سبک زندگی'},featured:{bay:10,tier:1,label:'منتخب بارچین'},
   lower:{bay:3,tier:0,label:'قفسهٔ پایین'},upper:{bay:2,tier:3,label:'قفسهٔ بالا'}};
- let frame=0,x=0,z=10.34,y=2.20,yaw=0,pitch=.054,zoom=66,activeBay=0;
+ let frame=0,x=0,z=8.95,y=1.67,yaw=0,pitch=.046,zoom=59,activeBay=0;
  let orbitAngle=0;
  function currentTier(){return y<1.17?0:y<1.96?1:y<2.66?2:3;}
  function nearestHeading(){
