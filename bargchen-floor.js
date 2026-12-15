@@ -196,9 +196,9 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  rounded(table,maple,0,.733,0,3.31,.084,1.28,.222);
  rounded(table,cream,0,.786,0,3.04,.018,1.10,.160);
  contact(table,0,.021,0,3.94,1.78);
- const centerSign=new T.Group();centerSign.position.set(0,1.019,-.47);centerSign.rotation.y=0;room.add(centerSign);
- rounded(centerSign,deep,0,0,0,1.13,.37,.09,.055);
- sign(centerSign,'میز تجربه','BARGCHEN',1,.28,0,0,.055);
+ const centerSign=new T.Group();centerSign.position.set(0,.955,-.51);centerSign.rotation.y=0;room.add(centerSign);
+ rounded(centerSign,deep,0,0,0,.76,.205,.048,.037);
+ sign(centerSign,'میز تجربه','',.69,.170,0,0,.028);
  const guides=[
   ['دیجیتال','STUDIO AUDIO',['headphones','speaker']],
   ['خانه و دکور','HOME STUDIO',['lamp','clock','mug']],
@@ -476,21 +476,103 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
     const label=make(g,priceGeo,price[key],x,tiers[t]+.006,.647);label.rotation.x=-.14;
    }
   }
+  // Curated camera / eyewear display. Camera and watch are display-only; glasses retain the existing SKU.
   const plinth=new T.Group();plinth.position.set(0,.795,0);inventory.add(plinth);
-  for(let j=0;j<3;j++){const p=products[[0,2,6][j]]??products[j];const x=(j-1)*.69;
-   const pedestal=[.105,.171,.061][j];disk(plinth,j===1?cream:oak,x,pedestal/2,0,.27,pedestal);
-   const o=model(p.model);o.position.set(x,pedestal+.004,0);o.rotation.y=(j-1)*.21;o.scale.setScalar([.55,.97,.62][j]);plinth.add(o);contact(plinth,x,pedestal+.002,0,.51,.51);
-   const hit=make(plinth,hitGeo,targetMat,x,pedestal+.25,0,.85,1.07,1);hit.userData.id=p.id;targets.push(hit);
-   demoSign(plinth,p,x,.397);
-   if(j===0||j===2){
-    disk(plinth,tableClip,x,.007,-.38,.040,.013);
-    const bend=new T.CubicBezierCurve3(new T.Vector3(x,pedestal+.025,-.103),new T.Vector3(x+.14,.02,-.26),new T.Vector3(x-.15,.025,-.29),new T.Vector3(x,.007,-.378));
-    make(plinth,new T.TubeGeometry(bend,18,.007,5,false),tableLoom,0,0,0);
-   }
+  const exhibits=[
+   {x:-.56,y:.060,kind:'camera',angle:-.22,name:'دوربین دیجیتال',size:[.43,.30],p:null},
+   {x:0,y:.054,kind:'glasses',angle:.13,name:'عینک آفتابی',size:[.34,.25],p:products.find(q=>q.model==='glasses')},
+   {x:.49,y:.047,kind:'watch',angle:.28,name:'ساعت مچی',size:[.26,.24],p:null}
+  ];
+  for(const item of exhibits){
+   rounded(plinth,item.kind==='camera'?oakShade:stoneFoot,item.x,item.y/2,.055,item.size[0],item.y,item.size[1],.022);
+   contact(plinth,item.x,item.y+.002,.070,item.size[0]*.91,item.size[1]*.90);
+   const itemView=item.kind==='camera'?displayCamera():item.kind==='watch'?displayWatch():displayGlasses();
+   itemView.position.set(item.x,item.y+.003,.063);itemView.rotation.y=item.angle;plinth.add(itemView);
+   const text=item.p?item.p.price.toLocaleString('fa-IR')+' تومان':'نمونهٔ نمایشی';
+   const label=new T.Group();label.position.set(item.x,.079,.305);label.rotation.x=-.68;plinth.add(label);
+   rounded(label,tablePaper,0,0,0,.257,.117,.013,.012);
+   retailLabel(label,item.name,text);
+   if(item.p){const hit=make(plinth,hitGeo,targetMat,item.x,.125,.065,.37,.45,.58);hit.userData.id=item.p.id;targets.push(hit);}
   }
   batch(inventory,new Set(targets));inventory.traverse(o=>{
    if(o.isMesh&&o.material.isMeshStandardMaterial&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true;}
   });renderer.shadowMap.needsUpdate=true;tick();
+ }
+
+ const graphite=pigment('#25282a',.51,.19), polymer=pigment('#1d2123',.78), ringMetal=pigment('#53575a',.44,.55),
+  optBlue=pigment('#123743',.18,.40), optCore=pigment('#0d171a',.28,.37), screen=pigment('#182728',.26,.08),
+  binding=pigment('#ded7c3',.68), strap=pigment('#62463a',.82), lensSmoke=pigment('#38352e',.27,.20);
+ polymer.bumpMap=textiles;polymer.bumpScale=.003;
+ function displayCamera(){
+  const o=new T.Group();
+  rounded(o,graphite,0,.091,-.046,.263,.165,.103,.015);
+  rounded(o,polymer,-.095,.084,.013,.082,.149,.063,.020);
+  rounded(o,graphite,.001,.169,-.049,.101,.078,.099,.012);
+  rounded(o,ringMetal,0,.181,-.081,.055,.011,.036,.006);
+  rounded(o,screen,.016,.093,-.098,.131,.079,.005,.006);
+  for (const [x,y] of [[.102,.128],[.102,.106],[.102,.084],[.102,.058]])knob(o,ringMetal,x,y,-.101,.006,.007);
+  for(const [x,y,r] of [[-.092,.174,.020],[.074,.179,.023]]){
+   disk(o,ringMetal,x,y,-.039,r,.012);
+   disk(o,graphite,x,y+.007,-.039,r*.79,.008);
+  }
+  for(const [z,r,h,m] of [[.018,.074,.053,graphite],[.063,.078,.041,polymer],[.090,.078,.013,ringMetal],[.104,.068,.018,graphite],[.115,.057,.006,optBlue],[.120,.045,.004,optCore]]){
+   knob(o,m,.020,.096,z,r,h);
+  }
+  for(let i=0;i<38;i++){
+   const a=i/38*TAU;const tooth=box(o,ringMetal,.020+Math.cos(a)*.078,.096+Math.sin(a)*.078,.061,.003,.006,.024);tooth.rotation.z=a-PI/2;
+  }
+  tor(o,ringMetal,.020,.096,.117,.060,.0024,TAU,40);
+  tor(o,brassPolished,.020,.096,.111,.072,.0016,TAU,42);
+  ball(o,optBlue,.013,.105,.122,.041,.039,.004);
+  ball(o,led,.004,.119,.125,.009,.002,.001).rotation.z=.30;
+  for(const x of [-.132,.132])tor(o,ringMetal,x,.126,-.045,.012,.002,TAU,18);
+  const dial=texture(192,96,(ctx,w,h)=>{
+   ctx.font='700 18px Arial';ctx.fillStyle='#eee8db';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('35 mm',w/2,36);ctx.fillText('1:2.8',w/2,65);
+  });
+  const lm=new T.MeshBasicMaterial({map:dial,transparent:true,depthWrite:false});
+  make(o,new T.PlaneGeometry(.036,.017),lm,.020,.166,.094);
+  return o;
+ }
+ function displayGlasses(){
+  const o=new T.Group();const frame=pigment('#8a653d',.29,.48);
+  for(const side of [-1,1]){
+   const x=side*.040;
+   const body=rounded(o,lensSmoke,x,.035,.015,.065,.043,.005,.014);body.rotation.y=side*.05;body.rotation.z=side*-.07;
+   const rim=tor(o,frame,x,.036,.018,.032,.0023,TAU,30);rim.scale.y=.68;rim.rotation.z=side*-.07;
+   box(o,frame,side*.074,.045,.014,.013,.005,.007);
+   const arm=rounded(o,walnut,side*.069,.042,-.030,.006,.007,.109,.0026);arm.rotation.y=side*.14;
+   rounded(o,walnut,side*.056,.026,-.075,.008,.009,.030,.003);
+   const glint=box(o,ringMetal,x-.008,.045,.019,.023,.0012,.0014);glint.rotation.z=-.48;
+  }
+  const bridge=tor(o,frame,0,.039,.017,.012,.0017,PI,18);bridge.scale.y=.45;
+  for(const x of [-.013,.013])ball(o,porcelain,x,.026,.008,.004,.007,.002);
+  return o;
+ }
+ function displayWatch(){
+  const o=new T.Group();
+  const pillow=rounded(o,jade,0,.036,0,.078,.071,.104,.019);pillow.rotation.x=.15;
+  const g=new T.Group();g.position.set(0,.068,.013);g.rotation.x=-.37;o.add(g);
+  rounded(g,strap,0,.000,-.035,.030,.011,.109,.007);
+  rounded(g,strap,0,.000,.049,.030,.011,.076,.007);
+  disk(g,brassPolished,0,.008,0,.027,.014);disk(g,optCore,0,.017,0,.022,.004);
+  tor(g,ringMetal,0,.021,0,.025,.002,TAU,30).rotation.x=PI/2;
+  for(let j=0;j<12;j++){const a=j/12*TAU;const tick=box(g,binding,Math.sin(a)*.019,.021,-Math.cos(a)*.019,.0017,.001,.004);tick.rotation.y=-a;}
+  box(g,binding,.003,.022,-.005,.0015,.001,.015).rotation.y=-.59;
+  box(g,binding,-.004,.022,.002,.0018,.001,.011).rotation.y=.94;
+  disk(g,brassPolished,0,.023,0,.002,.002);return o;
+ }
+ const specsGeo=new T.PlaneGeometry(.237,.103);
+ const specsMats=new Map();
+ function retailLabel(g,name,sub){
+  const k=name+sub;
+  if(!specsMats.has(k)){
+   const t=texture(448,192,(c,w,h)=>{
+    c.fillStyle='#e5dcce';c.fillRect(0,0,w,h);c.fillStyle='#335047';c.fillRect(23,19,w-46,4);
+    c.textAlign='center';c.textBaseline='middle';c.direction='rtl';
+    c.font='800 52px Bargchen Vazirmatn,Tahoma';c.fillText(name,w/2,79,w-36);
+    c.font='500 33px Bargchen Vazirmatn,Tahoma';c.fillText(sub,w/2,145,w-36);
+   });specsMats.set(k,new T.MeshBasicMaterial({map:t}));
+  }make(g,specsGeo,specsMats.get(k),0,0,.009);
  }
  const priceGeo=new T.PlaneGeometry(.55,.073);
  const oDisplay=ball;
@@ -511,7 +593,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const stops={entrance:{pose:[0,8.95,1.67,0,.046,59],label:'نمای کامل سالن'},
   panorama:{pose:[0,8.38,3.98,0,-.285,70],label:'پانوراما از بالا'},
-  table:{pose:[.08,3.70,1.45,0,-.18,49],label:'میز تجربه'},
+  table:{pose:[.02,1.86,1.63,0,-.405,46],label:'میز دوربین و عینک'},
   concierge:{pose:[...rad(deskAngle,7.75),1.48,-deskAngle,-.025,41],label:'میز سیلوانا'},
   left:{bay:1,tier:1,label:'خانه و دکور'},rear:{bay:0,tier:1,label:'دیجیتال'},
   right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},

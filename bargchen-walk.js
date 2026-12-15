@@ -1,9 +1,9 @@
 import {makeSilvanaMotion} from './silvana-motion.js?v=mesh-1';
 const $=q=>document.querySelector(q);
-let walk=null,loading=false,opening=false,fallback=false,current='entrance';
+let walk=null,loading=false,opening=false,fallback=false,current=new URLSearchParams(location.search).get('view')==='display'?'table':'entrance';
 const street=$('.bwalk-portico-shell'),streetBack=$('#bwalk-street-return'),streetEntrance=$('#bwalk-hero-cta');
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
-const stations={entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز تجربه',concierge:'میز سیلوانا',
+const stations={entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز دوربین و عینک',concierge:'میز سیلوانا',
  left:'خانه و دکور',rear:'دیجیتال',right:'مد و اکسسوری',decor:'روشنایی و دکور',lifestyle:'سبک زندگی',
  featured:'منتخب بارچین',lower:'قفسهٔ پایین',upper:'قفسهٔ بالا'};
 const cameraSelect=$('#bwalk-camera-select');
@@ -113,7 +113,7 @@ bayMap.replaceChildren(...Array.from({length:18},(_,i)=>{
 }));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src='/bargchen-real-'+n+'.webp?v=3';}
+function preview(n){poster.src=n==='table'?'/bargchen-display-table.webp?v=1':'/bargchen-real-'+n+'.webp?v=3';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
@@ -164,7 +164,7 @@ async function enter(){
  if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=natural-2'),
+   import('./bargchen-floor.js?v=display-1'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
   walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model')});
