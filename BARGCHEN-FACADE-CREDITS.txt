@@ -1,0 +1,11 @@
+Credits for the prior Bargchen virtual street facade artwork
+The following Wikimedia Commons photos were cropped, perspective-corrected and composited:
+- Classic building in Tehran.jpg, Ivan Mlinaric, CC BY 2.0:
+  https://commons.wikimedia.org/wiki/File:Classic_building_in_Tehran.jpg
+  https://creativecommons.org/licenses/by/2.0/
+- Saraye Roshan Tehran.jpg, Lifeandnothingmore, CC BY-SA 4.0:
+  https://commons.wikimedia.org/wiki/File:Saraye_Roshan_Tehran.jpg
+- خانه اتحادیه.jpg, Neda alipour, CC BY-SA 4.0:
+  https://commons.wikimedia.org/wiki/File:خانه_اتحادیه.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+Affected derivative files: bargchen-iran-*.webp and bargchen-street{,-digital,-display,-home,-style,-step1,-step2,-step3,-step4,-step5}-walk.webp at their facade release. The adapted facade images and composite stills are licensed CC BY-SA 4.0. No endorsement implied.

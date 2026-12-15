@@ -725,415 +725,7 @@ html,body,.pagev{color:#FFFFFF!important}
 </style>
 
 <link rel="preload" href="/estedad-ui.woff2" as="font" type="font/woff2" crossorigin>
-<style id="bargchen-walk-css">
-@font-face{font-family:"Bargchen Estedad";src:url("/estedad-ui.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-@font-face{font-family:"Bargchen Vazirmatn";src:url("/vazirmatn-v33.003.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-
-.bwalk-hero-link{margin-block:18px 4px;max-inline-size:26rem}
-.bwalk-door-button{inline-size:100%;display:grid;grid-template-columns:116px minmax(0,1fr) auto;align-items:center;gap:14px;padding:9px 13px 9px 9px;min-height:84px;border:1px solid #5b8674;border-radius:17px;background:linear-gradient(125deg,#174638,#0b2826);color:#fff8df;text-align:start;box-shadow:0 12px 26px #0e322e36;cursor:pointer;font:inherit;text-decoration:none}
-.bwalk-door-button:focus-visible{outline:3px solid #ad6f16;outline-offset:3px}
-.bwalk-door-copy{min-width:0;display:grid;gap:3px}.bwalk-door-copy strong{font-size:clamp(.89rem,2.7vw,1.08rem);color:#fff6db}.bwalk-door-copy small{color:#d2ede0;font-size:.73rem;line-height:1.55}.bwalk-door-arrow{font-size:1.2rem;color:#ffe0a2}
-.bwalk-portal{position:relative;display:block;direction:ltr;inline-size:100%;aspect-ratio:1.44;overflow:hidden;border:2px solid #98a994;border-bottom:3px solid #e6ba71;border-radius:9px 9px 4px 4px;background:radial-gradient(ellipse at 50% 32%,#f8cb85 0,#755536 28%,#233629 65%);box-shadow:0 3px 8px #0005,inset 0 0 0 1px #253c35}
-.bwalk-portal:before{content:'';position:absolute;inset:30% 8% 0;background:repeating-linear-gradient(to bottom,transparent 0 21%,#ffe8ac80 22% 25%),linear-gradient(105deg,#69503b 0 33%,transparent 34% 64%,#69503b 65%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 -7px 12px #362c24}
-.bwalk-leaf{position:absolute;top:0;bottom:0;width:50.5%;display:block;transition:transform .49s cubic-bezier(.22,.7,.25,1);background:linear-gradient(138deg,#fff3 1%,transparent 24% 54%,#b5ebd522 55%,transparent 65%),linear-gradient(to bottom,#749d91ba,#254941ed);border:1px solid #9dbbb2;box-shadow:inset 0 0 0 2px #1e403a}
-.bwalk-leaf:after{content:'';position:absolute;top:40%;width:2px;height:24%;background:#ffe5a7;border-radius:3px;box-shadow:0 0 4px #f4be5d66}
-.bwalk-leaf-l{left:0}.bwalk-leaf-r{right:0}.bwalk-leaf-l:after{right:5px}.bwalk-leaf-r:after{left:5px}
-.bwalk-door-trigger:focus-visible .bwalk-leaf-l,.bwalk-door-trigger.bwalk-opening .bwalk-leaf-l{transform:translateX(-96%)}.bwalk-door-trigger:focus-visible .bwalk-leaf-r,.bwalk-door-trigger.bwalk-opening .bwalk-leaf-r{transform:translateX(96%)}
-@media(hover:hover) and (pointer:fine){.bwalk-door-trigger:hover .bwalk-leaf-l{transform:translateX(-96%)}.bwalk-door-trigger:hover .bwalk-leaf-r{transform:translateX(96%)}}
-@media(max-width:480px){.bwalk-door-button{grid-template-columns:74px minmax(0,1fr) auto;gap:9px;min-height:70px}.bwalk-door-copy small{font-size:.67rem}}
-@media(prefers-reduced-motion:reduce){.bwalk-leaf{transition:none}}
-
-.bwalk-stage{position:relative;height:clamp(345px,60vh,660px);background:radial-gradient(ellipse at 42% 16%,#467769,#123e32 75%);border:1px solid #b0cbbb;border-radius:22px;overflow:hidden}
-.bwalk canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.bwalk canvas:active{cursor:grabbing}.bwalk canvas:focus-visible{outline:2px solid #dcac5c;outline-offset:-3px}
-#bwalk-cover{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;color:#f5fff7}
-#bwalk-cover .bwalk-door-button{max-width:22rem}
-#bwalk-hud{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;pointer-events:none;gap:10px}
-#bwalk-hud span{color:#fff;background:#0b3228df;border-radius:8px;padding:5px 9px}
-#bwalk-controls{display:flex;justify-content:space-between;gap:11px;flex-wrap:wrap}
-#bwalk-controls>div{display:flex;gap:6px;flex-wrap:wrap}#bwalk-help,#bwalk-status{margin:12px 0}
-.bwalk [hidden]{display:none!important}.bwalk .section-head>a{white-space:nowrap}
-
-#home{scroll-margin-top:125px}
-#shelf-walk{padding-block:clamp(15px,3vw,34px) 25px;scroll-margin-top:120px}
-.bwalk .section-head{align-items:flex-end;gap:14px;margin-bottom:16px}
-.bwalk .section-head h1{font-size:clamp(1.7rem,4.7vw,3.8rem);line-height:1.16;letter-spacing:-.043em;margin:.1em 0 .19em}
-.bwalk .section-head p{margin:0;color:var(--muted,#405b54)}
-.bwalk .section-head .kicker{font-size:.67rem;font-weight:900;letter-spacing:.13em}
-.bwalk-stage{height:clamp(495px,75svh,820px);border:1px solid #6d8d77;border-radius:26px;background:#1a3b30;box-shadow:0 20px 50px #18352e2b}
-#bwalk-poster{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:center}
-#bwalk-canvas{position:relative}
-#bwalk-cover.bwalk-grand-cover{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:start;padding:clamp(14px,3vw,36px);background:linear-gradient(0deg,#071d18ed,transparent 71%),linear-gradient(180deg,#0719137b 0,transparent 27%)}
-.bwalk-cover-label{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#ffe8b6;font-size:.73rem;font-weight:800;letter-spacing:.08em}
-.bwalk-cover-label span{background:#102e27df;border:1px solid #c9ab7a75;border-radius:999px;padding:7px 12px}
-.bwalk-cover-eyebrow{margin:0;color:#ffdf9f;font-size:.76rem;font-weight:800}
-.bwalk-cover-title{color:#fff7e6;font-size:clamp(1.75rem,4.1vw,3.7rem);font-weight:900;line-height:1.14;margin:6px 0 12px}
-.bwalk-cover-entry{max-width:31rem}.bwalk-hero-link{margin-block:0}
-#bwalk-hud{top:16px;inset-inline:16px}#bwalk-hud span{padding:7px 12px;border:1px solid #d5bd877a;border-radius:999px;font-size:.85rem}
-.bwalk-help{padding-block:12px 8px;font-size:.81rem}
-#bwalk-controls{padding:10px;border:1px solid #96aa9a73;border-radius:16px;background:#879e8a12}
-#bwalk-controls button[aria-pressed=true]{background:#356859;color:white;border-color:#356859}
-#bwalk-controls button[data-direction]{min-width:42px}
-#bwalk-status:empty{display:none}
-#bwalk-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:7px;margin:12px 0}
-#bwalk-catalog button{text-align:start;border:1px solid #98ac9b72;border-radius:11px;background:#e8f0e9;color:#142d26;padding:9px 10px;display:grid;gap:3px;cursor:pointer;font:inherit;font-weight:750}
-#bwalk-catalog button small{color:#385b50;font-weight:600}
-.hero .bwalk-legacy-heading{font-size:clamp(2rem,4.5vw,4rem);line-height:1.13}
-@media(max-width:600px){
- #shelf-walk{scroll-margin-top:130px;padding-block-start:13px}.bwalk .section-head{display:block}.bwalk .section-head>a{margin-top:8px;display:inline-flex}
- .bwalk-stage{height:clamp(395px,65svh,580px);border-radius:16px}#bwalk-cover.bwalk-grand-cover{padding:14px}#bwalk-poster{object-position:center}
- #bwalk-controls{padding:7px;gap:6px}#bwalk-controls button{font-size:.75rem;padding:6px 9px}#bwalk-hud{inset-inline:8px;top:8px}
-}
-
-
-#shelf-walk .bwalk-stage{height:clamp(530px,79svh,865px)}
-#bwalk-alt{margin-inline-start:auto}
-#bwalk-hud span{backdrop-filter:blur(8px)}
-#bwalk-hover{position:absolute;inset:auto 12px 12px auto;pointer-events:none;background:#102e27ed;color:#fff4d8;border:1px solid #c9ab7a75;border-radius:12px;padding:8px 13px;font-size:.81rem}
-#bwalk-controls{display:block}
-#bwalk-controls .rot-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.rot-controls-group{min-width:0;padding:7px;border-radius:12px;background:#d3d8c324;border:1px solid #78968557;display:grid;gap:6px;align-content:start}
-.rot-controls-group b{font-size:.77rem;padding-inline:4px}
-.rot-controls-group>div{display:flex;gap:6px;flex-wrap:wrap}
-#bwalk-controls .rot-controls-group button{min-height:36px;padding:6px 9px;font-size:.77rem;touch-action:manipulation}
-#bwalk-controls .rot-controls-group button:focus-visible,#bwalk-catalog button:focus-visible{outline:2px solid #9a6f2f;outline-offset:2px}
-#bwalk-catalog{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
-#bwalk-catalog .rot-catalog-card{display:flex;flex-direction:column;gap:4px;min-width:0}
-#bwalk-catalog .rot-catalog-card button{flex:1}
-#bwalk-catalog .rot-catalog-card .rot-locate{background:none;color:inherit;font-size:.72rem;display:block;text-align:center;padding:5px}
-@media(max-width:600px){
- #shelf-walk .bwalk-stage{height:clamp(407px,66svh,610px)}
- #bwalk-controls .rot-control-grid{grid-template-columns:1fr}
- #bwalk-hud{gap:4px;flex-wrap:wrap}#bwalk-hud span{font-size:.65rem;padding:4px 6px}
- #bwalk-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
-body :is(button,input,select,textarea):not([class^=no-font]){font-family:var(--f-body)}
-:is(h1,h2,h3),.bwalk-cover-title,#bwalk-guide strong,.hero .bwalk-legacy-heading{font-family:"Bargchen Estedad",var(--f-body);letter-spacing:normal}
-#shelf-walk .section-head h1{font-weight:850;font-size:clamp(1.65rem,4.2vw,3.54rem);line-height:1.47;letter-spacing:normal}
-.bwalk-cover-title{font-size:clamp(1.64rem,3.8vw,3.36rem);line-height:1.52;font-weight:850}
-.bwalk-cover-entry{max-width:37rem}
-.bwalk-door-button strong,.rot-controls-group b{font-family:"Bargchen Estedad",var(--f-body);font-weight:800}
-#bwalk-controls .rot-controls-group button,#bwalk-catalog button,#bwalk-hud span{font-variant-numeric:tabular-nums}
-#bwalk-guide{margin:12px 0;padding:13px;border:1px solid #879a847f;border-radius:16px;background:#a5ab8e12;display:grid;grid-template-columns: minmax(155px,1fr) 2.45fr;gap:14px;align-items:center}
-.bwalk-guide-title{display:grid;gap:4px}.bwalk-guide-title small{font-size:.73rem;line-height:1.55}
-#bwalk-bays{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
-#bwalk-bays button{font:650 .83rem/1.1 var(--f-body);color:#2c4c42;min-height:34px;padding:3px;border:1px solid #aeb9a8;border-radius:8px;background:#eef0e7;cursor:pointer}
-#bwalk-bays button[aria-pressed=true]{background:#24483d;color:white;border-color:#24483d}
-#bwalk-bays button:focus-visible{outline:2px solid #9a6f2f;outline-offset:2px}
-@media(max-width:680px){#bwalk-guide{grid-template-columns:1fr;gap:8px}#bwalk-bays{grid-template-columns:repeat(7,minmax(0,1fr))}}
-
-/* The clickable entry and both sliding panes share the entire showroom frame. */
-#bwalk-cover.bwalk-grand-cover{padding:0;display:block;background:none}
-.bwalk-full-door{position:absolute;inset:0;display:block;direction:rtl;border-radius:inherit;color:#fff4db;text-decoration:none;overflow:hidden;cursor:pointer;isolation:isolate;touch-action:manipulation}
-.bwalk-full-door:focus-visible{outline:3px solid #ffdc94;outline-offset:-6px}
-.bwalk-full-panels{position:absolute;inset:0;z-index:1;pointer-events:none}
-.bwalk-full-leaf{position:absolute;inset-block:0;inline-size:50.25%;will-change:transform;transition:transform 680ms cubic-bezier(.27,.75,.22,1);border:clamp(7px,1vw,17px) solid #334239;border-block-width:clamp(6px,.8vw,12px);box-shadow:inset 0 0 0 1px #e6c692a6,inset 0 0 42px #111f1bd6,0 0 1px #080f0e;background:linear-gradient(123deg,#e1f3eb4a 0%,#b5cec13d 16%,transparent 38%,#e0efe829 51%,transparent 62%),linear-gradient(0deg,#172e2ac7 0%,#1b3d3d59 50%,#14312c8c 100%)}
-.bwalk-full-leaf::before{content:'';position:absolute;inset:3px;border:1px solid #e8eee170;pointer-events:none}
-.bwalk-full-leaf::after{content:'';position:absolute;inset:42% 0 auto;height:1px;background:#ffe8b663;box-shadow:0 1px 5px #171e14}
-.bwalk-full-left{left:0;transform-origin:left center}
-.bwalk-full-right{right:0;transform-origin:right center}
-.bwalk-full-handle{position:absolute;top:44%;width:clamp(10px,1.3vw,19px);height:clamp(65px,18%,141px);border:1px solid #392e23;border-radius:8px;background:linear-gradient(90deg,#65482c,#c3a37a 26%,#fff0c7 43%,#8d6c44 76%,#5f4329);box-shadow:2px 6px 9px #1119}
-.bwalk-full-left .bwalk-full-handle{right:clamp(12px,2.1vw,31px)}
-.bwalk-full-right .bwalk-full-handle{left:clamp(12px,2.1vw,31px)}
-.bwalk-full-handle::before,.bwalk-full-handle::after{content:'';position:absolute;left:2px;right:2px;height:7px;border-radius:3px;background:linear-gradient(#b29970,#523d29)}
-.bwalk-full-handle::before{top:12%}.bwalk-full-handle::after{bottom:12%}
-.bwalk-door-rail,.bwalk-full-threshold{position:absolute;z-index:2;inset-inline:0;pointer-events:none}
-.bwalk-door-rail{top:0;height:clamp(7px,1.05vw,15px);background:linear-gradient(#516357,#202f27 58%,#b29a71 85%,#615d4c);box-shadow:0 5px 14px #0005}
-.bwalk-full-threshold{bottom:0;height:clamp(13px,1.65vw,24px);background:repeating-linear-gradient(#928775 0 2px,#4c534b 3px 4px,#676d61 5px 7px);box-shadow:0 -4px 17px #131c1980}
-.bwalk-full-header{position:absolute;z-index:3;inset:clamp(18px,2.3vw,34px) clamp(15px,3vw,46px) auto;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
-.bwalk-full-header span{background:#173128e8;color:#ffe8bd;min-height:32px;display:inline-grid;place-items:center;border:1px solid #bca27b9b;border-radius:999px;padding:4px 11px;font-size:.73rem;font-weight:770}
-.bwalk-full-copy{position:absolute;z-index:3;inset:auto clamp(17px,4vw,60px) clamp(38px,7vw,87px) auto;pointer-events:none;display:grid;gap:5px;text-align:right;padding:clamp(12px,2vw,24px);border:1px solid #bda67899;border-radius:16px;background:linear-gradient(145deg,#172e28f7,#11261ee0);box-shadow:0 13px 40px #10191347}
-.bwalk-full-copy small{color:#efc591;font-size:clamp(.65rem,1.4vw,.84rem)}
-.bwalk-full-copy strong{font-family:"Bargchen Estedad",var(--f-body);color:#fff3dc;font-size:clamp(1.05rem,3.55vw,2.45rem);line-height:1.55;font-weight:850}
-.bwalk-full-copy>span{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(.75rem,1.8vw,.94rem);color:#d8dfce}
-.bwalk-full-copy b{color:#f4d5a2;font-size:1.2em}
-.bwalk-full-door.bwalk-opening .bwalk-full-left{transform:translateX(-100.5%)}
-.bwalk-full-door.bwalk-opening .bwalk-full-right{transform:translateX(100.5%)}
-
-@media(prefers-reduced-motion:reduce){.bwalk-full-leaf{transition:none}}
-@media(max-width:520px){.bwalk-full-copy{inset-inline-end:16px;inset-inline-start:16px;bottom:31px}.bwalk-full-header span{font-size:.65rem}}
-
-/* Expanded showroom and concierge */
-#shelf-walk .bwalk-stage{width:min(1850px,calc(100vw - 42px));max-width:none;position:relative;margin-inline:calc((100% - min(1850px,100vw - 42px)) / 2);direction:ltr;height:clamp(530px,84svh,930px)}
-.bwalk-door-sign{position:absolute;z-index:3;inset:43% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;display:grid;place-items:center;width:clamp(205px,31vw,416px);max-width:76%;border:1px solid #d5bd85e0;padding:clamp(7px,1.3vw,17px) clamp(13px,2.1vw,32px);border-radius:11px;background:linear-gradient(145deg,#172e26fa,#25372af5);box-shadow:0 12px 35px #0e201aba,inset 0 0 0 3px #222f23;transition:opacity .28s}
-.bwalk-door-sign img{height:auto;max-height:62px;width:100%;object-fit:contain}
-.bwalk-opening .bwalk-door-sign,.bwalk-opening .bwalk-full-copy{opacity:0}
-#bwalk-side-entry{position:absolute;inset:46% auto auto 0;z-index:7;border:1px solid #caae7b;border-radius:0 14px 14px 0;background:#17382e;color:#ffe8b5;padding:11px 6px;min-width:44px;min-height:88px;font:800 .77rem/1.1 var(--f-body);cursor:pointer;writing-mode:vertical-rl;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;box-shadow:3px 4px 13px #12281dbb}
-#bwalk-side-entry span{writing-mode:horizontal-tb}#bwalk-side-entry:focus-visible,#silvana-launch:focus-visible,#silvana-panel button:focus-visible{outline:2px solid #e8ad50;outline-offset:2px}
-#bwalk-bays{grid-template-columns:repeat(9,minmax(0,1fr))}
-#silvana-launch{display:flex;position:absolute;inset:auto auto 17px 17px;z-index:4;align-items:center;gap:9px;min-height:50px;border:1px solid #c7a773;border-radius:99px;background:#1c3c32;color:#fff4dc;padding:4px 13px 4px 5px;text-align:right;font:inherit;box-shadow:0 8px 20px #13211d8c;cursor:pointer;touch-action:manipulation}
-#silvana-launch img{width:44px;height:44px;object-fit:cover;object-position:center 8%;border-radius:50%;background:#c9b998}
-#silvana-launch span{display:grid;direction:rtl}#silvana-launch small{color:#edd3a9;font-size:.67rem}
-#silvana-panel{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:clamp(10px,2vw,24px);margin:14px 0;padding:clamp(14px,2.4vw,27px);border:1px solid #bca577;border-radius:18px;background:linear-gradient(120deg,#193a30,#122820 80%);box-shadow:0 13px 34px #233a2926;color:#fff4df;direction:rtl;scroll-margin-top:145px}
-#silvana-panel .silvana-figure{width:clamp(53px,14vw,148px);height:auto;max-height:235px;object-fit:contain;object-position:bottom;align-self:end}
-.silvana-main{min-width:0}.silvana-main header{display:flex;position:static;background:none;border:0;align-items:flex-start;justify-content:space-between;gap:8px;box-shadow:none;padding:0;backdrop-filter:none}
-.silvana-main header small{font-size:.76rem;color:#e2c992}.silvana-main h2{font-family:"Bargchen Estedad",var(--f-body);margin:2px 0;font-size:clamp(1.05rem,3vw,1.66rem);color:#fff4df}.silvana-main p{line-height:1.75;color:#fff4df;margin:8px 0}
-.silvana-tools,.silvana-choices,#silvana-result,#silvana-search div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#silvana-panel button{cursor:pointer;min-height:37px;padding:5px 10px;border:1px solid #ceaf7f99;border-radius:9px;background:#32584a;color:#fff9e6;font:700 .77rem var(--f-body)}
-#silvana-panel button:hover{background:#436e5e}
-#silvana-search{display:grid;gap:4px;margin-top:8px}#silvana-search label{font-size:.72rem;color:#ead5b4}
-#silvana-search input{min-width:0;flex:1;background:#f8f3e5;color:#142c24;font:inherit;border:1px solid #bda677;border-radius:9px;min-height:39px;padding:5px 9px;width:9rem}
-#silvana-result:not(:empty){margin-bottom:10px}#silvana-result button{background:#5b4c32}
-@media(max-width:600px){
- #shelf-walk .bwalk-stage{width:calc(100vw - 14px);margin-inline:calc((100% - (100vw - 14px)) / 2);height:clamp(400px,69svh,645px)}
- #bwalk-side-entry{inset-block-start:52%;min-width:39px;min-height:72px}
- .bwalk-door-sign{inset-block-start:39%}
- #bwalk-bays{grid-template-columns:repeat(6,minmax(0,1fr))}
- #silvana-panel .silvana-figure{width:54px}
- #silvana-panel{gap:7px;padding:9px}
- #silvana-panel button{padding-inline:7px}
-}
-
-.bwalk-stage{scroll-margin-top:145px}
-#bwalk-camera-dock{position:absolute;inset:auto 15px 17px auto;z-index:4;display:flex;align-items:center;gap:7px;direction:rtl;border:1px solid #c7a773;border-radius:22px;background:#1c3c32;color:#fff4dc;padding:4px 11px;font-size:.73rem;font-weight:800;box-shadow:0 6px 19px #13211d8c}
-#bwalk-camera-select{background:#1c3c32;color:#fff4dc;border:0;border-radius:12px;padding:4px;max-width:145px;min-height:37px;font:inherit;cursor:pointer}
-#bwalk-camera-select:focus-visible{outline:2px solid #e8ad50}
-#bwalk-hover{bottom:69px}
-@media(max-width:600px){#bwalk-camera-dock{right:7px;bottom:10px;padding-inline:5px;max-width:48%}#bwalk-camera-select{min-width:0;max-width:100%}#silvana-launch{left:7px;bottom:10px}}
-/* Apadana-inspired entry: an architectural frame around the existing sliding doors. */
-.bwalk-full-door{--door-head:21%;--door-side:13.6%;--door-base:14%;--stone-light:#e4d6bb;--stone-lit:#ceb992;--stone-shade:#826f53;background:#665a49}
-.bwalk-stone-model{position:absolute;overflow:hidden;pointer-events:none}
-.bwalk-stone-portico{position:absolute;inset:0;pointer-events:none;background:
- linear-gradient(90deg,#272416a8,transparent 11%,transparent 89%,#2d271a99),
- linear-gradient(180deg,#605142,#af9879 3%,#e0cba6 6%,#6a5842 7.3%,#b5a080 8.3%,#958163 20.6%,#6a5a43 21.3%,#998468 25%,#ac9877 52%,#847259 77%,#635749 85%,#938572 100%)}
-.bwalk-stone-portico::before{content:'';position:absolute;inset:8.5% 0 auto;height:12.4%;background:
- linear-gradient(0deg,#75634b 0 3%,#e9d8b456 4% 5%,transparent 6% 91%,#f1e2bd84 95%,#78836522 96% 100%),
- repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#55483569 calc(10% - 1px) 10%),
- linear-gradient(110deg,#8f7d65,#c7b598 33%,#cdbd9f 68%,#9f8b70);box-shadow:0 10px 24px #3126178c}
-.bwalk-stone-portico::after{content:'';position:absolute;inset:23% 0 13%;background:
- repeating-linear-gradient(0deg,transparent 0 calc(26% - 2px),#5548325c calc(26% - 2px) calc(26% - 1px),#dfc9a544 calc(26% - 1px) 26%),
- repeating-linear-gradient(96deg,transparent 0 27%,#e8d1ad0e 28%,transparent 32%)}
-.bwalk-full-panels{inset:var(--door-head) var(--door-side) var(--door-base);overflow:hidden;background:none;z-index:2;box-shadow:0 0 0 6px #927d61,0 0 0 8px #c9b39489}
-.bwalk-full-leaf{
- border:clamp(4px,.63vw,10px) solid #899fa8;
- border-block-color:#b1bbc2;
- box-shadow:inset 0 0 0 1px #ffffff, inset 0 0 36px #a5bcbc95,0 0 2px #64695c;
- background:
- linear-gradient(123deg,transparent 10%,#ffffffec 22%,#fffff8cb 31%,#ffffff28 43%,transparent 51%,transparent 64%,#ffffff9d 71%,transparent 75%),
- radial-gradient(ellipse at 60% 19%,#fffdf3 0%,transparent 59%),
- linear-gradient(154deg,#f5f6ef 3%,#e2eeef 27%,#f5f2e8 51%,#e9e9ee 74%,#c5dae0 100%)
-}
-.bwalk-full-left{border-right-color:#718d99}
-.bwalk-full-right{border-left-color:#b6c8cf}
-.bwalk-full-leaf::before{border-color:#ffffffda}
-.bwalk-full-leaf::after{height:auto;inset:0;box-shadow:none;background:linear-gradient(180deg,#fff5 0%,transparent 24%,transparent 74%,#9cb6bf5c 100%);pointer-events:none}
-.bwalk-door-rail{z-index:3;inset:calc(var(--door-head) - 5px) var(--door-side) auto;height:clamp(7px,1vw,12px);background:linear-gradient(#e9f2f3,#aebfc6 36%,#62808e 71%,#e1ebeb);box-shadow:0 2px 6px #39485462}
-.bwalk-full-handle{z-index:2;top:38%;height:clamp(70px,24%,151px);width:clamp(10px,1.26vw,19px);border:1px solid #577787;background:linear-gradient(90deg,#537586,#8caeba 19%,#e6f4f9 38%,#ffffff 49%,#b4d7e5 57%,#6c92a5 78%,#426578);box-shadow:2px 5px 9px #465d657a}
-.bwalk-full-handle::before,.bwalk-full-handle::after{background:linear-gradient(#e3eff4,#87a9b8,#527587)}
-.bwalk-door-sign,.bwalk-opening .bwalk-door-sign{inset:14.3% auto auto 50%;opacity:1;z-index:6;display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.7vw,22px);width:clamp(192px,37vw,510px);max-width:70%;color:#fbebcb;border:1px solid #f4e2bc;padding:clamp(5px,.9vw,13px) clamp(9px,1.6vw,24px);border-radius:8px;background:linear-gradient(155deg,#253b36,#101f1d 68%);box-shadow:0 4px 8px #31271ca9,inset 0 0 0 2px #746449;transform:translate(-50%,-50%);direction:ltr}
-.bwalk-door-sign img{height:auto;width:64%;max-height:clamp(24px,6svh,59px);object-fit:contain}
-.bwalk-sign-fa{font:850 clamp(.94rem,2.4vw,2.25rem)/1.07 "Bargchen Estedad",var(--f-body);white-space:nowrap;direction:rtl;border-inline-start:1px solid #977b55;padding-inline-end:clamp(6px,1.2vw,16px)}
-.bwalk-stone-column{position:absolute;z-index:5;inset-block:19.2% 12.6%;width:17.3%;pointer-events:none;filter:drop-shadow(2px 6px 6px #40342291)}
-.bwalk-stone-column.is-left{left:1.05%}.bwalk-stone-column.is-right{right:1.05%}
-.bwalk-stone-column svg{width:100%;height:100%;display:block}
-.bwalk-full-threshold{inset:auto var(--door-side) calc(var(--door-base) - 3px);z-index:3;height:clamp(5px,1vw,13px);background:linear-gradient(#f2f6f2,#96afb9 37%,#526d76 41%,#cbd7d6 63%,#7d938d 65%,#677778);box-shadow:none}
-.bwalk-stone-step{position:absolute;inset:auto 0 0;z-index:4;height:14.8%;pointer-events:none;background:linear-gradient(0deg,#4b493f85,transparent 47%)}
-.bwalk-stone-step i,.bwalk-stone-step b{position:absolute;display:block;inset-inline:3%;box-shadow:inset 0 2px 0 #f4dfbe91}
-.bwalk-stone-step i{top:0;height:52%;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);background:repeating-linear-gradient(92deg,transparent 0 11%,#74675051 11.1% 11.27%,transparent 11.35% 22.38%),linear-gradient(174deg,#9a8b73,#e3d2b4 83%,#b9a284)}
-.bwalk-stone-step b{top:51%;height:26%;background:repeating-linear-gradient(90deg,transparent 0 11%,#6a5a414d 11.05% 11.2%,transparent 11.27% 22.38%),linear-gradient(#b8a68b,#998363 79%,#5f5647 94%);box-shadow:inset 0 2px 0 #f6e8cd90,0 9px 16px #2b231e5e}
-.bwalk-full-copy{z-index:6;inset:auto auto calc(var(--door-base) + 2.8%) 50%;transform:translateX(-50%);width:max-content;max-width:70%;gap:2px;box-shadow:0 5px 18px #3a54456e;text-align:center;padding:clamp(7px,1vw,14px) clamp(12px,2.2vw,28px);border-color:#ccdcdb;background:#17302aee}
-.bwalk-full-copy strong{font-size:clamp(.97rem,2.4vw,1.72rem);line-height:1.54}
-.bwalk-full-copy>span{justify-content:center}
-.bwalk-full-copy b{color:#d7e8f0}
-.bwalk-full-door.bwalk-opening{background:transparent}
-.bwalk-opening .bwalk-full-panels{box-shadow:none}
-#bwalk-side-entry{inset-block-start:53%;z-index:7}
-@media(max-width:600px){
- .bwalk-full-door{--door-head:21%;--door-side:15.5%;--door-base:14%}
- .bwalk-stone-column{width:20%;inset-block:19.9% 12.6%}
- .bwalk-stone-column.is-left{left:.4%}.bwalk-stone-column.is-right{right:.4%}
- .bwalk-door-sign,.bwalk-opening .bwalk-door-sign{max-width:69%;inset-block-start:13.7%;width:clamp(164px,50vw,260px)}
- .bwalk-full-handle{top:34%}
-}
-/* An actual open aperture lets the existing hall appear as the glass slides away. */
-.bwalk-full-door{background:transparent}
-.bwalk-stone-portico{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--door-side) var(--door-head),var(--door-side) calc(100% - var(--door-base)),calc(100% - var(--door-side)) calc(100% - var(--door-base)),calc(100% - var(--door-side)) var(--door-head),var(--door-side) var(--door-head),0 0)}
-.bwalk-full-leaf{
- background:
- linear-gradient(123deg,transparent 10%,#ffffffec 22%,#fffff8cb 31%,#ffffff28 43%,transparent 51%,transparent 64%,#ffffff9d 71%,transparent 75%),
- radial-gradient(ellipse at 60% 19%,#fffdf3e8 0%,transparent 58%),
- linear-gradient(154deg,#f5f6eff5 3%,#e2eeefed 27%,#f5f2e8ef 51%,#e9e9eef0 74%,#c5dae0ef 100%)
-}
-.bwalk-sign-fa{border-inline-start:0;border-left:1px solid #977b55;padding-inline-end:0;padding-left:clamp(6px,1.2vw,16px)}
-#bwalk-side-entry{inset:53% auto auto 0;width:44px;min-width:44px;height:83px;min-height:0;padding:7px 4px;box-sizing:border-box}
-.bwalk-stone-step{background:linear-gradient(180deg,transparent 0 59%,#77654f 73%,#b5a68e 85%,#ac9d84);height:14.8%}
-@media(max-width:600px){
- #shelf-walk .bwalk-stage{height:clamp(395px,63svh,600px)}
- #bwalk-side-entry{width:36px;min-width:36px;height:65px;font-size:.71rem}
-}
-/* Columns occupy independent side tracks; never overlap the bordered showroom. */
-#shelf-walk .bwalk-portico-shell{
- --portico-width:min(1850px,calc(100vw - 42px));
- --portico-height:clamp(530px,84svh,930px);
- --column-width:clamp(73px,9vw,162px);
- --gutter:clamp(12px,1.58vw,28px);
- --capital-h:calc(var(--column-width)*.67);
- --plinth-h:calc(var(--column-width)*.37);
- display:grid;direction:ltr;position:relative;
- grid-template-columns:var(--column-width) minmax(0,1fr) var(--column-width);
- grid-template-areas:"left opening right";column-gap:var(--gutter);align-items:start;
- width:var(--portico-width);height:var(--portico-height);
- margin-inline:calc((100% - var(--portico-width))/2);
- isolation:isolate;
-}
-#shelf-walk .bwalk-portico-shell>.bwalk-stage{
- grid-area:opening;width:100%;height:100%;margin:0;min-width:0;
-}
-#shelf-walk .bwalk-portico-shell::after{
- content:'';position:absolute;inset:auto 0 0 0;height:7.7%;z-index:-1;
- pointer-events:none;background:
-  radial-gradient(ellipse at 5.5% 50%,#54453345 0,transparent 11%),
-  radial-gradient(ellipse at 94.5% 50%,#54453345 0,transparent 11%);
-}
-#shelf-walk .bwalk-portico-shell>.bwalk-stone-column{
- position:relative;inset:auto;display:grid;grid-template-rows:var(--capital-h) minmax(0,1fr) var(--plinth-h);
- z-index:1;align-content:stretch;align-self:start;
- width:100%;height:calc(var(--portico-height)*.794);
- margin-block-start:calc(var(--portico-height)*.172);
- filter:drop-shadow(1px 5px 5px #58493755);
-}
-#shelf-walk .bwalk-portico-shell>.bwalk-stone-column.is-left{grid-area:left}
-#shelf-walk .bwalk-portico-shell>.bwalk-stone-column.is-right{grid-area:right}
-#shelf-walk .bwalk-portico-shell>.bwalk-stone-column svg{
- display:block;width:100%;height:100%;overflow:hidden;min-height:0;
-}
-#shelf-walk .bwalk-full-door{--door-side:9.4%;}
-#shelf-walk .bwalk-stone-step i,#shelf-walk .bwalk-stone-step b{inset-inline:1.9%}
-@media(max-width:850px){
- #shelf-walk .bwalk-portico-shell{--column-width:clamp(48px,10.4vw,82px);--gutter:clamp(7px,1.4vw,14px)}
-}
-@media(max-width:600px){
- #shelf-walk .bwalk-portico-shell{
-  --portico-width:calc(100vw - 14px);--portico-height:clamp(395px,63svh,600px);
-  --column-width:clamp(29px,11vw,57px);--gutter:clamp(5px,1.65vw,9px);
- }
- #shelf-walk .bwalk-portico-shell>.bwalk-stone-column{
-  margin-block-start:calc(var(--portico-height)*.192);height:calc(var(--portico-height)*.774);
- }
- #shelf-walk .bwalk-full-door{--door-side:7.8%}
- #shelf-walk .bwalk-door-sign,#shelf-walk .bwalk-opening .bwalk-door-sign{width:72%;max-width:76%;gap:8px}
- #shelf-walk .bwalk-full-copy{max-width:82%}
- #bwalk-side-entry{width:33px;min-width:33px}
-}
-@media(max-width:370px){
- #shelf-walk .bwalk-door-sign,#shelf-walk .bwalk-opening .bwalk-door-sign{max-width:80%;width:78%}
- #shelf-walk .bwalk-full-copy{max-width:85%;padding-inline:8px}
- #shelf-walk .bwalk-full-copy strong{font-size:.87rem}
-}
-
-/* Each stone column IS a full-height edge of this frame. */
-#shelf-walk .bwalk-portico-shell{
- --gutter:0px;--column-width:clamp(67px,8.35vw,144px);
- border:1px solid #8e8067;border-radius:26px;
- background:linear-gradient(180deg,#c8b99a,#8f7e63 11%,#685743 55%,#907d60 93%,#b5a385);
- overflow:hidden;
- box-shadow:0 20px 50px #18352e39;
-}
-#shelf-walk .bwalk-portico-shell::after{display:none}
-#shelf-walk .bwalk-portico-shell>.bwalk-stage{border:0;border-radius:0;box-shadow:none;background:#1a3b30}
-#shelf-walk .bwalk-portico-shell>.bwalk-stone-column{
- height:100%;margin:0;align-self:stretch;
- filter:none;
- background:linear-gradient(90deg,#544431aa,#baa88858 26%,#ccb9988f 52%,#624e39ab),
- repeating-linear-gradient(180deg,#b3a184 0 15.8%,#79674f 15.9% 16.15%,#ccba9c 16.3% 16.5%);
-}
-#shelf-walk .bwalk-portico-shell>.bwalk-stone-column.is-left{
- box-shadow:inset -1px 0 #f1e2c29c, inset -6px 0 12px #5043318c;
-}
-#shelf-walk .bwalk-portico-shell>.bwalk-stone-column.is-right{
- box-shadow:inset 1px 0 #f1e2c29c, inset 6px 0 12px #5043318c;
-}
-#shelf-walk .bwalk-stone-column svg{filter:drop-shadow(1px 0 1px #68573c82)}
-#shelf-walk .bwalk-full-door{--door-side:7.8%}
-.silvana-window{
- width:clamp(90px,18vw,200px);aspect-ratio:2/3;min-height:0;
- align-self:stretch;position:relative;overflow:hidden;border-radius:15px;
- background:radial-gradient(ellipse at 38% 38%,#927f5c,#4e5541 62%,#233d33);
- box-shadow:inset 0 0 0 1px #d5b67e8c;
-}
-.silvana-window canvas,.silvana-window .silvana-figure{
- position:absolute;display:block;width:100%!important;height:100%!important;max-height:none!important;
- inset:0;object-position:18% top;object-fit:cover;
-}
-.silvana-window canvas{opacity:1}
-.silvana-window.is-animated canvas{opacity:1}
-.silvana-window.is-animated img{visibility:hidden}
-@media(max-width:850px){#shelf-walk .bwalk-portico-shell{--column-width:clamp(46px,8.7vw,72px)}}
-@media(max-width:600px){
- #shelf-walk .bwalk-portico-shell{--column-width:clamp(27px,9vw,54px);border-radius:16px}
- #shelf-walk .bwalk-full-door{--door-side:7.1%}
- .silvana-window{align-self:start;width:clamp(66px,21vw,100px)}
-}
-
-/* The optional close-up renderer uses actual geometry and pointer/keyboard orbit. */
-#silvana-panel .silvana-portrait-unit{align-self:start;min-width:0}
-#silvana-panel .silvana-window{width:clamp(115px,21vw,220px);aspect-ratio:3/4}
-#silvana-panel .silvana-window .silvana-figure{object-position:center center}
-#silvana-panel .silvana-window.is-model{background:radial-gradient(ellipse at 38% 30%,#607164,#303f38 70%,#1c3229)}
-#silvana-panel .silvana-window.is-model .silvana-figure{display:none!important}
-#silvana-model-view{opacity:1;cursor:grab;touch-action:none}
-#silvana-model-view:active{cursor:grabbing}
-#silvana-model-view:focus-visible{outline:2px solid #e5bf83;outline-offset:-3px}
-#silvana-orbit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:5px}
-#silvana-orbit button{padding-inline:3px;min-width:0;white-space:nowrap;min-height:31px;font-size:.68rem}
-#silvana-orbit button[aria-pressed=true]{background:#627f63;border-color:#e4c28e}
-@media(max-width:600px){
- #silvana-panel .silvana-window{width:clamp(78px,27vw,160px)}
- #silvana-orbit{grid-template-columns:1fr}
- #silvana-orbit button{min-height:30px}
-}
-
-
-/* Bargchen is a storefront on the street before you step into the live showroom. */
-#shelf-walk .bwalk-portico-shell{
- --street-ratio:3/2;--door-x:39.974%;--door-y:46.094%;--door-w:19.206%;--door-h:25%;
- --sign-x:49.59%;--sign-y:39.88%;--sign-w:18.2%;
- display:block;position:relative;isolation:isolate;width:min(1920px,calc(100vw - 22px));
- margin-inline:calc((100% - min(1920px,100vw - 22px))/2);
- height:auto;aspect-ratio:var(--street-ratio);background:#142c34;border:1px solid #718478;border-radius:22px;overflow:hidden;
- box-shadow:0 20px 60px #102e364c;
-}
-#shelf-walk .bwalk-portico-shell.street-inside{height:clamp(530px,84svh,930px);aspect-ratio:auto;background:#173428}
-#shelf-walk .bwalk-portico-shell>.bwalk-stage{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:#173428}
-#shelf-walk #bwalk-cover.street-cover{position:absolute;inset:0;z-index:10;display:block;padding:0;text-align:center;background:#142c34;direction:ltr}
-#shelf-walk #bwalk-cover[hidden],#bwalk-street-return[hidden]{display:none!important}
-.street-view,.street-view img{width:100%;height:100%;display:block;position:absolute;inset:0}
-.street-view img{object-fit:fill}
-.street-mark{position:absolute;z-index:2;left:var(--sign-x);top:var(--sign-y);width:var(--sign-w);height:auto;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 5px #111714dd)}
-#bwalk-hero-cta.street-entry{
- position:absolute;z-index:3;top:var(--door-y);left:var(--door-x);width:var(--door-w);height:var(--door-h);
- padding:0;border:0;isolation:isolate;overflow:visible;background:none;cursor:pointer;
- -webkit-tap-highlight-color:transparent;
-}
-.street-entry::before{content:'';position:absolute;inset:-1px;z-index:1;border:1px solid #d5cca266;pointer-events:none;box-shadow:0 0 18px #ceb36b51;opacity:0;transition:opacity .25s ease}
-.street-entry:hover::before,.street-entry:focus-visible::before{opacity:1}
-#bwalk-hero-cta:focus-visible{outline:2px solid #f3d288;outline-offset:3px}
-.street-opening{position:absolute;inset:0;overflow:hidden;visibility:hidden;pointer-events:none;background:#253226 url('/bargchen-real-entrance.webp?v=3') center center /cover no-repeat}
-.street-entry.bwalk-opening .street-opening{visibility:visible}
-.street-glass{position:absolute;top:0;bottom:0;width:50%;background-image:url('/bargchen-street-glass.webp?v=1');background-size:200% 100%;background-repeat:no-repeat;transition:transform .7s cubic-bezier(.58,.08,.28,.96)}
-.street-glass.left{left:0;background-position:left center}
-.street-glass.right{right:0;background-position:right center}
-.bwalk-opening .street-glass.left{transform:translateX(-104%)}
-.bwalk-opening .street-glass.right{transform:translateX(104%)}
-.street-enter-label{position:absolute;z-index:2;left:50%;bottom:clamp(8px,2vw,24px);transform:translateX(-50%);width:max-content;max-width:calc(100% + 24px);display:flex;align-items:center;justify-content:center;gap:7px;direction:rtl;border:1px solid #e8c5909f;border-radius:999px;padding:8px 14px;min-height:44px;background:#1a332df0;color:#ffefc8;font:800 clamp(.71rem,1.34vw,1.03rem) "Bargchen Vazirmatn",sans-serif;box-shadow:0 7px 22px #0f201e8a;transition:opacity .22s}
-.bwalk-opening .street-enter-label{opacity:0}
-.street-lane-label{
- position:absolute;direction:rtl;left:clamp(13px,3vw,49px);bottom:clamp(10px,2.1vw,25px);
- color:#fff1d2;background:#111f26d9;border:1px solid #e7d2a85c;border-radius:10px;padding:6px 11px;
- font:700 clamp(.65rem,1.2vw,.82rem) "Bargchen Vazirmatn",sans-serif;
-}
-#bwalk-street-return{position:absolute;left:12px;top:12px;z-index:6;border:1px solid #caae7b;border-radius:10px;padding:6px 11px;min-height:42px;background:#17372fee;color:#fff4d8;font:700 .76rem "Bargchen Vazirmatn",sans-serif;direction:rtl}
-#bwalk-street-return:focus-visible{outline:2px solid #ffe6aa;outline-offset:2px}
-@media(min-width:1000px){#shelf-walk .bwalk-portico-shell{width:min(1680px,calc(100vw - 34px));margin-inline:calc((100% - min(1680px,100vw - 34px))/2)}}
-@media(max-width:600px){
- #shelf-walk .bwalk-portico-shell{--street-ratio:4/5;--door-x:23.73%;--door-y:42.58%;--door-w:52.34%;--door-h:37.89%;--sign-x:50%;--sign-y:34.29%;--sign-w:46%;width:calc(100vw - 14px);margin-inline:calc((100% - (100vw - 14px))/2);border-radius:15px}
- #shelf-walk .bwalk-portico-shell.street-inside{height:clamp(460px,77svh,730px)}
- #bwalk-street-return{left:7px;top:7px;min-height:37px;padding:3px 7px}
- .street-glass{background-image:url('/bargchen-street-glass-portrait.webp?v=1')}
- .street-enter-label{bottom:24px;padding:5px 8px;min-height:40px;gap:5px}
-}
-@media(prefers-reduced-motion:reduce){.street-glass,.street-entry::before,.street-enter-label{transition:none}}
-
+<style id="bargchen-street-background">
 /* One continuous blue-hour shopping street, from the entrance through the footer. */
 html.avenue-theme,html.avenue-theme body{background:#15232b!important;color:#fff4db!important}
 html.avenue-theme body{isolation:isolate}
@@ -1242,26 +834,62 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 .compact-footer .enamad:empty{display:none}
 @media(max-width:700px){#barg-browse{scroll-margin-top:145px}.compact-footer>.wrap{justify-content:center}.compact-footer nav{justify-content:center;gap:0 10px}.compact-footer nav a{font-size:.70rem!important}}
 </style>
-<style>
-#shelf-walk .bwalk-portico-shell{height:clamp(510px,81svh,900px);aspect-ratio:auto}
-#bwalk-street-pad{position:absolute;z-index:7;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:6px;direction:ltr}
-#bwalk-street-pad[hidden]{display:none}
-#bwalk-street-pad button,#street-quick button{cursor:pointer;min-height:44px;background:#1a3431f2;color:#fff4d7;border:1px solid #c8ae7e;border-radius:12px;padding:8px 14px;font:700 .88rem "Bargchen Vazirmatn",sans-serif;touch-action:manipulation}
-#bwalk-street-pad button{min-width:44px;padding:3px 7px;font-size:1.2rem;white-space:nowrap} #bwalk-street-pad button span{font:800 .78rem "Bargchen Vazirmatn",sans-serif} #bwalk-street-pad button:disabled{opacity:.52;cursor:default}
-#bwalk-street-pad button:focus-visible,#street-quick button:focus-visible{outline:2px solid #fff0b0;outline-offset:3px}
-#bwalk-street-pad button:hover,#street-quick button:hover{background:#395748}
-#street-quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px auto 0}
-#bwalk-poster{pointer-events:none}
-#bwalk-poster:not([hidden]){z-index:1}
-#bwalk-canvas{z-index:2}
-@media(max-width:600px){
- #shelf-walk .bwalk-portico-shell{height:clamp(430px,72svh,710px)}
- #bwalk-street-pad{bottom:72px}
- #street-quick{gap:5px}
- #street-quick button{padding:6px 9px;font-size:.78rem}
+
+<style id="catalog-first-style">
+#barg-browse{padding-top:0}
+#barg-browse .avenue-quarter{padding-top:0}
+#barg-browse .avenue-quarter::before{display:none}
+#barg-browse #products{padding:18px 0 42px;scroll-margin-top:125px}
+#barg-browse[data-browse="products"] #recent{display:none!important}
+#products .catalog-title{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:3px 1px 14px;color:#fff4db}
+.catalog-title h1{margin:2px 0 0;font:900 clamp(1.65rem,3.8vw,2.85rem)/1.2 "Bargchen Estedad",Tahoma,sans-serif;letter-spacing:-.04em;color:#fffbef}
+.catalog-eyebrow{font-size:.77rem;letter-spacing:.02em;color:#f3d09a;font-weight:800}
+#products #resultCount{font-size:.83rem;color:#fff3dd;white-space:nowrap;margin-bottom:3px}
+#products .filters{justify-content:flex-start;gap:7px;margin:0 0 8px;align-items:center}
+#products .filters button{min-height:39px;background:#1a302cf2!important;color:#fff3dd!important;box-shadow:none!important;border:1px solid #bba67b99!important;padding:5px 13px;border-radius:11px}
+#products .filters button.active{background:#ffe5b6!important;border-color:#ffe5b6!important;color:#25382b!important}
+#products .toolbar{background:#fffaf0f5!important;border:1px solid #b59c67bb!important;color:#264437;border-radius:13px;margin:0 0 15px;min-height:44px;padding:7px 12px;box-shadow:none}
+#products .toolbar label{color:#264437!important}
+#grid.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;align-items:stretch}
+#grid .product{display:flex;flex-direction:column;min-width:0;border:1px solid #dbceb2!important;border-radius:16px;box-shadow:0 7px 20px #0003!important;background:#fffaf0!important;transform:none!important;overflow:hidden}
+#grid .product::before,#grid .product::after{display:none}
+#grid .product-photo{height:auto;aspect-ratio:32/24;background:#ece6d8!important;padding:0;position:relative}
+#grid .product-photo .catalog-img{width:100%;height:100%;display:block;padding:0;background:transparent;border:0;cursor:pointer}
+#grid .catalog-img img{display:block;width:100%;height:100%;object-fit:cover}
+#grid .product-photo .heart{inset-block-start:9px;inset-inline-start:9px;inset-inline-end:auto;background:#fff9ed!important;color:#264a3b!important;min-width:36px;min-height:36px}
+#grid .product-photo .off{inset-block-start:9px;inset-block-end:auto;inset-inline-end:9px;inset-inline-start:auto;line-height:1.6;height:auto;padding:4px 8px;white-space:nowrap}
+#grid .product-info{display:flex;flex-direction:column;flex:1;padding:13px 13px 10px;color:#26372b}
+#grid .catalog-category{font-size:.70rem;color:#536558}
+#grid .product-info h3{margin:2px 0;line-height:1.55}
+#grid .catalog-name{background:none;border:0;font:800 clamp(.86rem,1.3vw,1.04rem)/1.5 "Bargchen Estedad",Tahoma,sans-serif;color:#20382c;text-align:start;padding:0;cursor:pointer}
+#grid .catalog-name:hover{text-decoration:underline}
+#grid .product-info p{font-size:.78rem;color:#536558;margin:1px 0 10px;line-height:1.55}
+#grid .product-bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:7px;padding-top:7px;border-top:1px solid #e6decb}
+#grid .price{white-space:nowrap;color:#234a36!important;font-size:clamp(.78rem,1.15vw,.98rem)}
+#grid .price small{font-size:.63rem}
+#grid .add{font-size:.76rem;min-height:38px;white-space:nowrap;padding:6px 10px;border-radius:10px;transform:none!important}
+#grid .catalog-compare{color:#536558;font-size:.69rem;margin-top:8px;align-self:start;display:flex;align-items:center;gap:5px}
+#grid .catalog-compare input{margin:0;width:14px;height:14px}
+.catalog-img:focus-visible,#grid button:focus-visible{outline:2px solid #285946;outline-offset:-3px}
+.deal-static,.detail-static,.show-still{display:block;width:100%;height:100%;object-fit:contain}
+.detail-static{max-width:340px;height:auto;margin:auto;border-radius:16px}
+.product-3d-ready .show-still{visibility:hidden}
+.avenue-world{z-index:-1}
+@media(max-width:900px){#grid.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+ #barg-browse #products{padding-top:13px}
+ #grid.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #grid .product{border-radius:11px}
+ #grid .product-info{padding:8px 8px 9px}
+ #grid .product-bottom{align-items:stretch;flex-direction:column;gap:5px}
+ #grid .product-info p{font-size:.69rem}
+ #products .filters{gap:4px}
+ #products .filters button{font-size:.72rem;min-height:34px;padding:4px 7px}
+ #products .toolbar{gap:9px;padding:6px 8px;font-size:.7rem}
+ #products .toolbar .price-filter{display:none}
 }
 </style>
-<style>.street-photo-credits{max-width:48rem;margin:.75rem auto;color:#f8edd6;background:#193b34e8;border:1px solid #ad8d58;border-radius:12px;padding:.55rem .85rem;font-size:.8rem;text-align:right}.street-photo-credits summary{cursor:pointer}.street-photo-credits a{color:#ffeac4;text-decoration:underline}</style></head>
+</head>
 <body>
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
 
@@ -1283,62 +911,12 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
   <button class="icon-btn" aria-label="سبد خرید" onclick="showCart()">🛒<span class="count" id="count">۰</span></button>
  </div>
 </header></div></div>
-<div class="wrap avenue-nav-wrap"><nav class="nav" aria-label="منوی اصلی"><a class="hot" href="#home">خانه</a><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" onclick="toggleMega()">دسته‌بندی‌ها ▾</button><a href="#showroom">اتاق نمایش</a><a href="#products">محصولات</a><a href="#offers">پیشنهادهای ویژه</a><a href="#about">درباره بارچین</a><a href="#contact">تماس با ما</a></nav></div>
+<div class="wrap avenue-nav-wrap"><nav class="nav" aria-label="منوی اصلی"><a class="hot" href="#home">خانه</a><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" onclick="toggleMega()">دسته‌بندی‌ها ▾</button><a href="#products">محصولات</a><a href="#offers">پیشنهادهای ویژه</a><a href="#contact">تماس با ما</a></nav></div>
 
 
 <div class="progress3d" id="p3d" aria-hidden="true"></div>
 <main class="wrap" id="home">
-<section class="section bwalk" id="shelf-walk" aria-labelledby="bwalk-title">
-  <div class="section-head"><div><span class="kicker">BARGCHEN  /  OPEN AIR MARKET</span><h1 id="bwalk-title">خیابان خرید بارچین</h1><p>بدون در و ورودی، توی خیابون بچرخ. هر کالایی رو پسندیدی، روی مدلش بزن.</p></div><a class="secondary" href="#products">خرید از فهرست</a></div>
- <div class="bwalk-portico-shell">
-  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-street-walk.webp?v=2" alt="بازار روباز بارچین؛ غرفه‌های خرید در راسته‌ای سنگ‌فرش" fetchpriority="high" width="1246" height="789"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی خیابان و فروشگاه" aria-describedby="bwalk-help"></canvas>
-  <button id="bwalk-street-return" type="button" hidden>↶ بازگشت به خیابان</button>
-  <div id="bwalk-street-pad" role="group" aria-label="حرکت در خیابان" hidden>
-   <button type="button" data-direction="left" aria-label="نگاه به چپ">↶</button>
-   <button type="button" data-direction="forward" aria-label="قدم رو به جلو">↑ <span>جلو</span></button>
-   <button type="button" data-direction="back" aria-label="قدم رو به عقب">↓ <span>عقب</span></button>
-   <button type="button" data-direction="right" aria-label="نگاه به راست">↷</button>
-  </div>
-  <button id="silvana-launch" type="button" aria-controls="silvana-panel" aria-expanded="false" hidden><img src="/silvana-studio-preview.webp?v=1" alt="" width="44" height="44" loading="lazy"><span><strong>سیلوانا</strong><small>راهنمای صوتی خرید</small></span></button>
-  <div id="bwalk-hud" hidden><span id="bwalk-world-name">بارچین • بازار خیابانی</span><span id="bwalk-loc">ابتدای راستهٔ بارچین</span><span id="bwalk-alt">ارتفاع دید: ۱٫۹ متر</span></div><div id="bwalk-hover" role="presentation" hidden></div><label id="bwalk-camera-dock" hidden>دوربین <select id="bwalk-camera-select" aria-label="انتخاب نمای خیابان یا سالن"></select></label></div>
- </div>
-  <section id="silvana-panel" hidden aria-labelledby="silvana-title">
-    <div class="silvana-portrait-unit"><div class="silvana-window"><canvas id="silvana-model-view" tabindex="0" aria-label="مدل سه‌بعدی سیلوانا؛ با کشیدن یا کلیدهای چپ و راست بچرخان" hidden></canvas><img class="silvana-figure" src="/silvana-studio-preview.webp?v=1" width="124" height="245" loading="lazy" alt="سیلوانا، راهنمای مجازی بارچین"></div><div id="silvana-orbit" role="group" aria-label="زاویهٔ مدل سیلوانا" hidden><button type="button" data-view="front">روبه‌رو</button><button type="button" data-view="profile">نیم‌رخ</button><button type="button" data-view="back">پشت</button></div></div>
-    <div class="silvana-main">
-     <header><div><small>میز راهنمای سالن</small><h2 id="silvana-title">سیلوانا، همراه خریدت</h2></div><div class="silvana-tools"><button id="silvana-audio" type="button" aria-pressed="true" aria-label="خاموش کردن صدای سیلوانا">صدا روشن</button><button id="silvana-close" type="button" aria-label="بستن راهنما">×</button></div></header>
-     <p id="silvana-reply" role="status">سلام! دنبال چه محصولی می‌گردی؟</p>
-     <div id="silvana-result"></div>
-     <div class="silvana-choices" role="group" aria-label="درخواست از سیلوانا"><button type="button" data-silvana="home">خانه و دکور</button><button type="button" data-silvana="digital">دیجیتال</button><button type="button" data-silvana="style">مد و اکسسوری</button><button type="button" data-silvana="buy">راهنمای خرید</button></div>
-     <form id="silvana-search"><label for="silvana-query">نام کالا</label><div><input id="silvana-query" placeholder="مثلاً چراغ، هدفون یا کیف" maxlength="60" autocomplete="off" required><button type="submit">پیدا کن</button></div></form>
-    </div>
-  </section>
-  <div id="street-quick" role="group" aria-label="غرفه‌های خیابان">
-  <button type="button" data-street-quick="street">ابتدای راسته</button><button type="button" data-street-quick="street-digital">دیجیتال</button><button type="button" data-street-quick="street-home">خانه و دکور</button><button type="button" data-street-quick="street-style">مد و اکسسوری</button><button type="button" data-street-quick="street-display">میز دوربین و عینک</button>
-  </div>
-  <details class="street-photo-credits"><summary>منابع عکس ساختمان‌ها</summary>
-   <p>خیابان بارچین مجازی است. برای نماها از عکس واقعی ساختمان‌های تهران استفاده شده؛ این بناها شعبه یا محل مراجعهٔ بارچین نیستند.</p>
-   <ul>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Classic_building_in_Tehran.jpg">بنای خیابان اکباتان؛ Ivan Mlinaric</a>، <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:Saraye_Roshan_Tehran.jpg">سرای روشن؛ Lifeandnothingmore</a>، <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-    <li><a href="https://commons.wikimedia.org/wiki/File:خانه_اتحادیه.jpg">خانهٔ اتحادیه؛ Neda alipour</a>، <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
-   </ul>
-   <p>عکس‌ها برای نصب روی بناهای سه‌بعدی برش و اصلاح پرسپکتیو شده‌اند. نسخه‌های اقتباسی عکس و نماهای ثابت خیابان، <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
-  </details>
-  <div id="bwalk-help" class="bwalk-help">برای قدم زدن از دکمه‌های روی تصویر یا کلیدهای جهت استفاده کن. با کشیدن تصویر اطراف رو ببین. برای خرید، روی کالا بزن.</div>
-  <div id="bwalk-controls" aria-label="کنترل سالن" hidden>
-   <div class="rot-control-grid"><div class="rot-controls-group" role="group" aria-label="بخش‌های سالن" ><b>نماهای دیگر</b><div><button type="button" class="secondary" data-station="entrance" aria-pressed="false">نمای کلی</button><button type="button" class="secondary" data-station="panorama" aria-pressed="false">پانوراما از بالا</button><button type="button" class="secondary" data-station="table" aria-pressed="false">میز دوربین و عینک</button><button type="button" class="secondary" data-station="concierge" aria-pressed="false">میز سیلوانا</button><button type="button" class="secondary" data-station="left" aria-pressed="false">خانه</button><button type="button" class="secondary" data-station="rear" aria-pressed="false">دیجیتال</button><button type="button" class="secondary" data-station="right" aria-pressed="false">مد و اکسسوری</button><button type="button" class="secondary" data-station="decor" aria-pressed="false">روشنایی و دکور</button><button type="button" class="secondary" data-station="lifestyle" aria-pressed="false">سبک زندگی</button><button type="button" class="secondary" data-station="featured" aria-pressed="false">منتخب بارچین</button><button type="button" class="secondary" data-station="lower" aria-pressed="false">قفسهٔ پایین</button><button type="button" class="secondary" data-station="upper" aria-pressed="false">قفسهٔ بالا</button></div></div><div class="rot-controls-group" role="group" aria-label="حرکت آزاد" data-spatial><b>حرکت آزاد</b><div><button type="button" class="secondary" data-direction="forward" aria-label="جلو">↑</button><button type="button" class="secondary" data-direction="back" aria-label="عقب">↓</button><button type="button" class="secondary" data-direction="strafeleft" aria-label="قدم به چپ">⇤</button><button type="button" class="secondary" data-direction="straferight" aria-label="قدم به راست">⇥</button><button type="button" class="secondary" data-direction="left" aria-label="چرخش چپ">↶</button><button type="button" class="secondary" data-direction="right" aria-label="چرخش راست">↷</button></div></div><div class="rot-controls-group" role="group" aria-label="ارتفاع و نگاه" data-spatial><b>ارتفاع و نگاه</b><div><button type="button" class="secondary" data-direction="up" aria-label="افزایش ارتفاع دید">ارتفاع +</button><button type="button" class="secondary" data-direction="down" aria-label="کاهش ارتفاع دید">ارتفاع −</button><button type="button" class="secondary" data-direction="look-up" aria-label="نگاه به بالا">نگاه ↑</button><button type="button" class="secondary" data-direction="look-down" aria-label="نگاه به پایین">نگاه ↓</button><button type="button" class="secondary" data-direction="closer" aria-label="نزدیک‌نمایی">بزرگ +</button><button type="button" class="secondary" data-direction="wider" aria-label="دورنمایی">بزرگ −</button></div></div><div class="rot-controls-group" role="group" aria-label="رف و گردش" data-spatial><b>رف و گردش</b><div><button type="button" class="secondary" data-tier="0" aria-label="رف اول">۱</button><button type="button" class="secondary" data-tier="1" aria-label="رف دوم">۲</button><button type="button" class="secondary" data-tier="2" aria-label="رف سوم">۳</button><button type="button" class="secondary" data-tier="3" aria-label="رف چهارم">۴</button><button type="button" class="secondary" data-circle="-1" aria-label="قفسهٔ قبلی">قبلی</button><button type="button" class="secondary" data-circle="1" aria-label="قفسهٔ بعدی">بعدی</button></div></div></div>
-  </div>
-  <p id="bwalk-status" role="status"></p><div id="bwalk-guide" hidden><div class="bwalk-guide-title"><strong>راهنمای قفسه‌ها</strong><small>شمارهٔ روی تابلو را پیدا کن و مستقیم به همان بخش برو.</small></div><div id="bwalk-bays" role="group" aria-label="رفتن به شمارهٔ قفسه"></div></div><div id="bwalk-catalog" aria-label="کالاهای سالن" hidden></div>
-</section>
-
-<div id="barg-browse" hidden aria-label="فهرست خرید بارچین">
- <nav class="browse-links" aria-label="بخش‌های فروشگاه">
-  <a href="#home">↶ برگشت به ویترین</a>
-  <a href="#categories" data-browse-link>دسته‌بندی‌ها</a>
-  <a href="#products" data-browse-link>همهٔ محصولات</a>
-  <a href="#showroom" data-browse-link>اتاق نمایش</a>
-  <a href="#offers" data-browse-link>پیشنهادهای ویژه</a>
- </nav>
+<div id="barg-browse" data-browse="products" aria-label="فهرست خرید بارچین">
  <div class="avenue-quarter avenue-collections">
 <section class="section category-hub" id="categories">
  <div class="section-head"><div><span class="kicker">SHOP BY CATEGORY</span><h2>از کدام دسته خرید می‌کنید؟</h2><p>دسته‌بندی دلخواهتان را انتخاب کنید تا محصولات همان بخش را ببینید</p></div><button class="view-all" onclick="filter('همه',this)">همه محصولات ←</button></div>
@@ -1411,7 +989,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
    <div><button class="primary" id="showAdd">افزودن به سبد خرید +</button></div>
    <div class="thumbs" id="thumbs" role="tablist" aria-label="انتخاب محصول"></div>
   </div>
-  <div class="show-stage"><div class="slot" data-slot="show" data-model="headphones" data-fit="0.95" role="img" aria-label="محصول سه‌بعدی"><span class="glyph">ب</span></div></div>
+  <div class="show-stage"><div class="slot" data-slot="show" data-model="headphones" data-fit="0.95" role="img" aria-label="محصول سه‌بعدی"><img id="showStill" class="show-still" width="512" height="400" alt="" decoding="async"></div></div>
  </div>
 </section>
 
@@ -1425,12 +1003,12 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
       <div class="deal-categories" id="dealCategories" aria-label="دسته‌بندی تخفیف‌ها"></div>
       <div class="deal-track" id="offerGrid"></div>
     </div>
-    <aside class="deals-promo"><div class="deals-percent">٪</div><span class="deals-eyebrow">فرصت خرید هوشمندانه</span><h3>تخفیف‌های<br>ویژه</h3><p>کالاهای منتخب با قیمت کمتر</p><strong id="dealCount">۰ محصول</strong><button type="button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'});document.getElementById('onlyOff').checked=true;onlyOff=true;render()">مشاهده همه تخفیف‌ها ←</button></aside>
+    <aside class="deals-promo"><div class="deals-percent">٪</div><span class="deals-eyebrow">فرصت خرید هوشمندانه</span><h3>تخفیف‌های<br>ویژه</h3><p>کالاهای منتخب با قیمت کمتر</p><strong id="dealCount">۰ محصول</strong><button type="button" onclick="document.getElementById('onlyOff').checked=true;onlyOff=true;render();goBrowse('products')">مشاهده همه تخفیف‌ها ←</button></aside>
   </div>
 </section>
 
 <section class="section" id="products">
- <div class="section-head"><div><span class="kicker">CURATED FOR YOU</span><h2>منتخب‌های این هفته</h2><p>محصولاتی برای تجربه‌ای متفاوت</p></div><span class="kicker">BARGCHEN SELECTION</span></div>
+ <header class="catalog-title"><div><span class="catalog-eyebrow">فروشگاه بارچین</span><h1>محصولات</h1></div><span id="resultCount" role="status"></span></header>
  <div class="filters">
   <button class="active" onclick="filter('همه',this)">همه محصولات</button>
   <button onclick="filter('خانه',this)">خانه و دکور</button>
@@ -1440,9 +1018,9 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
  </div>
  <div class="toolbar">
   <label>مرتب‌سازی <select id="sort"><option value="def">پیشنهادی</option><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></label>
-  <label>سقف قیمت <input id="maxp" type="range" min="0" max="1500000" step="10000" value="1500000"><output id="maxpOut" for="maxp"></output></label>
+  <label class="price-filter">سقف قیمت <input id="maxp" type="range" min="0" max="1500000" step="10000" value="1500000"><output id="maxpOut" for="maxp"></output></label>
   <label><input id="onlyOff" type="checkbox"> فقط تخفیف‌دار</label>
-  <span id="resultCount" role="status"></span>
+
  </div>
  <div class="products" id="grid"></div>
 </section>
@@ -1501,7 +1079,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <script>
 /* مشخصات واقعی هر محصول را در specs به شکل ['نام ویژگی','مقدار'] بنویسید؛ تا آن موقع بخش مشخصات خالی می‌ماند. */
 const SPECS={};
@@ -1521,6 +1099,7 @@ let cart=[],active='همه',showId=1,sortBy='def',onlyOff=false,fav=[],cmp=[],re
 const toman=n=>n.toLocaleString('fa-IR')+' تومان';
 const fnum=n=>n.toLocaleString('fa-IR');
 const byId=id=>products.find(p=>p.id===id);
+const productImage=p=>'/bargchen-item-'+p.m+'.webp?v=1';
 const disc=x=>x.old?Math.round((1-x.p/x.old)*100):0;
 const PMAX=Math.ceil(Math.max(...products.map(p=>p.p))/100000)*100000;
 let maxP=PMAX;
@@ -1550,7 +1129,19 @@ function render(){
  document.getElementById('resultCount').textContent=fnum(list.length)+' محصول';
  document.getElementById('grid').innerHTML=list.map(x=>{
   const f=fav.includes(x.id);
-  return `<article class="product"><div class="product-photo"><span class="tag">${x.tag}</span>${disc(x)?`<span class="off">${fnum(disc(x))}٪ تخفیف</span>`:''}<button class="heart${f?' on':''}" aria-pressed="${f}" aria-label="علاقه‌مندی" onclick="toggleFav(${x.id})">${f?'♥':'♡'}</button><button class="zoom" aria-label="نمایش در اتاق نمایش سه‌بعدی" onclick="showcase(${x.id},true)">⤢</button><div class="slot" data-slot="p${x.id}" data-model="${x.m}" role="img" aria-label="${x.n}"><span class="glyph">${x.n[0]}</span></div></div><div class="product-info"><h3>${x.n}</h3><p>${x.d}</p>${rateLine(x.id)}<div class="cmp-row"><label class="cmp"><input type="checkbox" ${cmp.includes(x.id)?'checked':''} onchange="toggleCmp(${x.id},this)"> مقایسه</label><button class="detail-btn" onclick="openDetail(${x.id})">جزئیات و نظرات ←</button></div><div class="product-bottom"><div class="price">${toman(x.p)}<small>${x.old?'قیمت قبلی: '+toman(x.old):'قیمت محصول'}</small></div><button class="add" onclick="add(${x.id})">افزودن +</button></div></div></article>`;
+  return `<article class="product">
+   <div class="product-photo">
+    <button class="catalog-img" type="button" aria-label="جزئیات ${x.n}" onclick="openDetail(${x.id},'spec')"><img src="${productImage(x)}" width="512" height="400" loading="${list.indexOf(x)<4?'eager':'lazy'}" decoding="async" alt="نمای مدل ${x.n}"></button>
+    ${disc(x)?`<span class="off">${fnum(disc(x))}٪ تخفیف</span>`:''}
+    <button type="button" class="heart${f?' on':''}" aria-pressed="${f}" aria-label="علاقه‌مندی: ${x.n}" onclick="toggleFav(${x.id})">${f?'♥':'♡'}</button>
+   </div>
+   <div class="product-info">
+    <span class="catalog-category">${x.c}</span>
+    <h3><button type="button" class="catalog-name" onclick="openDetail(${x.id},'spec')">${x.n}</button></h3>
+    <p>${x.d}</p>
+    <div class="product-bottom"><div class="price">${toman(x.p)}${x.old?`<small>قبلاً ${toman(x.old)}</small>`:''}</div><button type="button" class="add" onclick="add(${x.id})" aria-label="افزودن ${x.n} به سبد">افزودن <span aria-hidden="true">+</span></button></div>
+    <label class="cmp catalog-compare"><input type="checkbox" ${cmp.includes(x.id)?'checked':''} onchange="toggleCmp(${x.id},this)"> مقایسه</label>
+   </div></article>`;
  }).join('')||`<div class="none"><b>هنوز محصولی در دسته «${active}» ثبت نشده است.</b><p>به‌محض اضافه‌شدن کالاهای این بخش، محصولات همین‌جا نمایش داده می‌شوند.</p><button class="view-all" onclick="resetFilters()">مشاهده همه محصولات</button></div>`;
  if(window.__scan)window.__scan();
  renderOffers();
@@ -1581,7 +1172,7 @@ function renderOffers(){
  document.getElementById('dealCount').textContent=fnum(discounted.length)+' محصول';
  document.getElementById('dealCategories').innerHTML=cats.map(c=>`<button type="button" class="deal-cat${dealCategory===c?' active':''}" onclick="setDealCategory('${c}')">${c==='همه'?'همه تخفیف‌ها':c}</button>`).join('');
  const list=dealCategory==='همه'?discounted:discounted.filter(x=>x.c===dealCategory);
- document.getElementById('offerGrid').innerHTML=list.length?list.map(x=>`<article class="deal-card"><div class="deal-photo"><span class="deal-badge">${fnum(disc(x))}٪ تخفیف</span><div class="slot" data-slot="offer${x.id}" data-model="${x.m}" role="img" aria-label="${x.n}"><span class="glyph">${x.n[0]}</span></div></div><h3>${x.n}</h3><span class="deal-category-label">${x.c}</span><div class="deal-price-row"><span class="deal-price">${toman(x.p)}</span><span class="deal-old">${toman(x.old)}</span></div><button class="deal-add" onclick="add(${x.id})">افزودن به سبد خرید +</button></article>`).join(''):'<div class="deal-empty">در این دسته فعلاً محصول تخفیف‌داری موجود نیست.</div>';
+ document.getElementById('offerGrid').innerHTML=list.length?list.map(x=>`<article class="deal-card"><div class="deal-photo"><span class="deal-badge">${fnum(disc(x))}٪ تخفیف</span><img class="deal-static" src="${productImage(x)}" width="512" height="400" alt="نمای مدل ${x.n}" loading="lazy"></div><h3>${x.n}</h3><span class="deal-category-label">${x.c}</span><div class="deal-price-row"><span class="deal-price">${toman(x.p)}</span><span class="deal-old">${toman(x.old)}</span></div><button class="deal-add" onclick="add(${x.id})">افزودن به سبد خرید +</button></article>`).join(''):'<div class="deal-empty">در این دسته فعلاً محصول تخفیف‌داری موجود نیست.</div>';
  if(window.__scan)window.__scan();
 }
 function setDealCategory(c){dealCategory=c;renderOffers()}
@@ -1609,12 +1200,13 @@ function showcase(id,scroll,quiet){
  document.querySelectorAll('#thumbs button').forEach(b=>{const on=+b.dataset.id===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});
  if(window.__setShow)window.__setShow(x.m);
  if(!quiet)pushRecent(id);
- if(scroll)goBrowse('showroom');
+ document.getElementById('showStill').src=productImage(x);
+ if(scroll){goBrowse('showroom');}
 }
 function pushRecent(id){recent=[id,...recent.filter(i=>i!==id)].slice(0,6);store.set('recent',recent);renderRecent()}
 function renderRecent(){
  document.getElementById('recent').hidden=!recent.length;
- document.getElementById('recentRow').innerHTML=recent.map(id=>`<button onclick="showcase(${id},true)">${byId(id).n}</button>`).join('');
+ document.getElementById('recentRow').innerHTML=recent.map(id=>`<button onclick="openDetail(${id},'spec')">${byId(id).n}</button>`).join('');
 }
 function add(id,n){n=n||1;const x=byId(id),o=cart.find(p=>p.id===id);o?o.q=Math.min(99,o.q+n):cart.push({...x,q:Math.min(99,n)});updateCart();toast('به سبد خرید اضافه شد')}
 function updateCart(){
@@ -1760,11 +1352,11 @@ function renderDetail(keep){
   qa:`${q.length?q.slice().reverse().map(r=>`<div class="qa"><b>پرسش:</b> ${esc(r.q)}<br><small>${esc(r.n)} · ${esc(r.d)}</small><br><small>پاسخی ثبت نشده؛ فروشگاه پاسخ می‌دهد.</small></div>`).join(''):'<p class="empty">هنوز پرسشی ثبت نشده است.</p>'}<form class="pform" onsubmit="return addQ(event)"><b>سؤال خود را بپرسید</b><input id="qaN" placeholder="نام شما" required maxlength="40"><textarea id="qaQ" placeholder="سؤال شما" required maxlength="400"></textarea><button class="primary">ارسال پرسش</button></form>`
  };
  document.getElementById('pdBody').innerHTML=`<div class="crumbs">خانه › ${esc(x.c)} › ${esc(x.n)}</div>
- <div class="pd"><div class="pd-view"><div><div class="big">${esc(x.n[0])}</div><p>${esc(x.n)}</p><button class="secondary" onclick="closeDetail();showcase(${x.id},true)">دیدن سه‌بعدی و چرخاندن</button></div></div>
+ <div class="pd"><div class="pd-view"><div><img class="detail-static" src="${productImage(x)}" width="512" height="400" alt="نمای مدل ${esc(x.n)}"><p>${esc(x.n)}</p><button class="secondary" onclick="closeDetail();showcase(${x.id},true)">دیدن سه‌بعدی و چرخاندن</button></div></div>
  <div><span class="tag" style="position:static">${esc(x.tag)}</span><h3>${esc(x.n)}</h3>${rateLine(x.id)}<p>${esc(x.d)}</p>
   <div class="price">${toman(x.p)}${x.old?`<small>قیمت قبلی: ${toman(x.old)} · ${fnum(disc(x))}٪ تخفیف</small>`:''}</div>
   <div class="buybox"><div class="row"><label>تعداد <select id="pdQty">${[1,2,3,4,5].map(n=>`<option value="${n}">${fnum(n)}</option>`).join('')}</select></label><button class="add" onclick="add(${x.id},+document.getElementById('pdQty').value)">افزودن به سبد +</button><button class="now" onclick="buyNow(${x.id})">خرید فوری</button></div>
-  <ul class="pd-info"><li>✓ نمایش سه‌بعدی از همه زاویه‌ها پیش از خرید</li><li>✓ ${FREE_SHIP>0?'ارسال رایگان برای سفارش بالای '+toman(FREE_SHIP):'هزینه ارسال در مرحله پرداخت'}</li><li>⌁ شرایط بازگشت کالا: توسط فروشگاه تعیین و اعلام می‌شود</li></ul></div>
+  <ul class="pd-info"><li>✓ ${FREE_SHIP>0?'ارسال رایگان برای سفارش بالای '+toman(FREE_SHIP):'هزینه ارسال در مرحله پرداخت'}</li><li>⌁ شرایط بازگشت کالا: توسط فروشگاه تعیین و اعلام می‌شود</li></ul></div>
   ${mate?`<div class="bundle"><b>اغلب با هم دیده می‌شوند</b><span>${esc(x.n)} + ${esc(mate.n)} · ${toman(x.p+mate.p)}</span><button class="secondary" onclick="add(${x.id});add(${mate.id})">افزودن هر دو به سبد</button></div>`:''}</div></div>
  <div class="tabs" role="tablist"><button role="tab" aria-selected="${pdTab==='spec'}" onclick="setTab('spec')">مشخصات</button><button role="tab" aria-selected="${pdTab==='rev'}" onclick="setTab('rev')">نظرات (${fnum(l.length)})</button><button role="tab" aria-selected="${pdTab==='qa'}" onclick="setTab('qa')">پرسش و پاسخ (${fnum(q.length)})</button></div>
  <div>${panes[pdTab]}</div>
@@ -1778,7 +1370,7 @@ function addReview(e){e.preventDefault();const v=id=>document.getElementById(id)
 function addQ(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();
  (qa[pdId]=qa[pdId]||[]).push({n:v('qaN'),q:v('qaQ'),d:nowStr()});store.set('qa',qa);renderDetail(true);toast('پرسش شما ثبت شد');return false}
 function buyNow(id){add(id,+document.getElementById('pdQty').value);closeDetail();showCart()}
-function pickSuggest(id){document.getElementById('suggest').hidden=true;showcase(id,true)}
+function pickSuggest(id){document.getElementById('suggest').hidden=true;openDetail(id,'spec')}
 
 /* promo card tilt */
 document.querySelectorAll('[data-tilt]').forEach(el=>{
@@ -1825,22 +1417,22 @@ function applyBrowse(h,scroll=false){
  const key=h.replace(/^#/,'');
  if(key.startsWith('page-'))return;
  const section=document.getElementById('barg-browse');
- const next=browseSections.has(key)?key:(key==='about'||key==='contact'?browseKey:'');
+ const next=browseSections.has(key)?key:(key==='about'||key==='contact'?browseKey||'products':'products');
  const changed=next!==browseKey;browseKey=next;
- section.hidden=!next;section.dataset.browse=next;
- document.getElementById('shelf-walk').hidden=Boolean(next);
+ section.dataset.browse=next;
+ if(next==='showroom')enableProduct3D();
  document.querySelectorAll('[data-browse-link]').forEach(a=>{
   if(a.hash==='#'+next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- if(scroll&&changed&&next)requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
- if(key!=='about'&&key!=='contact')lastBaseHash=next?'#'+next:'#home';
+ if(scroll&&changed&&browseSections.has(key))requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
+ if(key!=='about'&&key!=='contact')lastBaseHash=browseSections.has(key)?'#'+next:'#home';
  if(changed&&window.__scan)requestAnimationFrame(()=>window.__scan());
 }
 function goBrowse(key){
  if(!browseSections.has(key))return;
  const h='#'+key;applyBrowse(h,false);
  if(location.hash!==h)location.hash=h;
- document.getElementById('barg-browse').scrollIntoView({block:'start'});
+ if(key!=='products'||document.activeElement?.id!=='search')document.getElementById('barg-browse').scrollIntoView({block:'start'});
 }
 function route(){
  const h=location.hash||'';const k=h.startsWith('#page-')?h.slice(6):'';
@@ -2028,7 +1620,7 @@ function deleteAccount(){
  addEventListener('pointermove',e=>{rootEl.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));rootEl.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});
  const g=document.getElementById('grid');
  g.addEventListener('pointermove',e=>{
-  const c=e.target.closest('.product');if(!c)return;
+  const c=e.target.closest('.product');if(!c||c.closest('#grid'))return;
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   c.style.setProperty('--pry',((x-.5)*10).toFixed(2)+'deg');c.style.setProperty('--prx',((.5-y)*8).toFixed(2)+'deg');
   c.style.setProperty('--gx',(x*100)+'%');c.style.setProperty('--gy',(y*100)+'%');
@@ -2048,8 +1640,17 @@ function deleteAccount(){
  document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest(SEL);if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--pry','0deg');c.style.setProperty('--prx','0deg')}});
 })();
 
-/* ---------- 3D layer ---------- */
-(function(){
+/* Optional individual-product viewer. The catalog does not load WebGL. */
+let product3DStarted=false;
+function enableProduct3D(){
+ if(product3DStarted)return;
+ product3DStarted=true;
+ const lib=document.createElement('script');
+ lib.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+ lib.onload=()=>{bootProduct3D();window.__scan?.();};
+ document.head.append(lib);
+}
+function bootProduct3D(){
  const root=document.documentElement;
  if(!window.THREE){root.classList.add('no-gl');return}
  const T=THREE;
@@ -2059,6 +1660,7 @@ function deleteAccount(){
   FR=new T.WebGLRenderer({canvas:document.getElementById('fg3d'),antialias:true,alpha:true});
 
  }catch(e){root.classList.add('no-gl');return}
+ document.documentElement.classList.add("product-3d-ready");
  FR.autoClear=false;FR.setClearColor(0x000000,0);
  FR.toneMapping=T.ACESFilmicToneMapping;FR.toneMappingExposure=1.05;
 
@@ -2278,7 +1880,7 @@ function deleteAccount(){
  }
  window.__scan=function(){
   slots.length=0;
-  document.querySelectorAll('.slot').forEach(el=>{
+  document.querySelectorAll('#showroom .slot').forEach(el=>{
    const id=el.dataset.slot,key=el.dataset.model;
    let s=cache[id];
    if(!s)s=cache[id]=createSlot(id,key,{fit:parseFloat(el.dataset.fit)||1,hero:el.dataset.hero==='1'});
@@ -2329,7 +1931,7 @@ function deleteAccount(){
   }
  }
  requestAnimationFrame(frame);
-})();
+}
 
 
 /* تیتر نوار بالا همیشه با بیشترین تخفیف واقعی محصولات هماهنگ است */
@@ -2361,12 +1963,5 @@ function updateAnnouncement(){const m=Math.max(0,...products.map(disc)),el=docum
 
 [renderEnamad,updateAuthUI,route,buildThumbs,initControls,render,()=>showcase(1,false,true),updateCart,updateFav,updateCmp,renderRecent,tickOffer,updateAnnouncement].forEach(fn=>{try{fn()}catch(err){console.error('[init]',fn.name||'step',err)}});
 </script>
-<script>
-window.bargchenShelfWalk=Object.freeze({
- products:()=>products.map(p=>({id:p.id,name:p.n,price:p.p,model:p.m})),
- details:id=>{if(byId(id))openDetail(id,'spec');}
-});
-</script>
-<script type="module" src="/bargchen-walk.js?v=street-photo-1"></script>
 </body>
 </html>
