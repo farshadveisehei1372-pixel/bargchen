@@ -1261,7 +1261,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
  #street-quick button{padding:6px 9px;font-size:.78rem}
 }
 </style>
-</head>
+<style>.street-photo-credits{max-width:48rem;margin:.75rem auto;color:#f8edd6;background:#193b34e8;border:1px solid #ad8d58;border-radius:12px;padding:.55rem .85rem;font-size:.8rem;text-align:right}.street-photo-credits summary{cursor:pointer}.street-photo-credits a{color:#ffeac4;text-decoration:underline}</style></head>
 <body>
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
 
@@ -1291,7 +1291,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 <section class="section bwalk" id="shelf-walk" aria-labelledby="bwalk-title">
   <div class="section-head"><div><span class="kicker">BARGCHEN  /  OPEN AIR MARKET</span><h1 id="bwalk-title">خیابان خرید بارچین</h1><p>بدون در و ورودی، توی خیابون بچرخ. هر کالایی رو پسندیدی، روی مدلش بزن.</p></div><a class="secondary" href="#products">خرید از فهرست</a></div>
  <div class="bwalk-portico-shell">
-  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-street-walk.webp?v=1" alt="بازار روباز بارچین؛ غرفه‌های خرید در راسته‌ای سنگ‌فرش" fetchpriority="high" width="1246" height="789"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی خیابان و فروشگاه" aria-describedby="bwalk-help"></canvas>
+  <div class="bwalk-stage"><img id="bwalk-poster" src="/bargchen-street-walk.webp?v=2" alt="بازار روباز بارچین؛ غرفه‌های خرید در راسته‌ای سنگ‌فرش" fetchpriority="high" width="1246" height="789"><canvas id="bwalk-canvas" hidden tabindex="0" aria-label="دوربین مجازی خیابان و فروشگاه" aria-describedby="bwalk-help"></canvas>
   <button id="bwalk-street-return" type="button" hidden>↶ بازگشت به خیابان</button>
   <div id="bwalk-street-pad" role="group" aria-label="حرکت در خیابان" hidden>
    <button type="button" data-direction="left" aria-label="نگاه به چپ">↶</button>
@@ -1315,6 +1315,15 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
   <div id="street-quick" role="group" aria-label="غرفه‌های خیابان">
   <button type="button" data-street-quick="street">ابتدای راسته</button><button type="button" data-street-quick="street-digital">دیجیتال</button><button type="button" data-street-quick="street-home">خانه و دکور</button><button type="button" data-street-quick="street-style">مد و اکسسوری</button><button type="button" data-street-quick="street-display">میز دوربین و عینک</button>
   </div>
+  <details class="street-photo-credits"><summary>منابع عکس ساختمان‌ها</summary>
+   <p>خیابان بارچین مجازی است. برای نماها از عکس واقعی ساختمان‌های تهران استفاده شده؛ این بناها شعبه یا محل مراجعهٔ بارچین نیستند.</p>
+   <ul>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Classic_building_in_Tehran.jpg">بنای خیابان اکباتان؛ Ivan Mlinaric</a>، <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Saraye_Roshan_Tehran.jpg">سرای روشن؛ Lifeandnothingmore</a>، <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:خانه_اتحادیه.jpg">خانهٔ اتحادیه؛ Neda alipour</a>، <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+   </ul>
+   <p>عکس‌ها برای نصب روی بناهای سه‌بعدی برش و اصلاح پرسپکتیو شده‌اند. نسخه‌های اقتباسی عکس و نماهای ثابت خیابان، <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </details>
   <div id="bwalk-help" class="bwalk-help">برای قدم زدن از دکمه‌های روی تصویر یا کلیدهای جهت استفاده کن. با کشیدن تصویر اطراف رو ببین. برای خرید، روی کالا بزن.</div>
   <div id="bwalk-controls" aria-label="کنترل سالن" hidden>
    <div class="rot-control-grid"><div class="rot-controls-group" role="group" aria-label="بخش‌های سالن" ><b>نماهای دیگر</b><div><button type="button" class="secondary" data-station="entrance" aria-pressed="false">نمای کلی</button><button type="button" class="secondary" data-station="panorama" aria-pressed="false">پانوراما از بالا</button><button type="button" class="secondary" data-station="table" aria-pressed="false">میز دوربین و عینک</button><button type="button" class="secondary" data-station="concierge" aria-pressed="false">میز سیلوانا</button><button type="button" class="secondary" data-station="left" aria-pressed="false">خانه</button><button type="button" class="secondary" data-station="rear" aria-pressed="false">دیجیتال</button><button type="button" class="secondary" data-station="right" aria-pressed="false">مد و اکسسوری</button><button type="button" class="secondary" data-station="decor" aria-pressed="false">روشنایی و دکور</button><button type="button" class="secondary" data-station="lifestyle" aria-pressed="false">سبک زندگی</button><button type="button" class="secondary" data-station="featured" aria-pressed="false">منتخب بارچین</button><button type="button" class="secondary" data-station="lower" aria-pressed="false">قفسهٔ پایین</button><button type="button" class="secondary" data-station="upper" aria-pressed="false">قفسهٔ بالا</button></div></div><div class="rot-controls-group" role="group" aria-label="حرکت آزاد" data-spatial><b>حرکت آزاد</b><div><button type="button" class="secondary" data-direction="forward" aria-label="جلو">↑</button><button type="button" class="secondary" data-direction="back" aria-label="عقب">↓</button><button type="button" class="secondary" data-direction="strafeleft" aria-label="قدم به چپ">⇤</button><button type="button" class="secondary" data-direction="straferight" aria-label="قدم به راست">⇥</button><button type="button" class="secondary" data-direction="left" aria-label="چرخش چپ">↶</button><button type="button" class="secondary" data-direction="right" aria-label="چرخش راست">↷</button></div></div><div class="rot-controls-group" role="group" aria-label="ارتفاع و نگاه" data-spatial><b>ارتفاع و نگاه</b><div><button type="button" class="secondary" data-direction="up" aria-label="افزایش ارتفاع دید">ارتفاع +</button><button type="button" class="secondary" data-direction="down" aria-label="کاهش ارتفاع دید">ارتفاع −</button><button type="button" class="secondary" data-direction="look-up" aria-label="نگاه به بالا">نگاه ↑</button><button type="button" class="secondary" data-direction="look-down" aria-label="نگاه به پایین">نگاه ↓</button><button type="button" class="secondary" data-direction="closer" aria-label="نزدیک‌نمایی">بزرگ +</button><button type="button" class="secondary" data-direction="wider" aria-label="دورنمایی">بزرگ −</button></div></div><div class="rot-controls-group" role="group" aria-label="رف و گردش" data-spatial><b>رف و گردش</b><div><button type="button" class="secondary" data-tier="0" aria-label="رف اول">۱</button><button type="button" class="secondary" data-tier="1" aria-label="رف دوم">۲</button><button type="button" class="secondary" data-tier="2" aria-label="رف سوم">۳</button><button type="button" class="secondary" data-tier="3" aria-label="رف چهارم">۴</button><button type="button" class="secondary" data-circle="-1" aria-label="قفسهٔ قبلی">قبلی</button><button type="button" class="secondary" data-circle="1" aria-label="قفسهٔ بعدی">بعدی</button></div></div></div>
@@ -2358,6 +2367,6 @@ window.bargchenShelfWalk=Object.freeze({
  details:id=>{if(byId(id))openDetail(id,'spec');}
 });
 </script>
-<script type="module" src="/bargchen-walk.js?v=street-2"></script>
+<script type="module" src="/bargchen-walk.js?v=street-photo-1"></script>
 </body>
 </html>

@@ -1,13 +1,13 @@
 import * as T from './bargchen-three-0.169.0.min.js';
 import {createSilvana} from './silvana-character-3d.js?v=studio-1';
 
-export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{}}){
+export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,concierge=()=>{},facadeImages={}}){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.45));
  renderer.outputColorSpace=T.SRGBColorSpace;
  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.97;
  const scene=new T.Scene();scene.background=new T.Color('#cbbfb1');scene.fog=new T.Fog('#cbbfb1',34,54);
- const camera=new T.PerspectiveCamera(63,1,.055,52);camera.rotation.order='YXZ';
+ const camera=new T.PerspectiveCamera(63,1,.055,76);camera.rotation.order='YXZ';
  const room=new T.Group(), inventory=new T.Group();scene.add(room,inventory);
  const PI=Math.PI,TAU=2*PI,R=12.38, N=18,STEP=TAU/N, tiers=[.28,1.06,1.84,2.62];
  const rad=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r];
@@ -593,6 +593,15 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  const demoCardGeo=new T.PlaneGeometry(.33,.171);
  // Outdoor retail promenade. The old indoor showroom is a separate, optional camera.
  const avenue=new T.Group(),outGoods=new T.Group();scene.add(avenue,outGoods);
+ const facadeMaterials={};
+ for(const [id,img] of Object.entries(facadeImages)){
+  if(!img)continue;
+  const t=new T.Texture(img);t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;
+  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  // Photographs provide real ornament, masonry and reflections, with separate physical cornices.
+  facadeMaterials[id]=new T.MeshBasicMaterial({map:t,color:id==='roshan'?'#ddd7cb':'#dfd9cf',toneMapped:false});
+ }
+ const photoFace=(g,id,x,y,z,w,h)=>facadeMaterials[id]?make(g,new T.PlaneGeometry(w,h),facadeMaterials[id],x,y,z):null;
  const booths=[
   {id:'street-digital',label:'دیجیتال در خیابان',short:'دیجیتال',en:'01 / DIGITAL',side:-1,z:4.7,col:'#364e50',items:['headphones','speaker']},
   {id:'street-home',label:'خانه و دکور در خیابان',short:'خانه و دکور',en:'02 / HOME',side:1,z:1.55,col:'#535c49',items:['lamp','clock','mug']},
@@ -626,25 +635,35 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
    const z=15-n*5.05,h=6.9+(n%3)*.65,g=new T.Group();g.position.set(front,0,z);g.rotation.y=-side*PI/2;avenue.add(g);
    const wall=plasterAlt[(n+(side>0?2:0))%5];
    box(g,wall,0,h*.5,-.87,5.04,h,1.72);
-   for(const H of [.26,3.30,5.27,h-.17])box(g,trim,0,H,.022,5,.13,.145);
+   for(const H of [.26,3.30,h-.17])box(g,trim,0,H,.022,5,.13,.145);
    for(const X of [-2.42,2.42]){
     box(g,trim,X,1.74,.048,.22,3.25,.25);
     for(let i=0;i<10;i++)box(g,mortar,X,.43+i*.25,.181,.22,.012,.014);
    }
-   for(let j=0;j<2;j++)for(const X of [-1.25,0,1.25]){
-    const Y=4.18+j*1.65;
-    rounded(g,trim,X,Y,.028,.79,1.20,.10,.08);
-    rounded(g,bronze,X,Y+.015,.089,.63,1.02,.04,.06);
-    rounded(g,(n+j+Math.round(X*4+5))%4===0?amber:glassBlue,X,Y+.014,.119,.53,.90,.014,.025);
-    box(g,bronze,X,Y+.01,.14,.026,.92,.026);box(g,bronze,X,Y+.102,.14,.55,.026,.028);
-    box(g,trim,X,Y-.579,.132,.88,.087,.33);
-    if((n+j)%3===1){
-     box(g,bronze,X,Y-.50,.355,.78,.032,.03);
-     for(const ix of [-.35,-.18,0,.18,.35])box(g,bronze,X+ix,Y-.365,.355,.018,.30,.03);
+   const upper=[['ekbatan','roshan','ekbatan','etehadieh'],['roshan','ekbatan','etehadieh','roshan']][side===1?1:0][n%4];
+   if(photoFace(g,upper,0,(3.13+h-.20)/2,.072,4.76,h-3.33)){
+    for(const X of [-2.43,2.43])box(g,trim,X,(h+3.13)/2,.072,.118,h-3.13,.19);
+    for(const Y of [3.13,h-.20])box(g,trim,0,Y,.112,4.94,.165,.22);
+    box(g,mortar,0,3.015,.105,4.69,.035,.16);
+   }else{
+    for(let j=0;j<2;j++)for(const X of [-1.25,0,1.25]){
+     const Y=4.18+j*1.65;
+     rounded(g,trim,X,Y,.028,.79,1.20,.10,.08);
+     rounded(g,bronze,X,Y+.015,.089,.63,1.02,.04,.06);
+     rounded(g,(n+j+Math.round(X*4+5))%4===0?amber:glassBlue,X,Y+.014,.119,.53,.90,.014,.025);
+     box(g,bronze,X,Y+.01,.14,.026,.92,.026);box(g,bronze,X,Y+.102,.14,.55,.026,.028);
+     box(g,trim,X,Y-.579,.132,.88,.087,.33);
     }
    }
    // Recessed-looking ground floor shop windows, not entrance gates.
-   for(const X of [-1.16,1.16]){
+   const realShop=(n+Number(side>0))%3!==0;
+   const storefront=upper==='roshan'?'arch':'etehadieh';
+   const paneX=(n%2===0?-1:1)*1.11;
+   if(realShop&&photoFace(g,storefront,paneX,1.60,.26,2.18,2.70)){
+    box(g,trim,paneX,.22,.28,2.32,.15,.24);
+    box(g,trim,paneX,3.0,.28,2.32,.13,.23);
+   }
+   for(const X of (realShop&&facadeMaterials[storefront]?[-Math.sign(paneX)*1.16]:[-1.16,1.16])){
     rounded(g,trim,X,1.57,.049,1.91,2.53,.145,.16);
     rounded(g,bronze,X,1.61,.135,1.70,2.32,.08,.14);
     rounded(g,n%2?glassBlue:pigment('#54473d'),X,1.61,.181,1.55,2.14,.017,.09);
@@ -694,6 +713,14 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   box(g,ledGold,0,2.395,.16,2.74,.018,.028);
  }
  // A small plaza closes the perspective without placing a door in the path.
+ // The Roshan photograph is a landmark on a solid facade beyond the walkable plaza, not a clickable gate.
+ if(facadeMaterials.arch){
+  const landmark=new T.Group();landmark.position.set(.03,0,-24.12);avenue.add(landmark);
+  box(landmark,curb,0,3.89,-.58,4.5,7.88,1.08);
+  photoFace(landmark,'arch',0,3.88,.006,4.12,7.48);
+  box(landmark,trim,0,7.70,.086,4.52,.25,.24);
+  for(const x of [-2.15,2.15])box(landmark,trim,x,3.92,.080,.19,7.66,.25);
+ }
  const farWall=pigment('#938c7c',.92);farWall.map=plaster;
  for(const x of [-5.0,5.0]){
   box(avenue,farWall,x,3.8,-25.1,7.1,7.6,2.1);

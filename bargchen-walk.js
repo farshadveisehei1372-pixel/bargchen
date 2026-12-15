@@ -118,7 +118,7 @@ bayMap.replaceChildren(...Array.from({length:18},(_,i)=>{
 }));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src=n.startsWith('street')?'/bargchen-'+n+'-walk.webp?v=1':n==='table'?'/bargchen-display-table.webp?v=1':'/bargchen-real-'+n+'.webp?v=3';}
+function preview(n){poster.src=n.startsWith('street')?'/bargchen-'+n+'-walk.webp?v=2':n==='table'?'/bargchen-display-table.webp?v=1':'/bargchen-real-'+n+'.webp?v=3';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
@@ -169,11 +169,23 @@ async function enter(){
  if(loading||walk||fallback)return;
  loading=true;
  try{
-  const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=street-2'),
+  const probe=document.createElement('canvas').getContext('webgl2');
+  if(!probe){lowMode();return;}
+  probe.getExtension('WEBGL_lose_context')?.loseContext();
+  const load=new AbortController();
+  const fail=setTimeout(()=>load.abort(),6500);
+  const pictures=Promise.all(Object.entries({ekbatan:'ekbatan',roshan:'roshan',arch:'roshan-arch',etehadieh:'etehadieh'}).map(async ([id,file])=>{
+   try{
+    const reply=await fetch('/bargchen-iran-'+file+'.webp',{signal:load.signal});
+    if(!reply.ok)throw Error('Missing artwork');
+    return [id,await createImageBitmap(await reply.blob(),{imageOrientation:'flipY'})];
+   }catch{return [id,null];}
+  })).finally(()=>clearTimeout(fail));
+  const [{initWalk},photos]=await Promise.all([
+   import('./bargchen-floor.js?v=street-photo-1'), pictures,
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
-  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model')});
+  walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,facadeImages:Object.fromEntries(photos),concierge:()=>showSilvana('model')});
   walk.setProducts(bridge().products());canvas.hidden=false;ready();walk.draw();
   status('روی کالا بزن تا مشخصات و قیمت باز بشه.');
   // Keep the poster visible during loading, but never block the live canvas.
