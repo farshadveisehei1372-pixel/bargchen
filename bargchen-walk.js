@@ -3,7 +3,10 @@ const $=q=>document.querySelector(q);
 let walk=null,loading=false,fallback=false,current=new URLSearchParams(location.search).get('view')==='display'?'street-display':'street';
 const street=$('.bwalk-portico-shell'),streetBack=$('#bwalk-street-return'),pad=$('#bwalk-street-pad');
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
-const stations={street:'ابتدای راسته', 'street-digital':'غرفهٔ دیجیتال','street-home':'غرفهٔ خانه و دکور','street-style':'غرفهٔ مد و اکسسوری','street-display':'میز دوربین و عینک در خیابان',entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز دوربین و عینک',concierge:'میز سیلوانا',
+const road=['street','street-step1','street-step2','street-step3','street-step4','street-step5'];
+const shops=[{n:'street-digital',s:-1,i:1},{n:'street-home',s:1,i:2},{n:'street-style',s:-1,i:3},{n:'street-display',s:1,i:4}];
+let roadStep=0;
+const stations={street:'ابتدای راسته','street-step1':'راسته · کنار دیجیتال','street-step2':'راسته · کنار خانه و دکور','street-step3':'راسته · کنار مد و اکسسوری','street-step4':'راسته · کنار میز نمایش','street-step5':'انتهای راسته', 'street-digital':'غرفهٔ دیجیتال','street-home':'غرفهٔ خانه و دکور','street-style':'غرفهٔ مد و اکسسوری','street-display':'میز دوربین و عینک در خیابان',entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز دوربین و عینک',concierge:'میز سیلوانا',
  left:'خانه و دکور',rear:'دیجیتال',right:'مد و اکسسوری',decor:'روشنایی و دکور',lifestyle:'سبک زندگی',
  featured:'منتخب بارچین',lower:'قفسهٔ پایین',upper:'قفسهٔ بالا'};
 const cameraSelect=$('#bwalk-camera-select');
@@ -129,7 +132,10 @@ function hover(p){
 function selectStation(n){
  if(!Object.hasOwn(stations,n))return;
  current=n;cameraSelect.value=n;
- const exterior=outdoors();streetBack.hidden=exterior;guide.hidden=fallback||exterior;pad.hidden=fallback||!exterior;
+ const exterior=outdoors();streetBack.hidden=exterior;guide.hidden=fallback||exterior;pad.hidden=!exterior;
+ const step=road.indexOf(n);if(step>=0)roadStep=step;else{const shop=shops.find(x=>x.n===n);if(shop)roadStep=shop.i;}
+ if(fallback){pad.querySelector('[data-direction="forward"]').disabled=step===road.length-1;pad.querySelector('[data-direction="back"]').disabled=step===0;}
+ if(fallback&&exterior)status('نمای سبک خیابان فعاله. با «جلو» و «عقب» قدم‌به‌قدم جابه‌جا شو.');
  $('#bwalk-world-name').textContent=exterior?'بارچین • بازار خیابانی':'بارچین • سالن فروش';
  if(fallback){preview(n);$('#bwalk-loc').textContent=stations[n];}
  else walk?.station(n);
@@ -157,16 +163,14 @@ function ready(){
 }
 function lowMode(){
  fallback=true;motion.detail(false);hover(null);canvas.hidden=true;poster.hidden=false;ready();
- $('#bwalk-help').textContent='با منوی «دوربین» نماهای خیابان و سالن رو عوض کن؛ جزئیات و قیمت کالاها در فهرست زیره.';
- status('نمای زنده در این مرورگر در دسترس نیست؛ می‌تونی نمای بخش‌ها و قفسهٔ بالا رو عوض کنی و کالا انتخاب کنی.');
- controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});
+ $('#bwalk-help').textContent='در نمای سبک هم می‌تونی با «جلو» و «عقب» توی خیابون جابه‌جا بشی. برای انتخاب کالا از فهرست پایین استفاده کن.';
 }
 async function enter(){
  if(loading||walk||fallback)return;
  loading=true;
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=street-1'),
+   import('./bargchen-floor.js?v=street-2'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
   walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model')});
@@ -181,6 +185,25 @@ streetBack.addEventListener('click',()=>{selectStation('street');if(!fallback)ca
 document.querySelectorAll('[data-street-quick]').forEach(button=>button.addEventListener('click',()=>{selectStation(button.dataset.streetQuick);street.scrollIntoView({block:'start'});}));
 const whenVisible=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){whenVisible.disconnect();enter();}},{rootMargin:'220px'});
 whenVisible.observe(street);
+function moveStreet(dir){
+ if(!fallback){walk?.move(dir);canvas.focus({preventScroll:true});return;}
+ if(!outdoors())return;
+ if(dir==='forward'||dir==='back'){
+  const next=roadStep+(dir==='forward'?1:-1);
+  if(next>=0&&next<road.length)selectStation(road[next]);
+  else if(!road.includes(current))selectStation(road[roadStep]);
+  return;
+ }
+ if(dir==='left'||dir==='right'){
+  const side=dir==='left'?-1:1;
+  const nearest=shops.filter(b=>b.s===side).sort((a,b)=>Math.abs(a.i-roadStep)-Math.abs(b.i-roadStep))[0];
+  if(nearest)selectStation(current===nearest.n?road[roadStep]:nearest.n);
+ }
+}
+pad.addEventListener('keydown',e=>{
+ const dir={ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'left',ArrowRight:'right'}[e.key];if(!dir)return;
+ e.preventDefault();moveStreet(dir);
+});
 let held=null;
 function stopHold(){if(!held)return;clearTimeout(held.to);clearInterval(held.int);held=null;}
 for(const surface of [controls,pad]){
@@ -195,6 +218,7 @@ surface.addEventListener('click',ev=>{
  const b=ev.target.closest('button');
  if(!b)return;
  if(b.dataset.station)selectStation(b.dataset.station);
+ if(surface===pad&&b.dataset.direction){moveStreet(b.dataset.direction);return;}
  if(!walk||fallback)return;
  if(b.dataset.direction)walk.move(b.dataset.direction);
  if(b.dataset.circle)walk.circle(Number(b.dataset.circle));

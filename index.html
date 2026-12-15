@@ -1247,7 +1247,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 #bwalk-street-pad{position:absolute;z-index:7;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:6px;direction:ltr}
 #bwalk-street-pad[hidden]{display:none}
 #bwalk-street-pad button,#street-quick button{cursor:pointer;min-height:44px;background:#1a3431f2;color:#fff4d7;border:1px solid #c8ae7e;border-radius:12px;padding:8px 14px;font:700 .88rem "Bargchen Vazirmatn",sans-serif;touch-action:manipulation}
-#bwalk-street-pad button{min-width:44px;padding:3px;font-size:1.28rem}
+#bwalk-street-pad button{min-width:44px;padding:3px 7px;font-size:1.2rem;white-space:nowrap} #bwalk-street-pad button span{font:800 .78rem "Bargchen Vazirmatn",sans-serif} #bwalk-street-pad button:disabled{opacity:.52;cursor:default}
 #bwalk-street-pad button:focus-visible,#street-quick button:focus-visible{outline:2px solid #fff0b0;outline-offset:3px}
 #bwalk-street-pad button:hover,#street-quick button:hover{background:#395748}
 #street-quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px auto 0}
@@ -1295,8 +1295,8 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
   <button id="bwalk-street-return" type="button" hidden>↶ بازگشت به خیابان</button>
   <div id="bwalk-street-pad" role="group" aria-label="حرکت در خیابان" hidden>
    <button type="button" data-direction="left" aria-label="نگاه به چپ">↶</button>
-   <button type="button" data-direction="forward" aria-label="قدم رو به جلو">↑</button>
-   <button type="button" data-direction="back" aria-label="قدم رو به عقب">↓</button>
+   <button type="button" data-direction="forward" aria-label="قدم رو به جلو">↑ <span>جلو</span></button>
+   <button type="button" data-direction="back" aria-label="قدم رو به عقب">↓ <span>عقب</span></button>
    <button type="button" data-direction="right" aria-label="نگاه به راست">↷</button>
   </div>
   <button id="silvana-launch" type="button" aria-controls="silvana-panel" aria-expanded="false" hidden><img src="/silvana-studio-preview.webp?v=1" alt="" width="44" height="44" loading="lazy"><span><strong>سیلوانا</strong><small>راهنمای صوتی خرید</small></span></button>
@@ -2358,6 +2358,6 @@ window.bargchenShelfWalk=Object.freeze({
  details:id=>{if(byId(id))openDetail(id,'spec');}
 });
 </script>
-<script type="module" src="/bargchen-walk.js?v=street-1"></script>
+<script type="module" src="/bargchen-walk.js?v=street-2"></script>
 </body>
 </html>

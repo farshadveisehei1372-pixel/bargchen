@@ -758,7 +758,8 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},
   lifestyle:{bay:12,tier:1,label:'سبک زندگی'},featured:{bay:10,tier:1,label:'منتخب بارچین'},
   lower:{bay:3,tier:0,label:'قفسهٔ پایین'},upper:{bay:2,tier:3,label:'قفسهٔ بالا'}};
- let outdoors=false;
+ let outdoors=false,facingBooth=false;
+ const stopsInStreet=[10.45,7.15,3.8,.05,-4.18,-10.65];
  let frame=0,x=0,z=8.95,y=1.67,yaw=0,pitch=.046,zoom=59,activeBay=0;
  let orbitAngle=0;
  function currentTier(){return y<1.17?0:y<1.96?1:y<2.66?2:3;}
@@ -792,14 +793,17 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  canvas.addEventListener('webglcontextrestored',tick);
  function move(dir,amount=1){
   const travel=.53*amount,turn=.20*amount;
-  if(dir==='left'||dir==='right')yaw+=(dir==='left'?turn:-turn);
+  if(dir==='left'||dir==='right'){yaw+=(dir==='left'?turn:-turn);facingBooth=false;}
   else if(dir==='up'||dir==='down')y=clamp(y+(dir==='up'?.26:-.26)*amount,.65,outdoors?2.45:3.89);
   else if(dir==='closer'||dir==='wider')zoom=clamp(zoom+(dir==='closer'?-6:6)*amount,31,76);
   else if(dir==='look-up'||dir==='look-down')pitch=clamp(pitch+(dir==='look-up'?.15:-.15)*amount,-1.14,1.16);
   else {
    const d=(dir==='back'||dir==='strafeleft'?-1:1)*travel;
    let nx=x,nz=z;
-   if(dir.startsWith('strafe')){nx+=Math.cos(yaw)*d;nz-=Math.sin(yaw)*d;}
+   if(outdoors&&facingBooth&&(dir==='forward'||dir==='back')){
+    yaw=0;pitch=.023;zoom=65;facingBooth=false;nx=clamp(x,-1.7,1.7);nz=z-d;
+   }
+   else if(dir.startsWith('strafe')){nx+=Math.cos(yaw)*d;nz-=Math.sin(yaw)*d;}
    else if(dir==='forward'||dir==='back'){nx-=Math.sin(yaw)*d;nz-=Math.cos(yaw)*d;}
    if(outdoors){
     nx=clamp(nx,-5.20,5.20);nz=clamp(nz,-16.70,13.2);
@@ -829,7 +833,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   if(!exterior)renderer.shadowMap.needsUpdate=true;
  }
  function atBooth(b,px=0,close=false){
-  x=b.side*(close?2.36:1.72);z=b.z+b.side*px;y=close?1.55:1.66;
+  facingBooth=true;x=b.side*(close?2.36:1.72);z=b.z+b.side*px;y=close?1.55:1.66;
   yaw=-b.side*PI/2;pitch=close?-.20:-.045;zoom=close?50:69;observe(b.label);tick();
  }
  function lookAtBay(n,t=1,label){
@@ -840,10 +844,13 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  }
  function station(n){
   if(n.startsWith('street')){
-   const b=booths.find(b=>b.id===n);if(!b&&n!=='street')return;
+   const b=booths.find(b=>b.id===n),step=n==='street'?0:Number(n.replace('street-step',''));
+   if(!b&&!Number.isInteger(step))return;
    world(true);
    if(b){atBooth(b);return;}
-   [x,z,y,yaw,pitch,zoom]=[.15,10.45,1.67,-.035,.035,65];observe('ابتدای راستهٔ بارچین');tick();return;
+   facingBooth=false;
+   [x,z,y,yaw,pitch,zoom]=[.15,stopsInStreet[step],1.67,-.035,.035,65];
+   observe(step===0?'ابتدای راستهٔ بارچین':step===5?'انتهای راستهٔ بارچین':'راستهٔ بارچین');tick();return;
   }
   const s=stops[n];if(!s)return;
   world(false);
@@ -878,7 +885,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   }
   if(e.pointerId!==down.id)return;
   if(Math.abs(e.clientX-down.startX)+Math.abs(e.clientY-down.startY)>5)down.changed=true;
-  if(down.changed){yaw+=(e.clientX-down.x)*.0045;pitch=clamp(pitch+(e.clientY-down.y)*.0035,-1.14,1.16);tick();}
+  if(down.changed){facingBooth=false;yaw+=(e.clientX-down.x)*.0045;pitch=clamp(pitch+(e.clientY-down.y)*.0035,-1.14,1.16);tick();}
   down.x=e.clientX;down.y=e.clientY;
  });
  canvas.addEventListener('pointerup',e=>{if(down&&!down.changed){const id=hitAt(e);if(id==='concierge')concierge();else if(id!=null)pick(id);}if(down?.changed)observe();down=null;});
