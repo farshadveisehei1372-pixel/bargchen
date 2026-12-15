@@ -494,6 +494,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
    retailLabel(label,item.name,text);
    if(item.p){const hit=make(plinth,hitGeo,targetMat,item.x,.125,.065,.37,.45,.58);hit.userData.id=item.p.id;targets.push(hit);}
   }
+  outdoorProducts(products);
   batch(inventory,new Set(targets));inventory.traverse(o=>{
    if(o.isMesh&&o.material.isMeshStandardMaterial&&!o.material.transparent){o.castShadow=true;o.receiveShadow=true;}
   });renderer.shadowMap.needsUpdate=true;tick();
@@ -590,6 +591,164 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   make(card,demoCardGeo,new T.MeshBasicMaterial({map:tx}),0,0,.010);
  }
  const demoCardGeo=new T.PlaneGeometry(.33,.171);
+ // Outdoor retail promenade. The old indoor showroom is a separate, optional camera.
+ const avenue=new T.Group(),outGoods=new T.Group();scene.add(avenue,outGoods);
+ const booths=[
+  {id:'street-digital',label:'دیجیتال در خیابان',short:'دیجیتال',en:'01 / DIGITAL',side:-1,z:4.7,col:'#364e50',items:['headphones','speaker']},
+  {id:'street-home',label:'خانه و دکور در خیابان',short:'خانه و دکور',en:'02 / HOME',side:1,z:1.55,col:'#535c49',items:['lamp','clock','mug']},
+  {id:'street-style',label:'مد و اکسسوری در خیابان',short:'مد و اکسسوری',en:'03 / STYLE',side:-1,z:-2.3,col:'#6c5049',items:['bag','glasses','bangle']},
+  {id:'street-display',label:'میز دوربین و عینک در خیابان',short:'میز نمایش بارچین',en:'04 / BARGCHEN',side:1,z:-6.55,col:'#3f5265',items:['camera','glasses','watch']}
+ ];
+ const outdoorTargets=[],outLookup=new Map();
+ const paving=texture(512,512,(c,w,h)=>{
+  c.fillStyle='#504a45';c.fillRect(0,0,w,h);
+  for(let y=0;y<8;y++)for(let x=-1;x<8;x++){
+   const k=['#958a7c','#998f81','#8f8375','#9a8b7b','#8b8074','#a29789'][(x+13+y*13+x*y*3)%6];
+   c.fillStyle=k;c.fillRect(x*64+(y%2)*32+1.4,y*64+1.5,61.1,61);
+  }
+  for(let i=0;i<19500;i++){
+   c.fillStyle=i%2?'#e4d7ba32':'#382e2623';c.fillRect(nr()*w,nr()*h,.6+nr()*2,.5+nr()*1.7);
+  }
+ });
+ paving.wrapS=paving.wrapT=T.RepeatWrapping;paving.repeat.set(3.2,9);
+ const streetStone=pigment('#b9b1a3',.93),curb=pigment('#a99478',.83),mortar=pigment('#938779'),trim=pigment('#c6af8e',.77),
+  bronze=pigment('#3b403b',.67,.24),glassBlue=pigment('#486274',.38,.26),
+  plasterAlt=['#aca192','#b2a08a','#947e6a','#b3a496','#88796d'].map(c=>{const m=pigment(c,.91);m.map=plaster;m.bumpMap=plaster;m.bumpScale=.011;return m;}),
+  amber=glow('#ffe6b7'),oakWarm=pigment('#ab8d69',.68);
+ streetStone.map=streetStone.bumpMap=paving;streetStone.bumpScale=.014;
+ oakWarm.map=oakWarm.bumpMap=mdfFinish;oakWarm.bumpScale=.006;
+ make(avenue,new T.PlaneGeometry(17,48),streetStone,0,-.012,-6).rotateX(-PI/2);
+ for(const side of [-1,1]){
+  const front=side*5.82;
+  box(avenue,curb,side*3.48,.018,-5,.13,.06,47);
+  box(avenue,curb,side*5.58,.075,-5,.22,.15,47);
+  for(let n=0;n<9;n++){
+   const z=15-n*5.05,h=6.9+(n%3)*.65,g=new T.Group();g.position.set(front,0,z);g.rotation.y=-side*PI/2;avenue.add(g);
+   const wall=plasterAlt[(n+(side>0?2:0))%5];
+   box(g,wall,0,h*.5,-.87,5.04,h,1.72);
+   for(const H of [.26,3.30,5.27,h-.17])box(g,trim,0,H,.022,5,.13,.145);
+   for(const X of [-2.42,2.42]){
+    box(g,trim,X,1.74,.048,.22,3.25,.25);
+    for(let i=0;i<10;i++)box(g,mortar,X,.43+i*.25,.181,.22,.012,.014);
+   }
+   for(let j=0;j<2;j++)for(const X of [-1.25,0,1.25]){
+    const Y=4.18+j*1.65;
+    rounded(g,trim,X,Y,.028,.79,1.20,.10,.08);
+    rounded(g,bronze,X,Y+.015,.089,.63,1.02,.04,.06);
+    rounded(g,(n+j+Math.round(X*4+5))%4===0?amber:glassBlue,X,Y+.014,.119,.53,.90,.014,.025);
+    box(g,bronze,X,Y+.01,.14,.026,.92,.026);box(g,bronze,X,Y+.102,.14,.55,.026,.028);
+    box(g,trim,X,Y-.579,.132,.88,.087,.33);
+    if((n+j)%3===1){
+     box(g,bronze,X,Y-.50,.355,.78,.032,.03);
+     for(const ix of [-.35,-.18,0,.18,.35])box(g,bronze,X+ix,Y-.365,.355,.018,.30,.03);
+    }
+   }
+   // Recessed-looking ground floor shop windows, not entrance gates.
+   for(const X of [-1.16,1.16]){
+    rounded(g,trim,X,1.57,.049,1.91,2.53,.145,.16);
+    rounded(g,bronze,X,1.61,.135,1.70,2.32,.08,.14);
+    rounded(g,n%2?glassBlue:pigment('#54473d'),X,1.61,.181,1.55,2.14,.017,.09);
+    for(const k of [.78,1.59,2.41])box(g,bronze,X,k,.202,1.54,.038,.045);
+    for(const k of [-.47,.47])box(g,bronze,X+k,1.60,.203,.034,2.12,.05);
+   }
+  }
+  for(const z of [8.6,1.0,-7.2,-15.7]){
+   const x=side*4.85;
+   disk(avenue,bronze,x,.06,z,.17,.12);disk(avenue,bronze,x,1.29,z,.047,2.52);
+   rounded(avenue,amber,x,2.55,z,.21,.33,.21,.042);
+   disk(avenue,bronze,x,2.76,z,.161,.075);disk(avenue,bronze,x,2.37,z,.133,.06);
+   const p=new T.PointLight('#ffd395',16,5.2,2);p.position.set(x,2.52,z);avenue.add(p);
+  }
+ }
+ const leafColors=['#364e36','#4f653f','#697451'].map(c=>pigment(c,.96));
+ for(const [x,z] of [[4.84,8.0],[-4.82,.38],[4.82,-3.04],[-4.78,-7.8],[-4.81,10.8],[4.83,-12.0]]){
+  disk(avenue,curb,x,.24,z,.395,.48);disk(avenue,oakShade,x,.48,z,.32,.034);
+  disk(avenue,oakShade,x,.99,z,.061,1.12);
+  for(let j=0;j<26;j++){const a=j*2.39,r=.06+nr()*.32;
+   ball(avenue,leafColors[j%3],x+Math.sin(a)*r,1.12+nr()*.70,z+Math.cos(a)*r,.13+nr()*.11,.12+nr()*.13,.13+nr()*.11);
+  }
+  contact(avenue,x,.011,z,.92,.81);
+ }
+ const shelfHeight=.92;
+ function boothGroup(b){const g=new T.Group();g.position.set(b.side*3.92,0,b.z);g.rotation.y=-b.side*PI/2;return g;}
+ for(const b of booths){
+  const g=boothGroup(b),color=pigment(b.col,.86);avenue.add(g);
+  contact(g,0,.01,0,3.43,1.42);
+  rounded(g,oakWarm,0,.49,0,2.94,.76,.64,.06);
+  rounded(g,maple,0,.884,0,3.02,.071,.80,.028);
+  for(const x of [-1.37,1.37]){
+   box(g,oakShade,x,.14,0,.117,.26,.56);
+   box(g,bronze,x,1.69,-.32,.060,1.55,.058);
+  }
+  for(let i=0;i<17;i++)box(g,oakShade,(i-8)*.16,.47,.322,.016,.67,.011);
+  box(g,brass,0,.158,.332,2.61,.018,.028);
+  // Canvas awnings over open display counters.
+  const creamCloth=pigment('#d5c7a8',.97);
+  for(let i=0;i<13;i++){
+   const x=(i-6)*.246;
+   box(g,i%2?creamCloth:color,x,2.48,.093,.247,.037,.994).rotation.x=.12;
+   rounded(g,i%2?creamCloth:color,x,2.37,.582,.245,.21,.030,.037);
+  }
+  rounded(g,bronze,0,2.734,.35,1.69,.33,.083,.045);
+  sign(g,b.short,b.en,1.60,.292,0,2.736,.401,b.col,'#fff2d6');
+  box(g,ledGold,0,2.395,.16,2.74,.018,.028);
+ }
+ // A small plaza closes the perspective without placing a door in the path.
+ const farWall=pigment('#938c7c',.92);farWall.map=plaster;
+ for(const x of [-5.0,5.0]){
+  box(avenue,farWall,x,3.8,-25.1,7.1,7.6,2.1);
+  box(avenue,trim,x,4.7,-23.99,7.0,.13,.16);
+  for(const k of [-2,-.68,.64,1.96])for(const y of [2.4,5.6]){
+   rounded(avenue,bronze,x+k,y,-23.99,.64,1.03,.095,.07);
+   box(avenue,glassBlue,x+k,y,-23.935,.52,.86,.011);
+  }
+ }
+ rounded(avenue,curb,0,.24,-16.04,2.73,.465,1.14,.11);
+ rounded(avenue,bronze,0,.777,-16.04,1.50,.66,.17,.055);
+ sign(avenue,'بازار بارچین','BARGCHEN / OPEN AIR',1.42,.51,0,.789,-15.945,'#334640','#fff2d6');
+ const skyGeo=new T.SphereGeometry(45,28,16);
+ const skyMaterial=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,
+  uniforms:{top:{value:new T.Color('#5b7d9d')},bottom:{value:new T.Color('#b6b9b1')}},
+  vertexShader:'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'varying vec3 v; uniform vec3 top; uniform vec3 bottom; void main(){float t=smoothstep(-0.02,.52,normalize(v).y);gl_FragColor=vec4(mix(bottom,top,t),1.0); #include <colorspace_fragment>\n}'.replace('; #include',';\n#include')
+ });
+ const sky=new T.Mesh(skyGeo,skyMaterial);sky.position.set(0,0,-4);sky.renderOrder=-10;avenue.add(sky);
+ batch(avenue);
+ const exhibitMats=new Map(),tagGeometry=new T.PlaneGeometry(1,1);
+ function outdoorTag(g,name,sub){
+  const key=name+'|'+sub;
+  if(!exhibitMats.has(key)){
+   const t=texture(510,160,(c,w,h)=>{
+    c.fillStyle='#eee4d0';c.fillRect(0,0,w,h);c.fillStyle='#344a43';c.fillRect(12,13,w-24,4);
+    c.textAlign='center';c.textBaseline='middle';c.direction='rtl';
+    c.font='800 44px Bargchen Vazirmatn,Tahoma,sans-serif';c.fillText(name,w/2,65,w-28);
+    c.font='700 36px Bargchen Vazirmatn,Tahoma,sans-serif';c.fillText(sub,w/2,117,w-28);
+   });
+   exhibitMats.set(key,new T.MeshBasicMaterial({map:t}));
+  }
+  make(g,tagGeometry,exhibitMats.get(key),0,0,.009,.42,.132,1);
+ }
+ function outdoorProducts(products){
+  outGoods.clear();outdoorTargets.length=0;outLookup.clear();
+  const scale={headphones:1.02,speaker:1.01,bag:1.04,glasses:.78,lamp:1.04,clock:.99,mug:.86,bangle:.88};
+  for(const b of booths){
+   const g=boothGroup(b);outGoods.add(g);
+   b.items.forEach((kind,i)=>{
+    const p=products.find(q=>q.model===kind);if(!p&&!['camera','watch'].includes(kind))return;
+    const px=(i-(b.items.length-1)/2)*.88,py=shelfHeight+.036;
+    const o=kind==='camera'?displayCamera():kind==='watch'?displayWatch():kind==='glasses'&&b.id==='street-display'?displayGlasses():model(kind);
+    rounded(g,i%2?cream:jade,px,shelfHeight+.017,-.015,.58,.035,.43,.037);
+    o.position.set(px,py,-.02);o.rotation.y=(i-1)*.10;o.scale.setScalar(scale[kind]??1.19);g.add(o);
+    contact(g,px,py+.001,-.04,.55,.44);
+    const card=new T.Group();card.position.set(px,shelfHeight+.052,.345);card.rotation.x=-.48;g.add(card);
+    rounded(card,brass,0,0,0,.435,.148,.014,.016);
+    outdoorTag(card,p?.name??(kind==='camera'?'دوربین دیجیتال':'ساعت مچی'),p?p.price.toLocaleString('fa-IR')+' تومان':'نمونهٔ نمایشی');
+    if(p){const hit=make(g,hitGeo,targetMat,px,py+.20,.06,.86,1.11,.96);hit.userData.id=p.id;outdoorTargets.push(hit);if(!outLookup.has(p.id))outLookup.set(p.id,{b,px});}
+   });
+  }
+  batch(outGoods,new Set(outdoorTargets));
+ }
+
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const stops={entrance:{pose:[0,8.95,1.67,0,.046,59],label:'نمای کامل سالن'},
   panorama:{pose:[0,8.38,3.98,0,-.285,70],label:'پانوراما از بالا'},
@@ -599,6 +758,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   right:{bay:9,tier:1,label:'مد و اکسسوری'},decor:{bay:11,tier:2,label:'روشنایی و دکور'},
   lifestyle:{bay:12,tier:1,label:'سبک زندگی'},featured:{bay:10,tier:1,label:'منتخب بارچین'},
   lower:{bay:3,tier:0,label:'قفسهٔ پایین'},upper:{bay:2,tier:3,label:'قفسهٔ بالا'}};
+ let outdoors=false;
  let frame=0,x=0,z=8.95,y=1.67,yaw=0,pitch=.046,zoom=59,activeBay=0;
  let orbitAngle=0;
  function currentTier(){return y<1.17?0:y<1.96?1:y<2.66?2:3;}
@@ -608,20 +768,21 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   return activeBay;
  }
  function observe(label){
-  const tier=currentTier();const zone=label??guides[nearestHeading()%guides.length][0];
-  location({zone,height:y,tier,angle:yaw,bay:activeBay});
+  const tier=currentTier();const zone=label??(outdoors?'راستهٔ بارچین':guides[nearestHeading()%guides.length][0]);
+  location({zone,height:y,tier,angle:yaw,bay:activeBay,outdoors});
  }
  let w0=0,h0=0;
  function render(){frame=0;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   if(w!==w0||h!==h0){renderer.setSize(w,h,false);w0=w;h0=h;}
   camera.aspect=w/h;camera.fov=zoom+(w<h?13:0);camera.updateProjectionMatrix();
   camera.position.set(x,y,z);camera.rotation.set(pitch,yaw,0,'YXZ');
-  if(motion){
+  if(motion&&!outdoors){
    const dx=cx-x,dz=cz-z,distance=Math.hypot(dx,dz);
    const facing=distance>0?(dx*-Math.sin(yaw)+dz*-Math.cos(yaw))/distance:0;
    const box=canvas.getBoundingClientRect();
    motion.detail(distance<6.7&&facing>.53&&box.bottom>0&&box.top<window.innerHeight);
   }
+  if(outdoors)motion?.detail(false);
   renderer.render(scene,camera);
  }
  function tick(){if(!frame)frame=requestAnimationFrame(render);}
@@ -632,7 +793,7 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  function move(dir,amount=1){
   const travel=.53*amount,turn=.20*amount;
   if(dir==='left'||dir==='right')yaw+=(dir==='left'?turn:-turn);
-  else if(dir==='up'||dir==='down')y=clamp(y+(dir==='up'?.26:-.26)*amount,.65,3.89);
+  else if(dir==='up'||dir==='down')y=clamp(y+(dir==='up'?.26:-.26)*amount,.65,outdoors?2.45:3.89);
   else if(dir==='closer'||dir==='wider')zoom=clamp(zoom+(dir==='closer'?-6:6)*amount,31,76);
   else if(dir==='look-up'||dir==='look-down')pitch=clamp(pitch+(dir==='look-up'?.15:-.15)*amount,-1.14,1.16);
   else {
@@ -640,6 +801,13 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
    let nx=x,nz=z;
    if(dir.startsWith('strafe')){nx+=Math.cos(yaw)*d;nz-=Math.sin(yaw)*d;}
    else if(dir==='forward'||dir==='back'){nx-=Math.sin(yaw)*d;nz-=Math.cos(yaw)*d;}
+   if(outdoors){
+    nx=clamp(nx,-5.20,5.20);nz=clamp(nz,-16.70,13.2);
+    const blocked=(cx,cz)=>booths.some(b=>Math.abs(cx-b.side*3.92)<.66&&Math.abs(cz-b.z)<1.70);
+    if(!blocked(nx,z))x=nx;
+    if(!blocked(x,nz))z=nz;
+    observe();tick();return;
+   }
    const r=Math.hypot(nx,nz);
    if(r>11.32){nx*=11.32/r;nz*=11.32/r;}
    const blocked=(a,b)=>Math.hypot(a-cx,b-cz)<.84&&y<2.1 ||
@@ -648,31 +816,56 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
   }
   observe();tick();
  }
+ const outdoorSky=new T.Color('#8196a7'),indoorSky=new T.Color('#cbbfb1');
+ const outdoorFog=new T.Fog('#8196a7',19,43),indoorFog=scene.fog;
+ function world(exterior){
+  outdoors=exterior;
+  room.visible=inventory.visible=lamps.visible=!exterior;
+  avenue.visible=outGoods.visible=exterior;
+  scene.background=exterior?outdoorSky:indoorSky;
+  scene.fog=exterior?outdoorFog:indoorFog;
+  hemi.intensity=exterior?1.18:1.28;sun.intensity=exterior?1.43:1.62;
+  renderer.shadowMap.enabled=!exterior;
+  if(!exterior)renderer.shadowMap.needsUpdate=true;
+ }
+ function atBooth(b,px=0,close=false){
+  x=b.side*(close?2.36:1.72);z=b.z+b.side*px;y=close?1.55:1.66;
+  yaw=-b.side*PI/2;pitch=close?-.20:-.045;zoom=close?50:69;observe(b.label);tick();
+ }
  function lookAtBay(n,t=1,label){
+  if(outdoors)world(false);
   n=(n+N)%N;t=clamp(Number(t),0,3);activeBay=n;orbitAngle=n*STEP;
   [x,z]=rad(orbitAngle,9.52);yaw=-orbitAngle;
   y=[.79,1.54,2.27,3.04][t];pitch=-.034;zoom=51;observe(label??guides[n%guides.length][0]);tick();
  }
  function station(n){
+  if(n.startsWith('street')){
+   const b=booths.find(b=>b.id===n);if(!b&&n!=='street')return;
+   world(true);
+   if(b){atBooth(b);return;}
+   [x,z,y,yaw,pitch,zoom]=[.15,10.45,1.67,-.035,.035,65];observe('ابتدای راستهٔ بارچین');tick();return;
+  }
   const s=stops[n];if(!s)return;
+  world(false);
   if(s.pose){[x,z,y,yaw,pitch,zoom]=s.pose;nearestHeading();observe(s.label);tick();}
   else lookAtBay(s.bay,s.tier,s.label);
  }
- function tier(n){lookAtBay(nearestHeading(),n);}
+ function tier(n){if(outdoors){y=[.8,1.55,2.05,2.4][n]??1.67;observe();tick();}else lookAtBay(nearestHeading(),n);}
  function hunt(id){
+  const spot=outLookup.get(id);if(outdoors&&spot){atBooth(spot.b,spot.px,true);return;}
   const spots=shelfPick.get(id);if(!spots?.length)return;
   const nearest=nearestHeading();
   const score=s=>Math.min((s.bay-nearest+N)%N,(nearest-s.bay+N)%N)*2+Math.abs(s.tier-currentTier());
   const best=spots.reduce((a,b)=>score(a)<=score(b)?a:b);lookAtBay(best.bay,best.tier);
  }
- function circle(d){lookAtBay(nearestHeading()+d,currentTier());}
+ function circle(d){if(outdoors){let i=booths.reduce((best,b,i)=>Math.abs(z-b.z)<Math.abs(z-booths[best].z)?i:best,0);atBooth(booths[(i+d+booths.length)%booths.length]);}else lookAtBay(nearestHeading()+d,currentTier());}
  const bind={ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'left',ArrowRight:'right',w:'forward',s:'back',a:'strafeleft',d:'straferight',r:'up',f:'down',PageUp:'up',PageDown:'down',q:'look-up',e:'look-down',z:'closer',x:'wider'};
  canvas.addEventListener('keydown',event=>{const key=event.key.length===1?event.key.toLowerCase():event.key;const dir=bind[key];if(!dir)return;event.preventDefault();move(dir,event.repeat?.61:1);});
  canvas.addEventListener('wheel',e=>{if(document.activeElement!==canvas)return;e.preventDefault();move(e.deltaY<0?'closer':'wider',.65);},{passive:false});
  const ray=new T.Raycaster();let down=null,pointAt=0,hoverId=null;
  function hitAt(ev){
   const r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height)*2+1),camera);
-  const hit=ray.intersectObjects([...targets,conciergeTarget],false)[0];return hit?.distance<25?(hit.object===conciergeTarget?'concierge':hit.object.userData.id):null;
+  const hit=ray.intersectObjects(outdoors?outdoorTargets:[...targets,conciergeTarget],false)[0];return hit?.distance<25?(hit.object===conciergeTarget?'concierge':hit.object.userData.id):null;
  }
  canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0&&e.pointerType==='mouse')return;canvas.focus({preventScroll:true});
@@ -692,5 +885,5 @@ export function initWalk(canvas,{pick,location,availability,hover=()=>{},motion,
  canvas.addEventListener('pointerleave',()=>{if(!down){hoverId=null;hover(null);canvas.style.cursor='';}});
  canvas.addEventListener('pointercancel',()=>{down=null;});
  if(motion)motion.onScene((t,voice,blink,still)=>{actor.pose(t,voice,blink,{still});tick();});
- station('entrance');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick};
+ station('street');return{setProducts,move,station,tier,circle,hunt,bay:idx=>lookAtBay(idx,currentTier()),draw:tick};
 }

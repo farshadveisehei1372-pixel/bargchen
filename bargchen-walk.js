@@ -1,14 +1,16 @@
 import {makeSilvanaMotion} from './silvana-motion.js?v=mesh-1';
 const $=q=>document.querySelector(q);
-let walk=null,loading=false,opening=false,fallback=false,current=new URLSearchParams(location.search).get('view')==='display'?'table':'entrance';
-const street=$('.bwalk-portico-shell'),streetBack=$('#bwalk-street-return'),streetEntrance=$('#bwalk-hero-cta');
+let walk=null,loading=false,fallback=false,current=new URLSearchParams(location.search).get('view')==='display'?'street-display':'street';
+const street=$('.bwalk-portico-shell'),streetBack=$('#bwalk-street-return'),pad=$('#bwalk-street-pad');
 const canvas=$('#bwalk-canvas'), poster=$('#bwalk-poster'), controls=$('#bwalk-controls'),catalog=$('#bwalk-catalog'), hint=$('#bwalk-hover');
-const stations={entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز دوربین و عینک',concierge:'میز سیلوانا',
+const stations={street:'ابتدای راسته', 'street-digital':'غرفهٔ دیجیتال','street-home':'غرفهٔ خانه و دکور','street-style':'غرفهٔ مد و اکسسوری','street-display':'میز دوربین و عینک در خیابان',entrance:'نمای کامل سالن',panorama:'پانوراما از بالا',table:'میز دوربین و عینک',concierge:'میز سیلوانا',
  left:'خانه و دکور',rear:'دیجیتال',right:'مد و اکسسوری',decor:'روشنایی و دکور',lifestyle:'سبک زندگی',
  featured:'منتخب بارچین',lower:'قفسهٔ پایین',upper:'قفسهٔ بالا'};
 const cameraSelect=$('#bwalk-camera-select');
 for(const [id,label] of Object.entries(stations)){const option=document.createElement('option');option.value=id;option.textContent=label;cameraSelect.append(option);}
 cameraSelect.addEventListener('change',()=>selectStation(cameraSelect.value));
+const outdoors=()=>current.startsWith('street');
+const streetByModel={headphones:'street-digital',speaker:'street-digital',lamp:'street-home',clock:'street-home',mug:'street-home',bag:'street-style',glasses:'street-style',bangle:'street-style'};
 const byModel={headphones:'rear',speaker:'rear',bag:'right',glasses:'right',bangle:'right',lamp:'decor',clock:'left',mug:'lifestyle'};
 const cameraByBay=['rear','left','right','featured','decor','lifestyle','rear'];
 const panel=$('#silvana-panel'), launcher=$('#silvana-launch'), reply=$('#silvana-reply'), results=$('#silvana-result'),
@@ -59,9 +61,9 @@ audioPref.addEventListener('click',()=>{
  if(canTalk)readSilvana('hello');else stopVoice();
 });
 const suggestions={
- home:{camera:'left',models:['lamp','clock','mug'],text:'برای خانه و دکور، چراغ رومیزی، ساعت و ماگ رو ببین.'},
- digital:{camera:'rear',models:['headphones','speaker'],text:'در دیجیتال، هدفون بی‌سیم و اسپیکر بلوتوثی رو ببین.'},
- style:{camera:'right',models:['bag','glasses','bangle'],text:'برای مد و اکسسوری، کیف، عینک و اکسسوری روزمره رو ببین.'}
+ home:{camera:'street-home',models:['lamp','clock','mug'],text:'برای خانه و دکور، چراغ رومیزی، ساعت و ماگ رو ببین.'},
+ digital:{camera:'street-digital',models:['headphones','speaker'],text:'در دیجیتال، هدفون بی‌سیم و اسپیکر بلوتوثی رو ببین.'},
+ style:{camera:'street-style',models:['bag','glasses','bangle'],text:'برای مد و اکسسوری، کیف، عینک و اکسسوری روزمره رو ببین.'}
 };
 const aliases={headphones:'هدست هدفون هندزفری',speaker:'اسپیکر بلندگو پخش صدا',bag:'کیف ساک',lamp:'چراغ روشنایی آباژور نور',clock:'ساعت زمان',mug:'ماگ لیوان فنجان سرامیک',glasses:'عینک آفتابی',bangle:'اکسسوری دستبند بَنگِل زیورآلات'};
 const norm=s=>s.toLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -84,7 +86,7 @@ function jump(act){
  if(!fallback)canvas.focus({preventScroll:true});
 }
 function locateProduct(p){
- if(fallback){selectStation(byModel[p.model]||'entrance');return;}
+ if(fallback){selectStation((outdoors()?streetByModel:byModel)[p.model]||(outdoors()?'street':'entrance'));return;}
  walk?.hunt(p.id);
 }
 panel.querySelectorAll('[data-silvana]').forEach(button=>button.addEventListener('click',()=>{
@@ -113,7 +115,7 @@ bayMap.replaceChildren(...Array.from({length:18},(_,i)=>{
 }));
 function status(msg){$('#bwalk-status').textContent=msg;}
 const bridge=()=>window.bargchenShelfWalk;
-function preview(n){poster.src=n==='table'?'/bargchen-display-table.webp?v=1':'/bargchen-real-'+n+'.webp?v=3';}
+function preview(n){poster.src=n.startsWith('street')?'/bargchen-'+n+'-walk.webp?v=1':n==='table'?'/bargchen-display-table.webp?v=1':'/bargchen-real-'+n+'.webp?v=3';}
 function showHUD(v){
  $('#bwalk-loc').textContent=v.zone;
  $('#bwalk-alt').textContent='ارتفاع دید: '+fa.format(v.height)+' متر';
@@ -127,6 +129,8 @@ function hover(p){
 function selectStation(n){
  if(!Object.hasOwn(stations,n))return;
  current=n;cameraSelect.value=n;
+ const exterior=outdoors();streetBack.hidden=exterior;guide.hidden=fallback||exterior;pad.hidden=fallback||!exterior;
+ $('#bwalk-world-name').textContent=exterior?'بارچین • بازار خیابانی':'بارچین • سالن فروش';
  if(fallback){preview(n);$('#bwalk-loc').textContent=stations[n];}
  else walk?.station(n);
  controls.querySelectorAll('[data-station]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.station===n)));
@@ -147,61 +151,47 @@ function refreshCatalog(){
  }));catalog.hidden=false;
 }
 function ready(){
- street.classList.add('street-inside');streetBack.hidden=false;canvas.tabIndex=0;$('#bwalk-cover').hidden=true;$('#bwalk-hud').hidden=false;controls.hidden=false;
+ street.classList.add('street-inside');canvas.tabIndex=0;$('#bwalk-hud').hidden=false;controls.hidden=false;
  guide.hidden=fallback;launcher.hidden=false;$('#bwalk-camera-dock').hidden=false;$('#bwalk-alt').hidden=fallback;controls.querySelectorAll('[data-spatial]').forEach(b=>b.hidden=fallback);
  refreshCatalog();selectStation(current);
 }
 function lowMode(){
  fallback=true;motion.detail(false);hover(null);canvas.hidden=true;poster.hidden=false;ready();
- $('#bwalk-help').textContent='با دکمه‌های بخش‌های سالن بین ۱۲ نمای ثابت برو؛ جزئیات و قیمت کالاها در فهرست زیره.';
+ $('#bwalk-help').textContent='با منوی «دوربین» نماهای خیابان و سالن رو عوض کن؛ جزئیات و قیمت کالاها در فهرست زیره.';
  status('نمای زنده در این مرورگر در دسترس نیست؛ می‌تونی نمای بخش‌ها و قفسهٔ بالا رو عوض کنی و کالا انتخاب کنی.');
  controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});
 }
 async function enter(){
- $('#shelf-walk').scrollIntoView();
- if(walk&&!fallback){ready();canvas.focus({preventScroll:true});walk.draw();return;}
- if(fallback){ready();controls.querySelector('[data-station][aria-pressed=true]')?.focus({preventScroll:true});return;}
- if(loading)return;loading=true;status('دارم سالن گرد رو آماده می‌کنم…');
+ if(loading||walk||fallback)return;
+ loading=true;
  try{
   const [{initWalk}]=await Promise.all([
-   import('./bargchen-floor.js?v=display-1'),
+   import('./bargchen-floor.js?v=street-1'),
    Promise.race([Promise.allSettled([document.fonts.load('800 58px "Bargchen Estedad"','بارچین'),document.fonts.load('700 29px "Bargchen Vazirmatn"','تومان')]),new Promise(resolve=>setTimeout(resolve,1150))])
   ]);
   walk=initWalk(canvas,{pick:bridge().details,location:showHUD,availability:(msg,failed)=>failed?lowMode():status(msg),hover,motion,concierge:()=>showSilvana('model')});
-  walk.setProducts(bridge().products());canvas.hidden=false;poster.hidden=true;ready();walk.draw();canvas.focus({preventScroll:true});
-  status('روی مدل کالا بزن، یا از گزینهٔ «نمایش روی قفسه» مستقیم کنارش برو.');
+  walk.setProducts(bridge().products());canvas.hidden=false;ready();walk.draw();
+  status('روی کالا بزن تا مشخصات و قیمت باز بشه.');
+  // Keep the poster visible during loading, but never block the live canvas.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!fallback)poster.hidden=true;}));
  }catch{lowMode();}
  finally{loading=false;}
 }
-async function openDoor(ev){
- if(ev.currentTarget.tagName==='A' && (ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey))return;
- ev.preventDefault();if(opening||loading)return;
- const trigger=$('#bwalk-hero-cta');opening=true;trigger.classList.add('bwalk-opening');
- try{
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-   await new Promise(resolve=>setTimeout(resolve,695));
-  await enter();
- }finally{trigger.classList.remove('bwalk-opening');opening=false;}
-}
-streetEntrance.addEventListener('click',openDoor);
-streetBack.addEventListener('click',()=>{
- if(!panel.hidden)hideSilvana();
- street.classList.remove('street-inside');streetBack.hidden=true;canvas.tabIndex=-1;
- $('#bwalk-cover').hidden=false;$('#bwalk-hud').hidden=true;controls.hidden=true;guide.hidden=true;catalog.hidden=true;
- launcher.hidden=true;$('#bwalk-camera-dock').hidden=true;
- current='entrance';selectStation(current);status('');
- streetEntrance.focus({preventScroll:true});street.scrollIntoView({block:'start'});
-});
+streetBack.addEventListener('click',()=>{selectStation('street');if(!fallback)canvas.focus({preventScroll:true});else cameraSelect.focus();});
+document.querySelectorAll('[data-street-quick]').forEach(button=>button.addEventListener('click',()=>{selectStation(button.dataset.streetQuick);street.scrollIntoView({block:'start'});}));
+const whenVisible=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){whenVisible.disconnect();enter();}},{rootMargin:'220px'});
+whenVisible.observe(street);
 let held=null;
 function stopHold(){if(!held)return;clearTimeout(held.to);clearInterval(held.int);held=null;}
-controls.addEventListener('pointerdown',ev=>{
+for(const surface of [controls,pad]){
+surface.addEventListener('pointerdown',ev=>{
  const b=ev.target.closest('[data-direction]');if(!b||fallback||!walk||ev.button!==0)return;
  stopHold();const dir=b.dataset.direction;held={to:setTimeout(()=>{if(!held)return;walk.move(dir,.75);held.int=setInterval(()=>walk?.move(dir,.63),71);},230)};
  try{b.setPointerCapture(ev.pointerId);}catch{}
 });
-for(const k of ['pointerup','pointercancel','lostpointercapture'])controls.addEventListener(k,stopHold,true);
+for(const k of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(k,stopHold,true);
 window.addEventListener('blur',stopHold);
-controls.addEventListener('click',ev=>{
+surface.addEventListener('click',ev=>{
  const b=ev.target.closest('button');
  if(!b)return;
  if(b.dataset.station)selectStation(b.dataset.station);
@@ -210,3 +200,4 @@ controls.addEventListener('click',ev=>{
  if(b.dataset.circle)walk.circle(Number(b.dataset.circle));
  if(b.dataset.tier)walk.tier(Number(b.dataset.tier));
 });
+}
