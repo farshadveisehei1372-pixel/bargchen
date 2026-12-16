@@ -937,7 +937,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 @media(max-width:700px){.top .searchbox .scat{display:none!important}.top .header .search input{padding:0!important}}
 @media(max-width:350px){.top .header a.brand-logo{flex:0 0 118px!important;min-width:0!important}.top .header .brand-logo img{width:118px!important;max-width:118px!important}.top .head-actions{gap:4px}.avenue-theme .head-actions .cart-head-btn{padding-inline:7px;gap:4px}}
 </style>
-<link rel="stylesheet" href="/bargchen-forma.css?v=1"><link rel="stylesheet" href="/bargchen-depth.css?v=5"><script type="module" src="/bargchen-forma.js?v=2"></script><script type="module" src="/bargchen-depth.js?v=1"></script>
+<link rel="stylesheet" href="/bargchen-forma.css?v=1"><link rel="stylesheet" href="/bargchen-depth.css?v=5"><link rel="stylesheet" href="/bargchen-carousel.css?v=1"><script type="module" src="/bargchen-carousel.js?v=1"></script><script type="module" src="/bargchen-forma.js?v=2"></script><script type="module" src="/bargchen-depth.js?v=1"></script>
 </head>
 <body class="bf-production-home">
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
@@ -960,32 +960,43 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
   <button class="icon-btn cart-head-btn" aria-label="سبد خرید" onclick="showCart()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10.7l2-7H7"/><circle cx="10" cy="19" r="1.2"/><circle cx="18" cy="19" r="1.2"/></svg><span class="cart-caption">سبد خرید</span><span class="count" id="count">۰</span></button>
  </div>
 </header></div></div>
-<div class="wrap avenue-nav-wrap"><nav class="shop-nav" aria-label="منوی فروشگاه"><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" hidden onclick="toggleMega()">دسته‌بندی‌ها</button><a href="#bc-departments">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#bc-collections">مجموعه‌ها</a><a href="/magazine">مجلهٔ بارچین</a><a href="#page-track">پیگیری سفارش</a><a href="#page-howto">راهنمای خرید</a><a href="#page-contact">تماس با ما</a></nav></div>
+<div class="wrap avenue-nav-wrap"><nav class="shop-nav" aria-label="منوی فروشگاه"><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" hidden onclick="toggleMega()">دسته‌بندی‌ها</button><a href="#bc-departments">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#bf-hero">ویترین سه‌بعدی</a><a href="#bc-collections">مجموعه‌ها</a><a href="/magazine">مجلهٔ بارچین</a><a href="#page-track">پیگیری سفارش</a><a href="#page-howto">راهنمای خرید</a><a href="#page-contact">تماس با ما</a></nav></div>
 
 
 <div class="progress3d" id="p3d" aria-hidden="true"></div>
-<main class="wrap" id="home">
-<section id="bf-hero" class="bf-hero" aria-labelledby="bf-title">
- <div class="bf-intro"><div class="bf-k"><span>BARGCHEN / STUDIO</span> <b>ویترین تعاملی</b></div>
- <h2 id="bf-title">جزئیات از<br><em>هر زاویه.</em></h2>
- <p>هدفون، اسپیکر، چراغ و ماگ را بچرخان؛ از نزدیک ببین و بعد سراغ قفسه‌های فروشگاه برو.</p>
- <div class="bf-cta"><a class="bf-button bf-hot" href="#products">دیدن فروشگاه</a><button type="button" class="bf-button" id="bf-add">افزودن هدفون به سبد</button></div>
- <div class="bf-notice">مدل‌ها، رنگ‌ها و پرداخت‌ها نمایشی‌اند؛ عکس و قیمت هر کالا در کاتالوگ آمده است.</div></div>
- <div class="bf-right">
- <div class="bf-stage" id="bf-stage">
- <img class="bf-fallback" id="bf-fallback" src="/bargchen-item-headphones.webp" alt="نمای هدفون استودیویی بارچین" width="512" height="400" fetchpriority="high">
- <div class="bf-hud" aria-hidden="true"><span>OBJECT VIEWER</span><span id="bf-hud-name">AUDIO / HEADSET</span></div>
- <div class="bf-canvas" id="bf-canvas" aria-hidden="true"></div>
- <div class="bf-ground" aria-hidden="true"></div>
- <div class="bf-stage-tip" id="bf-tip">محصول را با موس یا لمس بچرخان</div>
+<main id="home">
+<section class="bc-carousel" id="bc-carousel" aria-label="منتخب‌های بارچین" aria-roledescription="اسلایدر">
+ <div class="bc-carousel-viewport">
+<div class="bc-slide bc-slide--sound" role="group" aria-roledescription="اسلاید" aria-label="1 از ۳">
+ <div class="wrap bc-slide-inner">
+  <div class="bc-slide-copy"><p class="bc-slide-kicker"><span dir="ltr">BARGCHEN / 01</span><b>صدا و دیجیتال</b></p>
+  <h2>صدای شفاف،<br><em>جزئیات از هر زاویه</em></h2><p class="bc-slide-copytext">هدفون بی‌سیم استودیویی بارچین را ببین؛ یا در ویترین سه‌بعدی از نزدیک بچرخانش.</p>
+  <div class="bc-slide-actions"><a class="bc-slide-primary" href="/?item=1#products">دیدن هدفون <span aria-hidden="true">←</span></a><a class="bc-slide-link" href="#bf-hero">ویترین سه‌بعدی</a></div></div>
+  <div class="bc-slide-visual"><span class="bc-slide-index" aria-hidden="true">01</span><img src="/bargchen-item-headphones.webp?v=1" width="512" height="400" alt="نمای مدل هدفون بی‌سیم استودیویی" fetchpriority="high" decoding="async"></div>
  </div>
- <div class="bf-panel" aria-label="تنظیمات مدل سه‌بعدی">
- <div class="bf-row bf-models" role="group" aria-label="انتخاب محصول برای نمایش سه‌بعدی"><button type="button" data-bf-product="headphones" aria-pressed="true">هدفون</button><button type="button" data-bf-product="speaker" aria-pressed="false">اسپیکر</button><button type="button" data-bf-product="lamp" aria-pressed="false">چراغ</button><button type="button" data-bf-product="mug" aria-pressed="false">ماگ</button></div>
- <div class="bf-row bf-options"><div class="bf-colors" role="group" aria-label="رنگ نمایشی"><button type="button" data-bf-color="green" style="--sw:#527665" aria-label="سبز یشمی" title="سبز یشمی" aria-pressed="true"></button><button type="button" data-bf-color="orange" style="--sw:#de6835" aria-label="نارنجی مسی" title="نارنجی مسی" aria-pressed="false"></button><button type="button" data-bf-color="white" style="--sw:#d9d3ba" aria-label="کرم صدفی" title="کرم صدفی" aria-pressed="false"></button></div>
- <button type="button" id="bf-finish" aria-pressed="false">پرداخت: مات</button><button type="button" id="bf-explode" aria-pressed="false">باز کردن قطعات</button><button type="button" id="bf-rotate">چرخش ۴۵°</button></div>
- </div></div>
+</div><div class="bc-slide bc-slide--light" role="group" aria-roledescription="اسلاید" aria-label="2 از ۳" hidden>
+ <div class="wrap bc-slide-inner">
+  <div class="bc-slide-copy"><p class="bc-slide-kicker"><span dir="ltr">BARGCHEN / 02</span><b>خانه و دکور</b></p>
+  <h2>نورِ گرم،<br><em>روی میز تو</em></h2><p class="bc-slide-copytext">چراغ رومیزی مینیمال برای گوشهٔ کار یا کنار تخت.</p>
+  <div class="bc-slide-actions"><a class="bc-slide-primary" href="/?item=3#products">دیدن چراغ <span aria-hidden="true">←</span></a><a class="bc-slide-link" href="#products">همهٔ محصولات</a></div></div>
+  <div class="bc-slide-visual"><span class="bc-slide-index" aria-hidden="true">02</span><img src="/bargchen-item-lamp.webp?v=1" width="512" height="400" alt="نمای مدل چراغ رومیزی مینیمال" loading="lazy" decoding="async"></div>
+ </div>
+</div><div class="bc-slide bc-slide--style" role="group" aria-roledescription="اسلاید" aria-label="3 از ۳" hidden>
+ <div class="wrap bc-slide-inner">
+  <div class="bc-slide-copy"><p class="bc-slide-kicker"><span dir="ltr">BARGCHEN / 03</span><b>مد و استایل</b></p>
+  <h2>استایل ساده،<br><em>با یک جزئیات خاص</em></h2><p class="bc-slide-copytext">عینک آفتابی کلاسیک با فرمی ساده برای استفادهٔ روزمره.</p>
+  <div class="bc-slide-actions"><a class="bc-slide-primary" href="/?item=6#products">دیدن عینک <span aria-hidden="true">←</span></a><a class="bc-slide-link" href="#products">همهٔ محصولات</a></div></div>
+  <div class="bc-slide-visual"><span class="bc-slide-index" aria-hidden="true">03</span><img src="/bargchen-item-glasses.webp?v=1" width="512" height="400" alt="نمای مدل عینک آفتابی کلاسیک" loading="lazy" decoding="async"></div>
+ </div>
+</div>
+ </div>
+ <div class="wrap bc-carousel-nav" hidden>
+  <div class="bc-carousel-arrows"><button type="button" data-bc-prev aria-label="اسلاید قبلی">→</button><button type="button" data-bc-next aria-label="اسلاید بعدی">←</button></div>
+  <div class="bc-carousel-dots" role="group" aria-label="انتخاب اسلاید"><button type="button" data-bc-dot="0" aria-label="صدا و دیجیتال" aria-current="true"></button><button type="button" data-bc-dot="1" aria-label="خانه و دکور"></button><button type="button" data-bc-dot="2" aria-label="مد و استایل"></button></div>
+  <span class="bc-carousel-count" aria-live="polite" aria-atomic="true">۱ از ۳</span>
+ </div>
 </section>
-
+<div class="wrap bc-home-sections">
 <section class="bc-section" id="bc-departments" aria-label="دسته‌بندی‌های فروشگاه"><header class="bc-heading"><div><span class="bc-label" dir="ltr">THE DEPARTMENTS</span><h2>از قفسه‌ها شروع کن</h2><p>چهار دسته، هشت مسیر برای رسیدن به کالای دلخواه.</p></div></header><div class="bc-dept-grid"><article class="bc-dept bc-tone-0" data-bc-tilt>
     <div class="bc-dept-image"><img src="/bargchen-item-headphones.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><span class="bc-label" dir="ltr">01 / SOUND</span></div>
     <div class="bc-dept-info"><h3><button type="button" data-bc-category="دیجیتال">صدا و دیجیتال <span aria-hidden="true">←</span></button></h3><p>صدای همراه، از میز تا سفر</p><div class="bc-subcats"><button type="button" data-bc-item="1">هدفون بی‌سیم <span aria-hidden="true">↖</span></button><button type="button" data-bc-item="7">اسپیکر بلوتوثی <span aria-hidden="true">↖</span></button></div></div></article><article class="bc-dept bc-tone-1" data-bc-tilt>
@@ -1054,9 +1065,31 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 </div>
 </div>
 
+<section id="bf-hero" class="bf-hero" aria-labelledby="bf-title">
+ <div class="bf-intro"><div class="bf-k"><span>BARGCHEN / STUDIO</span> <b>ویترین تعاملی</b></div>
+ <h2 id="bf-title">جزئیات از<br><em>هر زاویه.</em></h2>
+ <p>هدفون، اسپیکر، چراغ و ماگ را بچرخان؛ از نزدیک ببین و بعد سراغ قفسه‌های فروشگاه برو.</p>
+ <div class="bf-cta"><a class="bf-button bf-hot" href="#products">دیدن فروشگاه</a><button type="button" class="bf-button" id="bf-add">افزودن هدفون به سبد</button></div>
+ <div class="bf-notice">مدل‌ها، رنگ‌ها و پرداخت‌ها نمایشی‌اند؛ عکس و قیمت هر کالا در کاتالوگ آمده است.</div></div>
+ <div class="bf-right">
+ <div class="bf-stage" id="bf-stage">
+ <img class="bf-fallback" id="bf-fallback" src="/bargchen-item-headphones.webp" alt="نمای هدفون استودیویی بارچین" width="512" height="400" loading="lazy" decoding="async">
+ <div class="bf-hud" aria-hidden="true"><span>OBJECT VIEWER</span><span id="bf-hud-name">AUDIO / HEADSET</span></div>
+ <div class="bf-canvas" id="bf-canvas" aria-hidden="true"></div>
+ <div class="bf-ground" aria-hidden="true"></div>
+ <div class="bf-stage-tip" id="bf-tip">محصول را با موس یا لمس بچرخان</div>
+ </div>
+ <div class="bf-panel" aria-label="تنظیمات مدل سه‌بعدی">
+ <div class="bf-row bf-models" role="group" aria-label="انتخاب محصول برای نمایش سه‌بعدی"><button type="button" data-bf-product="headphones" aria-pressed="true">هدفون</button><button type="button" data-bf-product="speaker" aria-pressed="false">اسپیکر</button><button type="button" data-bf-product="lamp" aria-pressed="false">چراغ</button><button type="button" data-bf-product="mug" aria-pressed="false">ماگ</button></div>
+ <div class="bf-row bf-options"><div class="bf-colors" role="group" aria-label="رنگ نمایشی"><button type="button" data-bf-color="green" style="--sw:#527665" aria-label="سبز یشمی" title="سبز یشمی" aria-pressed="true"></button><button type="button" data-bf-color="orange" style="--sw:#de6835" aria-label="نارنجی مسی" title="نارنجی مسی" aria-pressed="false"></button><button type="button" data-bf-color="white" style="--sw:#d9d3ba" aria-label="کرم صدفی" title="کرم صدفی" aria-pressed="false"></button></div>
+ <button type="button" id="bf-finish" aria-pressed="false">پرداخت: مات</button><button type="button" id="bf-explode" aria-pressed="false">باز کردن قطعات</button><button type="button" id="bf-rotate">چرخش ۴۵°</button></div>
+ </div></div>
+</section>
+
 <section class="bc-section" id="bc-collections" aria-label="مجموعه‌های بارچین"><header class="bc-heading"><div><span class="bc-label" dir="ltr">EDITED COLLECTIONS</span><h2>بر اساس کاربرد انتخاب کن</h2><p>محصولات موجود را به شکل مجموعه‌های کوچک کنار هم گذاشتیم.</p></div></header><div class="bc-collection-grid"><article class="bc-tile" data-bc-tilt><img src="/bargchen-item-lamp.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span class="bc-label">۲ انتخاب</span><h3>گوشهٔ کار</h3><p>برای نور و نظم روی میز</p><button type="button" data-bc-collection="desk">دیدن مجموعه ←</button></div></article><article class="bc-tile" data-bc-tilt><img src="/bargchen-item-speaker.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span class="bc-label">۲ انتخاب</span><h3>موسیقی، با تو</h3><p>برای شنیدن در خانه یا بیرون</p><button type="button" data-bc-collection="sound">دیدن مجموعه ←</button></div></article><article class="bc-tile" data-bc-tilt><img src="/bargchen-item-bag.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span class="bc-label">۳ انتخاب</span><h3>همراه هر روز</h3><p>برای کیف، عینک و اکسسوری</p><button type="button" data-bc-collection="style">دیدن مجموعه ←</button></div></article><article class="bc-tile" data-bc-tilt><img src="/bargchen-item-bangle.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span class="bc-label">۳ انتخاب</span><h3>هدیه‌های کوچک</h3><p>از ماگ سرامیکی تا چراغ رومیزی</p><button type="button" data-bc-collection="gifts">دیدن مجموعه ←</button></div></article></div></section>
 <section class="bc-section" id="bc-journal" aria-label="خواندنی‌های مجله"><header class="bc-heading"><div><span class="bc-label" dir="ltr">BARGCHEN JOURNAL</span><h2>پیش از خرید بخوان</h2></div></header><div class="bc-journal-grid"><a href="/mag-desk-budget" class="bc-story"><img src="/bargchen-item-lamp.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span>خانه و کار</span><strong>چیدمان میز با بودجهٔ محدود</strong></div><b aria-hidden="true">↖</b></a><a href="/mag-desk-light" class="bc-story"><img src="/bargchen-item-clock.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span>راهنمای خرید</span><strong>چراغ مطالعه یا چراغ دکور؟</strong></div><b aria-hidden="true">↖</b></a><a href="/mag-headphones" class="bc-story"><img src="/bargchen-item-headphones.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span>صدا و تکنولوژی</span><strong>انتخاب هدفون اقتصادی</strong></div><b aria-hidden="true">↖</b></a></div><a class="bc-link" href="/magazine">همهٔ مطالب مجله ←</a></section>
 <section class="bc-section bc-service" id="bc-service" aria-label="راهنمای مشتری"><header class="bc-heading"><div><span class="bc-label" dir="ltr">CUSTOMER CARE</span><h2>برای خرید و بعد از آن</h2></div></header><div class="bc-service-grid"><a href="#page-howto"><b>۰۱</b><strong>راهنمای خرید</strong><small>از انتخاب کالا تا ثبت درخواست</small></a><a href="#page-track"><b>۰۲</b><strong>پیگیری سفارش</strong><small>با کد سفارش</small></a><a href="#page-returns"><b>۰۳</b><strong>شرایط مرجوعی</strong><small>پیش از خرید بخوانید</small></a><a href="#page-contact"><b>۰۴</b><strong>تماس با بارچین</strong><small>برای پرسش دربارهٔ کالا و سفارش</small></a></div></section>
+</div>
 </main>
 
 <footer class="footer compact-footer" id="about">
