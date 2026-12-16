@@ -2,16 +2,15 @@ const carousel=document.querySelector('#bc-carousel');
 if(carousel){
  const slides=[...carousel.querySelectorAll('.bc-slide')];
  const dots=[...carousel.querySelectorAll('[data-bc-dot]')];
- const status=carousel.querySelector('.bc-carousel-count');
+ const status=carousel.querySelector('.bc-carousel-status');
  const nav=carousel.querySelector('.bc-carousel-nav');
  const viewport=carousel.querySelector('.bc-carousel-viewport');
  let current=0,touch=null;
- const fa=new Intl.NumberFormat('fa-IR');
  function show(index){
   current=(index+slides.length)%slides.length;
   slides.forEach((s,i)=>s.hidden=i!==current);
   dots.forEach((d,i)=>i===current?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current'));
-  status.textContent=fa.format(current+1)+' از '+fa.format(slides.length);
+  status.textContent=slides[current].getAttribute('aria-label')||'';
  }
  if(slides.length>1&&dots.length===slides.length){
   nav.hidden=false;
