@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>مجلهٔ بارچین</title>
+    <link>https://bargchen.ir/magazine</link>
+    <description>راهنمای خرید و گزارش قیمت</description>
+    <language>fa</language>
+    <item>
+      <title>با ۱٫۵ میلیون تومان برای میز کار چه می‌شود خرید؟</title>
+      <link>https://bargchen.ir/mag-desk-budget</link>
+      <guid>https://bargchen.ir/mag-desk-budget</guid>
+      <description>دو ترکیب با قیمت‌های ثبت‌شدهٔ بارچین؛ یکی برای نظم میز و دیگری با هزینهٔ کمتر.</description>
+      <pubDate>Wed, 16 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>قبل از خرید هدفون بی‌سیم، این ۴ سؤال را بپرسید</title>
+      <link>https://bargchen.ir/mag-headphones</link>
+      <guid>https://bargchen.ir/mag-headphones</guid>
+      <description>مکالمه، راحتی، باتری و حذف نویز؛ چطور پشت برچسب‌های روی جعبه را بخوانیم؟</description>
+      <pubDate>Wed, 16 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>چراغ مطالعه یا چراغ دکور؟ فرقشان روی میز معلوم می‌شود</title>
+      <link>https://bargchen.ir/mag-desk-light</link>
+      <guid>https://bargchen.ir/mag-desk-light</guid>
+      <description>روشنایی، محل تابش و رنگ نور را جداگانه بررسی کنید؛ ظاهر چراغ فقط یکی از معیارهاست.</description>
+      <pubDate>Wed, 16 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ارزان‌ترین قیمت همیشه ارزان‌ترین خرید نیست</title>
+      <link>https://bargchen.ir/mag-compare-prices</link>
+      <guid>https://bargchen.ir/mag-compare-prices</guid>
+      <description>یک روش سه‌مرحله‌ای برای مقایسهٔ قیمت نهایی و تشخیص پیشنهادهای به‌ظاهر ارزان.</description>
+      <pubDate>Wed, 16 Dec 2026 03:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
