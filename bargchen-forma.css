@@ -1,0 +1,24 @@
+#bf-hero{--bf-bg:#181a16;--bf-txt:#f6f0df;--bf-accent:#ff7743;--bf-line:#ffffff24;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:510px;gap:clamp(18px,4vw,55px);align-items:center;margin:16px auto 28px;border:1px solid #bcae8c40;border-radius:22px;padding:clamp(21px,4vw,54px);color:var(--bf-txt);background:linear-gradient(142deg,#252923,#151713 64%);box-shadow:0 20px 50px #090b09a0;text-align:start;overflow:hidden}
+#bf-hero :is(button,a):focus-visible{outline:2px solid #ffab83;outline-offset:3px}
+#bf-hero .bf-k{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:#e4d6bb;font-weight:650}
+#bf-hero .bf-k b{border:1px solid #a68e6a66;border-radius:999px;padding:3px 8px}#bf-hero .bf-k span,#bf-hero .bf-hud{font:650 11px/1.3 Arial,sans-serif;letter-spacing:.13em;direction:ltr}
+#bf-hero #bf-title{color:#f8f3e7;margin:.2em 0 .30em;font:900 clamp(2.65rem,6.1vw,6.3rem)/1.07 "Bargchen Estedad",Tahoma,sans-serif;letter-spacing:-.08em}
+#bf-hero #bf-title em{font-style:normal;color:var(--bf-accent)}#bf-hero p{color:#d8dacd;font-size:clamp(.95rem,1.4vw,1.14rem);line-height:1.9;max-width:28rem;margin:0}
+#bf-hero .bf-cta{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+#bf-hero :is(.bf-button,.bf-panel button){display:inline-flex;justify-content:center;align-items:center;border:1px solid #ffffff3b;background:#242821;color:#f8efde;border-radius:9px;min-height:44px;padding:.52rem .7rem;font:700 .88rem/1.4 "Bargchen Estedad",Tahoma,sans-serif;text-decoration:none;box-shadow:none;white-space:nowrap;transform:none}
+#bf-hero .bf-hot{background:var(--bf-accent);color:#1f2017;border-color:var(--bf-accent)}#bf-hero .bf-notice{margin-top:14px;color:#b9c1b2;font-size:.81rem}
+#bf-hero .bf-right{min-width:0}#bf-hero .bf-stage{aspect-ratio:1.37;border-radius:17px;border:1px solid var(--bf-line);background:radial-gradient(ellipse at 56% 49%,#798676 0,#47574a 36%,#2d382e 66%,#202720 100%);position:relative;overflow:hidden;isolation:isolate}
+#bf-hero .bf-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#adbb9a38 50%,transparent 50.2%),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 42px);pointer-events:none}
+#bf-hero .bf-fallback{position:absolute;width:60%;height:66%;left:20%;top:16%;object-fit:contain;display:block;border-radius:14px}#bf-hero .bf-stage.bf-ready .bf-fallback{display:none}
+#bf-hero .bf-canvas,#bf-hero .bf-canvas canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}#bf-hero .bf-ready .bf-canvas{cursor:grab}#bf-hero .bf-ready .bf-canvas:active{cursor:grabbing}
+#bf-hero .bf-hud{position:absolute;inset:13px 15px auto;display:flex;justify-content:space-between;color:#f8ead2;pointer-events:none;z-index:2;font-size:10px}
+#bf-hero .bf-stage-tip{position:absolute;bottom:11px;inset-inline:11px;pointer-events:none;text-align:center;color:#fff4db;font-size:.79rem;z-index:2}
+#bf-hero .bf-panel{border:1px solid var(--bf-line);border-radius:12px;padding:8px 9px;margin-top:8px;background:#1f231d}
+#bf-hero .bf-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#bf-hero .bf-options{margin-top:7px}#bf-hero .bf-panel button{min-height:38px;font-size:.78rem;padding:.38rem .63rem}#bf-hero .bf-panel button[aria-pressed=true]:not([data-bf-color]){color:#ffcca5;border-color:#fca27791;background:#3a3326}
+#bf-hero .bf-colors{display:flex;gap:6px;align-items:center}#bf-hero .bf-colors button{min-height:29px;width:29px;padding:0;border-radius:50%;background:var(--sw);border:1px solid #c8c7af}#bf-hero .bf-colors button[aria-pressed=true]{outline:2px solid var(--bf-accent);outline-offset:2px}#bf-hero button:disabled{opacity:.55;cursor:not-allowed}
+.bf-production-home .avenue-world{opacity:.36}
+@media(max-width:850px){#bf-hero{min-height:0}}
+@media(max-width:650px){#bf-hero{grid-template-columns:1fr;padding:19px;margin-top:10px;gap:20px}#bf-hero #bf-title{font-size:clamp(2.75rem,13vw,4.7rem);margin:.23em 0}#bf-hero .bf-stage{aspect-ratio:1.27}#bf-hero .bf-cta{margin-top:13px}#bf-hero .bf-notice{font-size:.76rem}#bf-hero .bf-panel button{min-height:42px}}
+@media(prefers-reduced-motion:reduce){#bf-hero *,#bf-hero *::before{scroll-behavior:auto!important;transition:none!important}}
+
+#bf-hero .bf-cta .bf-hot{background:#ff7743!important;color:#221c13!important;border-color:#ff7743!important}

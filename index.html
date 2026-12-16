@@ -940,8 +940,9 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 @media(max-width:700px){.top .searchbox .scat{display:none!important}.top .header .search input{padding:0!important}}
 @media(max-width:350px){.top .header a.brand-logo{flex:0 0 118px!important;min-width:0!important}.top .header .brand-logo img{width:118px!important;max-width:118px!important}.top .head-actions{gap:4px}.avenue-theme .head-actions .cart-head-btn{padding-inline:7px;gap:4px}}
 </style>
+<link rel="stylesheet" href="/bargchen-forma.css?v=1"><script type="module" src="/bargchen-forma.js?v=1"></script>
 </head>
-<body>
+<body class="bf-production-home">
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
 
 
@@ -967,6 +968,27 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 
 <div class="progress3d" id="p3d" aria-hidden="true"></div>
 <main class="wrap" id="home">
+<section id="bf-hero" class="bf-hero" aria-labelledby="bf-title">
+ <div class="bf-intro"><div class="bf-k"><span>BARGCHEN / STUDIO</span> <b>ویترین تعاملی</b></div>
+ <h2 id="bf-title">جزئیات از<br><em>هر زاویه.</em></h2>
+ <p>هدفون و اسپیکر بارچین را از هر طرف ببین، رنگ و پرداخت را امتحان کن، و مستقیم برو سراغ محصولات.</p>
+ <div class="bf-cta"><a class="bf-button bf-hot" href="#products">دیدن فروشگاه</a><button type="button" class="bf-button" id="bf-add">افزودن هدفون به سبد</button></div>
+ <div class="bf-notice">رنگ‌ها و پرداخت‌های این نما فقط برای مقایسهٔ بصری هستند.</div></div>
+ <div class="bf-right">
+ <div class="bf-stage" id="bf-stage">
+ <img class="bf-fallback" id="bf-fallback" src="/bargchen-item-headphones.webp" alt="نمای هدفون استودیویی بارچین" width="512" height="400" fetchpriority="high">
+ <div class="bf-hud" aria-hidden="true"><span>OBJECT VIEWER</span><span id="bf-hud-name">AUDIO / HEADSET</span></div>
+ <div class="bf-canvas" id="bf-canvas" aria-hidden="true"></div>
+ <div class="bf-ground" aria-hidden="true"></div>
+ <div class="bf-stage-tip" id="bf-tip">محصول را با موس یا لمس بچرخان</div>
+ </div>
+ <div class="bf-panel" aria-label="تنظیمات مدل سه‌بعدی">
+ <div class="bf-row bf-models" role="group" aria-label="انتخاب محصول برای نمایش سه‌بعدی"><button type="button" data-bf-product="headphones" aria-pressed="true">هدفون</button><button type="button" data-bf-product="speaker" aria-pressed="false">اسپیکر</button></div>
+ <div class="bf-row bf-options"><div class="bf-colors" role="group" aria-label="رنگ نمایشی"><button type="button" data-bf-color="green" style="--sw:#527665" aria-label="سبز یشمی" title="سبز یشمی" aria-pressed="true"></button><button type="button" data-bf-color="orange" style="--sw:#de6835" aria-label="نارنجی مسی" title="نارنجی مسی" aria-pressed="false"></button><button type="button" data-bf-color="white" style="--sw:#d9d3ba" aria-label="کرم صدفی" title="کرم صدفی" aria-pressed="false"></button></div>
+ <button type="button" id="bf-finish" aria-pressed="false">پرداخت: مات</button><button type="button" id="bf-explode" aria-pressed="false">باز کردن قطعات</button><button type="button" id="bf-rotate">چرخش ۴۵°</button></div>
+ </div></div>
+</section>
+
 <div id="barg-browse" data-browse="products" aria-label="فهرست خرید بارچین">
  <div class="avenue-quarter avenue-collections">
 <section class="section category-hub" id="categories">
