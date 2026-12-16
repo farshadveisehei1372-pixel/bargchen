@@ -141,3 +141,22 @@ body.bf-production-home .cart-panel{background:#fcfaf5!important}
 }
 
 html.avenue-theme body.bf-production-home::before{background:none!important}
+
+/* Satin silver-blue surround for the main interactive showcase. */
+.bf-production-home #bf-hero{
+ --bc-frame-edge:#6d93ad;
+ border:3px solid var(--bc-frame-edge);
+ background:
+  radial-gradient(ellipse at 76% 10%,#ffffff 3%,transparent 50%) padding-box,
+  linear-gradient(142deg,#f8fdff,#e2f4ff 63%,#c6e4f8) padding-box,
+  linear-gradient(138deg,#fbfdff 2%,#9fb7cb 29%,#dfeaf2 48%,#688eab 84%,#9cb6ca 100%) border-box;
+ border-color:transparent;
+ box-shadow:0 0 0 1px #6d93ad,0 14px 40px #235d8233,inset 0 1px 0 #fff;
+}
+.bf-production-home #bf-hero .bf-stage{
+ border-color:#81a5bf;
+ box-shadow:0 0 0 2px #e6eff6,inset 0 0 29px #385a7a22,0 12px 24px #28568020;
+}
+@media (forced-colors:active){
+ .bf-production-home #bf-hero{border-color:CanvasText}
+}
