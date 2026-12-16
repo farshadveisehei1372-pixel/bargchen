@@ -160,3 +160,31 @@ html.avenue-theme body.bf-production-home::before{background:none!important}
 @media (forced-colors:active){
  .bf-production-home #bf-hero{border-color:CanvasText}
 }
+
+/* Original BARGCHEN wordmark, with a shallow enamel-and-metal treatment. */
+.bf-production-home .top .brand-logo{
+ position:relative;isolation:isolate;border-radius:11px;
+ border:1px solid #354c58;
+ background:
+  linear-gradient(152deg,#50717c4d 0%,transparent 42%),
+  linear-gradient(180deg,#263f49 0%,#152e37 50%,#11252d 100%);
+ box-shadow:
+  inset 0 1px 0 #d9eaf27a,
+  inset 0 -2px 0 #081820bd,
+  0 2px 0 #507182,
+  0 5px 8px #183a4f38;
+}
+.bf-production-home .top .brand-logo img{
+ position:relative;
+ filter:drop-shadow(0 1px 0 #10232c) drop-shadow(0 2px 0 #0b1c22) drop-shadow(0 2px 2px #030e1585);
+}
+.bf-production-home .top .brand-logo:hover{
+ box-shadow:inset 0 1px 0 #eefaff9e,inset 0 -2px 0 #081820bd,0 2px 0 #507182,0 5px 9px #183a4f49;
+}
+.bf-production-home .top .brand-logo:focus-visible{
+ outline:2px solid #236a96;outline-offset:3px;
+}
+@media (forced-colors:active){
+ .bf-production-home .top .brand-logo{border-color:CanvasText;box-shadow:none;background:Canvas}
+ .bf-production-home .top .brand-logo img{filter:none;forced-color-adjust:none;background:#142b34}
+}
