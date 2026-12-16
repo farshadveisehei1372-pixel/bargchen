@@ -4,7 +4,7 @@ function boot(root){
  const q=s=>root.querySelector(s), qa=s=>[...root.querySelectorAll(s)];
  const stage=q('#bf-stage'), canvasHost=q('#bf-canvas'), fallback=q('#bf-fallback'), tip=q('#bf-tip');
  const controls=[...qa('[data-bf-color]'),q('#bf-finish'),q('#bf-explode'),q('#bf-rotate')];
- const catalog={headphones:{id:1,title:'هدفون',label:'نمای هدفون استودیویی بارچین',code:'AUDIO / HEADSET'},speaker:{id:7,title:'اسپیکر',label:'نمای اسپیکر بلوتوثی بارچین',code:'AUDIO / SPEAKER'}};
+ const catalog={headphones:{id:1,title:'هدفون',label:'نمای هدفون استودیویی بارچین',code:'AUDIO / HEADSET'},speaker:{id:7,title:'اسپیکر',label:'نمای اسپیکر بلوتوثی بارچین',code:'AUDIO / SPEAKER'},lamp:{id:3,title:'چراغ',label:'نمای چراغ رومیزی بارچین',code:'LIVING / DESK LAMP'},mug:{id:4,title:'ماگ',label:'نمای ماگ سرامیکی بارچین',code:'EVERYDAY / CERAMIC MUG'}};
  const colorway={green:0x527765,orange:0xe66a38,white:0xd9d3ba};
  let key='headphones', shade='green', metal=false, split=false, initialized=false;
  let visual=null; controls.forEach(b=>b.disabled=true);
@@ -84,6 +84,30 @@ function boot(root){
    const fascia=new T.Group();fascia.add(tor(.47,.018,outer,v(0,-.35,0)),tor(.25,.017,outer,v(0,.53,0)));
    part(fascia,0,0,.42,v(.70,.06,.36));
   }
+  const upright=(r1,r2,h,m,p)=>mesh(new T.CylinderGeometry(r1,r2,h,32),m,p);
+  const turned=(profile,m)=>mesh(new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),40),m);
+  function lamp(){
+   const base=new T.Group();
+   base.add(upright(.53,.58,.13,outer,v(0,-1.16,0)),upright(.53,.53,.045,ring,v(0,-1.08,0)));
+   base.add(upright(.07,.08,1.36,ring,v(0,-.38,0)),upright(.12,.15,.13,outer,v(0,-1.01,0)));
+   part(base,0,0,0,v(0,-.37,0));
+   const shade=new T.Group();
+   shade.add(turned([[.38,1.17],[.4,1.16],[.53,.91],[.78,.41],[.76,.36],[.74,.405],[.49,.89],[.36,1.14]],outer));
+   shade.add(upright(.38,.39,.04,ring,v(0,1.17,0)));
+   part(shade,0,0,0,v(-.40,.23,.18));
+   const light=new T.Group();
+   light.add(upright(.10,.10,.20,dark,v(0,.37,0)),mesh(new T.SphereGeometry(.214,20,14),accent,v(0,.22,0)));
+   part(light,0,0,0,v(.57,-.13,.14));
+  }
+  function mug(){
+   const vessel=new T.Group();
+   vessel.add(turned([[0,-.76],[.55,-.76],[.61,-.72],[.64,-.64],[.72,.59],[.714,.69],[.68,.73],[.635,.70],[.629,.60],[.565,-.53],[.53,-.61],[0,-.61]],outer));
+   part(vessel,-.16,0,0,v(-.26,0,0));
+   const handle=new T.Group();
+   const curve=new T.CatmullRomCurve3([v(.51,.45,0),v(.88,.52,0),v(1.09,.24,0),v(1.01,-.21,0),v(.76,-.38,0),v(.46,-.38,0)]);
+   handle.add(mesh(new T.TubeGeometry(curve,24,.10,10,false),outer));
+   part(handle,0,0,0,v(.52,.17,.13));
+  }
   function frame(){if(!raf)raf=requestAnimationFrame(draw)}
   function draw(now){
    raf=0;const dt=Math.min(.05,(now-(prev||now))/1000);prev=now;
@@ -99,7 +123,7 @@ function boot(root){
   canvasHost.addEventListener('pointermove',e=>{if(!pt||pt.id!==e.pointerId)return;yaw+=(e.clientX-pt.x)*.011;pitch=Math.max(-.71,Math.min(.72,pitch+(e.clientY-pt.y)*.007));pt.x=e.clientX;pt.y=e.clientY;frame()});
   for(const name of ['pointerup','pointercancel','lostpointercapture'])canvasHost.addEventListener(name,()=>pt=null);
   canvasHost.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();yaw+=e.key==='ArrowRight'?.25:-.25;frame()});
-  return {frame,rotate(){yaw+=Math.PI/4;frame()},style(){outer.color.setHex(colorway[shade]);outer.roughness=metal?.24:.72;outer.metalness=metal?.57:.18;frame()},select(k){object.traverse(e=>e.geometry?.dispose());object.clear();pieces=[];flow=0;yaw=-.4;pitch=.12;if(k==='speaker')speaker();else headset();frame()}};
+  return {frame,rotate(){yaw+=Math.PI/4;frame()},style(){outer.color.setHex(colorway[shade]);outer.roughness=metal?.24:.72;outer.metalness=metal?.57:.18;frame()},select(k){object.traverse(e=>e.geometry?.dispose());object.clear();pieces=[];flow=0;yaw=-.4;pitch=.12;({speaker,headphones:headset,lamp,mug}[k]||headset)();frame()}};
  }
 }
 

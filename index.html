@@ -940,12 +940,13 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 @media(max-width:700px){.top .searchbox .scat{display:none!important}.top .header .search input{padding:0!important}}
 @media(max-width:350px){.top .header a.brand-logo{flex:0 0 118px!important;min-width:0!important}.top .header .brand-logo img{width:118px!important;max-width:118px!important}.top .head-actions{gap:4px}.avenue-theme .head-actions .cart-head-btn{padding-inline:7px;gap:4px}}
 </style>
-<link rel="stylesheet" href="/bargchen-forma.css?v=1"><script type="module" src="/bargchen-forma.js?v=1"></script>
+<link rel="stylesheet" href="/bargchen-forma.css?v=1"><link rel="stylesheet" href="/bargchen-depth.css?v=1"><script type="module" src="/bargchen-forma.js?v=2"></script><script type="module" src="/bargchen-depth.js?v=1"></script>
 </head>
 <body class="bf-production-home">
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
 
 
+<div id="bc-halo" aria-hidden="true"></div>
 <div class="avenue-world" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/bargchen-avenue-mobile.webp?v=1"><img src="/bargchen-avenue-walk.webp?v=1" width="1440" height="960" alt="" decoding="async" fetchpriority="low"></picture></div>
 <canvas id="fg3d" aria-hidden="true"></canvas>
 
@@ -963,7 +964,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
   <button class="icon-btn cart-head-btn" aria-label="سبد خرید" onclick="showCart()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10.7l2-7H7"/><circle cx="10" cy="19" r="1.2"/><circle cx="18" cy="19" r="1.2"/></svg><span class="cart-caption">سبد خرید</span><span class="count" id="count">۰</span></button>
  </div>
 </header></div></div>
-<div class="wrap avenue-nav-wrap"><nav class="shop-nav" aria-label="منوی فروشگاه"><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" hidden onclick="toggleMega()">دسته‌بندی‌ها</button><a href="#products">محصولات</a><a href="/magazine">مجلهٔ بارچین</a><a href="#page-track">پیگیری سفارش</a><a href="#page-howto">راهنمای خرید</a><a href="#page-contact">تماس با ما</a></nav></div>
+<div class="wrap avenue-nav-wrap"><nav class="shop-nav" aria-label="منوی فروشگاه"><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" hidden onclick="toggleMega()">دسته‌بندی‌ها</button><a href="#bc-departments">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#bc-collections">مجموعه‌ها</a><a href="/magazine">مجلهٔ بارچین</a><a href="#page-track">پیگیری سفارش</a><a href="#page-howto">راهنمای خرید</a><a href="#page-contact">تماس با ما</a></nav></div>
 
 
 <div class="progress3d" id="p3d" aria-hidden="true"></div>
@@ -971,9 +972,9 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 <section id="bf-hero" class="bf-hero" aria-labelledby="bf-title">
  <div class="bf-intro"><div class="bf-k"><span>BARGCHEN / STUDIO</span> <b>ویترین تعاملی</b></div>
  <h2 id="bf-title">جزئیات از<br><em>هر زاویه.</em></h2>
- <p>هدفون و اسپیکر بارچین را از هر طرف ببین، رنگ و پرداخت را امتحان کن، و مستقیم برو سراغ محصولات.</p>
+ <p>هدفون، اسپیکر، چراغ و ماگ را بچرخان؛ از نزدیک ببین و بعد سراغ قفسه‌های فروشگاه برو.</p>
  <div class="bf-cta"><a class="bf-button bf-hot" href="#products">دیدن فروشگاه</a><button type="button" class="bf-button" id="bf-add">افزودن هدفون به سبد</button></div>
- <div class="bf-notice">رنگ‌ها و پرداخت‌های این نما فقط برای مقایسهٔ بصری هستند.</div></div>
+ <div class="bf-notice">مدل‌ها، رنگ‌ها و پرداخت‌ها نمایشی‌اند؛ عکس و قیمت هر کالا در کاتالوگ آمده است.</div></div>
  <div class="bf-right">
  <div class="bf-stage" id="bf-stage">
  <img class="bf-fallback" id="bf-fallback" src="/bargchen-item-headphones.webp" alt="نمای هدفون استودیویی بارچین" width="512" height="400" fetchpriority="high">
@@ -983,74 +984,23 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
  <div class="bf-stage-tip" id="bf-tip">محصول را با موس یا لمس بچرخان</div>
  </div>
  <div class="bf-panel" aria-label="تنظیمات مدل سه‌بعدی">
- <div class="bf-row bf-models" role="group" aria-label="انتخاب محصول برای نمایش سه‌بعدی"><button type="button" data-bf-product="headphones" aria-pressed="true">هدفون</button><button type="button" data-bf-product="speaker" aria-pressed="false">اسپیکر</button></div>
+ <div class="bf-row bf-models" role="group" aria-label="انتخاب محصول برای نمایش سه‌بعدی"><button type="button" data-bf-product="headphones" aria-pressed="true">هدفون</button><button type="button" data-bf-product="speaker" aria-pressed="false">اسپیکر</button><button type="button" data-bf-product="lamp" aria-pressed="false">چراغ</button><button type="button" data-bf-product="mug" aria-pressed="false">ماگ</button></div>
  <div class="bf-row bf-options"><div class="bf-colors" role="group" aria-label="رنگ نمایشی"><button type="button" data-bf-color="green" style="--sw:#527665" aria-label="سبز یشمی" title="سبز یشمی" aria-pressed="true"></button><button type="button" data-bf-color="orange" style="--sw:#de6835" aria-label="نارنجی مسی" title="نارنجی مسی" aria-pressed="false"></button><button type="button" data-bf-color="white" style="--sw:#d9d3ba" aria-label="کرم صدفی" title="کرم صدفی" aria-pressed="false"></button></div>
  <button type="button" id="bf-finish" aria-pressed="false">پرداخت: مات</button><button type="button" id="bf-explode" aria-pressed="false">باز کردن قطعات</button><button type="button" id="bf-rotate">چرخش ۴۵°</button></div>
  </div></div>
 </section>
 
+<section class="bc-section" id="bc-departments" aria-label="دسته‌بندی‌های فروشگاه"><header class="bc-heading"><div><span class="bc-label" dir="ltr">THE DEPARTMENTS</span><h2>از قفسه‌ها شروع کن</h2><p>چهار دسته، هشت مسیر برای رسیدن به کالای دلخواه.</p></div></header><div class="bc-dept-grid"><article class="bc-dept bc-tone-0" data-bc-tilt>
+    <div class="bc-dept-image"><img src="/bargchen-item-headphones.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><span class="bc-label" dir="ltr">01 / SOUND</span></div>
+    <div class="bc-dept-info"><h3><button type="button" data-bc-category="دیجیتال">صدا و دیجیتال <span aria-hidden="true">←</span></button></h3><p>صدای همراه، از میز تا سفر</p><div class="bc-subcats"><button type="button" data-bc-item="1">هدفون بی‌سیم <span aria-hidden="true">↖</span></button><button type="button" data-bc-item="7">اسپیکر بلوتوثی <span aria-hidden="true">↖</span></button></div></div></article><article class="bc-dept bc-tone-1" data-bc-tilt>
+    <div class="bc-dept-image"><img src="/bargchen-item-lamp.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><span class="bc-label" dir="ltr">02 / LIVING</span></div>
+    <div class="bc-dept-info"><h3><button type="button" data-bc-category="خانه">خانه و دکور <span aria-hidden="true">←</span></button></h3><p>نور و جزئیات میز و اتاق</p><div class="bc-subcats"><button type="button" data-bc-item="3">نورپردازی رومیزی <span aria-hidden="true">↖</span></button><button type="button" data-bc-item="5">ساعت و دکور <span aria-hidden="true">↖</span></button></div></div></article><article class="bc-dept bc-tone-2" data-bc-tilt>
+    <div class="bc-dept-image"><img src="/bargchen-item-glasses.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><span class="bc-label" dir="ltr">03 / STYLE</span></div>
+    <div class="bc-dept-info"><h3><button type="button" data-bc-category="مد و پوشاک">مد و استایل <span aria-hidden="true">←</span></button></h3><p>لوازم همراه برای استایل روزمره</p><div class="bc-subcats"><button type="button" data-bc-item="2">کیف دستی <span aria-hidden="true">↖</span></button><button type="button" data-bc-item="6">عینک آفتابی <span aria-hidden="true">↖</span></button></div></div></article><article class="bc-dept bc-tone-3" data-bc-tilt>
+    <div class="bc-dept-image"><img src="/bargchen-item-mug.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><span class="bc-label" dir="ltr">04 / EVERYDAY</span></div>
+    <div class="bc-dept-info"><h3><button type="button" data-bc-category="شخصی">سبک زندگی <span aria-hidden="true">←</span></button></h3><p>چیزهای کوچک برای هر روز</p><div class="bc-subcats"><button type="button" data-bc-item="4">ماگ و نوشیدنی <span aria-hidden="true">↖</span></button><button type="button" data-bc-item="8">اکسسوری روزمره <span aria-hidden="true">↖</span></button></div></div></article></div></section>
 <div id="barg-browse" data-browse="products" aria-label="فهرست خرید بارچین">
  <div class="avenue-quarter avenue-collections">
-<section class="section category-hub" id="categories">
- <div class="section-head"><div><span class="kicker">SHOP BY CATEGORY</span><h2>از کدام دسته خرید می‌کنید؟</h2><p>دسته‌بندی دلخواهتان را انتخاب کنید تا محصولات همان بخش را ببینید</p></div><button class="view-all" onclick="filter('همه',this)">همه محصولات ←</button></div>
- <div class="category-hub-grid">
-  <button class="category-chip" type="button" onclick="filter('دیجیتال',this)" aria-label="مشاهده محصولات موبایل">
-      <span class="category-chip-art" aria-hidden="true">📱</span><span class="category-chip-name">موبایل</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('دیجیتال',this)" aria-label="مشاهده محصولات کالای دیجیتال">
-      <span class="category-chip-art" aria-hidden="true">🎧</span><span class="category-chip-name">کالای دیجیتال</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('خانه',this)" aria-label="مشاهده محصولات خانه و آشپزخانه">
-      <span class="category-chip-art" aria-hidden="true">🍳</span><span class="category-chip-name">خانه و آشپزخانه</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('لوازم خانگی برقی',this)" aria-label="مشاهده محصولات لوازم خانگی برقی">
-      <span class="category-chip-art" aria-hidden="true">🔌</span><span class="category-chip-name">لوازم خانگی برقی</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('آرایشی و بهداشتی',this)" aria-label="مشاهده محصولات آرایشی و بهداشتی">
-      <span class="category-chip-art" aria-hidden="true">🧴</span><span class="category-chip-name">آرایشی و بهداشتی</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('مد و پوشاک',this)" aria-label="مشاهده محصولات مد و پوشاک">
-      <span class="category-chip-art" aria-hidden="true">🧥</span><span class="category-chip-name">مد و پوشاک</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('طلا و نقره',this)" aria-label="مشاهده محصولات طلا و نقره">
-      <span class="category-chip-art" aria-hidden="true">💍</span><span class="category-chip-name">طلا و نقره</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('خودرو و موتور',this)" aria-label="مشاهده محصولات خودرو و موتور">
-      <span class="category-chip-art" aria-hidden="true">🏍️</span><span class="category-chip-name">خودرو و موتور</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('ابزارآلات',this)" aria-label="مشاهده محصولات ابزارآلات">
-      <span class="category-chip-art" aria-hidden="true">🛠️</span><span class="category-chip-name">ابزارآلات</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('پزشکی و سلامت',this)" aria-label="مشاهده محصولات پزشکی و سلامت">
-      <span class="category-chip-art" aria-hidden="true">🩺</span><span class="category-chip-name">پزشکی و سلامت</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('شهر کتاب و هنر',this)" aria-label="مشاهده محصولات شهر کتاب و هنر">
-      <span class="category-chip-art" aria-hidden="true">📚</span><span class="category-chip-name">شهر کتاب و هنر</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('ورزش و سفر',this)" aria-label="مشاهده محصولات ورزش و سفر">
-      <span class="category-chip-art" aria-hidden="true">🎾</span><span class="category-chip-name">ورزش و سفر</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('کارت هدیه',this)" aria-label="مشاهده محصولات کارت هدیه">
-      <span class="category-chip-art" aria-hidden="true">🎁</span><span class="category-chip-name">کارت هدیه</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('سوپرمارکت',this)" aria-label="مشاهده محصولات سوپرمارکت">
-      <span class="category-chip-art" aria-hidden="true">🛒</span><span class="category-chip-name">سوپرمارکت</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('مادر و کودک',this)" aria-label="مشاهده محصولات مادر و کودک">
-      <span class="category-chip-art" aria-hidden="true">🍼</span><span class="category-chip-name">مادر و کودک</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('بومی و محلی',this)" aria-label="مشاهده محصولات بومی و محلی">
-      <span class="category-chip-art" aria-hidden="true">🧺</span><span class="category-chip-name">بومی و محلی</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('پت شاپ',this)" aria-label="مشاهده محصولات پت شاپ">
-      <span class="category-chip-art" aria-hidden="true">🐾</span><span class="category-chip-name">پت شاپ</span>
-    </button>
-  <button class="category-chip" type="button" onclick="filter('اسباب بازی',this)" aria-label="مشاهده محصولات اسباب بازی">
-      <span class="category-chip-art" aria-hidden="true">🧸</span><span class="category-chip-name">اسباب بازی</span>
-    </button>
- </div>
-</section>
-
 <section class="section" id="showroom">
  <div class="section-head"><div><span class="kicker">3D SHOWROOM</span><h2>اتاق نمایش سه‌بعدی</h2><p>محصول را بکشید و از هر زاویه‌ای ببینید</p></div></div>
  <div class="show-grid">
@@ -1081,7 +1031,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 </section>
 
 <section class="section" id="products">
- <header class="catalog-title"><div><h1>محصولات بارچین</h1><p class="shop-intro">خانه و دکور، کالای دیجیتال و اکسسوری روزمره</p></div><span class="shop-count" id="resultCount" role="status"></span></header>
+ <header class="catalog-title"><div><h1 tabindex="-1">محصولات بارچین</h1><p class="shop-intro" id="bc-catalog-intro">خانه و دکور، کالای دیجیتال و اکسسوری روزمره</p></div><span class="shop-count" id="resultCount" role="status"></span></header>
  <div class="shop-controls">
   <div class="filters" role="group" aria-label="دسته‌بندی محصولات">
    <button type="button" class="active" data-category="همه" aria-pressed="true" onclick="filter('همه',this)">همه</button>
@@ -1107,6 +1057,10 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 
 </div>
 </div>
+
+<section class="bc-section" id="bc-collections" aria-label="مجموعه‌های بارچین"><header class="bc-heading"><div><span class="bc-label" dir="ltr">EDITED COLLECTIONS</span><h2>بر اساس کاربرد انتخاب کن</h2><p>محصولات موجود را به شکل مجموعه‌های کوچک کنار هم گذاشتیم.</p></div></header><div class="bc-collection-grid"><article class="bc-tile" data-bc-tilt><img src="/bargchen-item-lamp.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span class="bc-label">۲ انتخاب</span><h3>گوشهٔ کار</h3><p>برای نور و نظم روی میز</p><button type="button" data-bc-collection="desk">دیدن مجموعه ←</button></div></article><article class="bc-tile" data-bc-tilt><img src="/bargchen-item-speaker.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span class="bc-label">۲ انتخاب</span><h3>موسیقی، با تو</h3><p>برای شنیدن در خانه یا بیرون</p><button type="button" data-bc-collection="sound">دیدن مجموعه ←</button></div></article><article class="bc-tile" data-bc-tilt><img src="/bargchen-item-bag.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span class="bc-label">۳ انتخاب</span><h3>همراه هر روز</h3><p>برای کیف، عینک و اکسسوری</p><button type="button" data-bc-collection="style">دیدن مجموعه ←</button></div></article><article class="bc-tile" data-bc-tilt><img src="/bargchen-item-bangle.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span class="bc-label">۳ انتخاب</span><h3>هدیه‌های کوچک</h3><p>از ماگ سرامیکی تا چراغ رومیزی</p><button type="button" data-bc-collection="gifts">دیدن مجموعه ←</button></div></article></div></section>
+<section class="bc-section" id="bc-journal" aria-label="خواندنی‌های مجله"><header class="bc-heading"><div><span class="bc-label" dir="ltr">BARGCHEN JOURNAL</span><h2>پیش از خرید بخوان</h2></div></header><div class="bc-journal-grid"><a href="/mag-desk-budget.html" class="bc-story"><img src="/bargchen-item-lamp.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span>خانه و کار</span><strong>چیدمان میز با بودجهٔ محدود</strong></div><b aria-hidden="true">↖</b></a><a href="/mag-desk-light.html" class="bc-story"><img src="/bargchen-item-clock.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span>راهنمای خرید</span><strong>چراغ مطالعه یا چراغ دکور؟</strong></div><b aria-hidden="true">↖</b></a><a href="/mag-headphones.html" class="bc-story"><img src="/bargchen-item-headphones.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><div><span>صدا و تکنولوژی</span><strong>انتخاب هدفون اقتصادی</strong></div><b aria-hidden="true">↖</b></a></div><a class="bc-link" href="/magazine">همهٔ مطالب مجله ←</a></section>
+<section class="bc-section bc-service" id="bc-service" aria-label="راهنمای مشتری"><header class="bc-heading"><div><span class="bc-label" dir="ltr">CUSTOMER CARE</span><h2>برای خرید و بعد از آن</h2></div></header><div class="bc-service-grid"><a href="#page-howto"><b>۰۱</b><strong>راهنمای خرید</strong><small>از انتخاب کالا تا ثبت درخواست</small></a><a href="#page-track"><b>۰۲</b><strong>پیگیری سفارش</strong><small>با کد سفارش</small></a><a href="#page-returns"><b>۰۳</b><strong>شرایط مرجوعی</strong><small>پیش از خرید بخوانید</small></a><a href="#page-contact"><b>۰۴</b><strong>تماس با بارچین</strong><small>برای پرسش دربارهٔ کالا و سفارش</small></a></div></section>
 </main>
 
 <footer class="footer compact-footer" id="about">
@@ -1170,6 +1124,7 @@ const products=[
  {id:7,n:'اسپیکر بلوتوثی',c:'دیجیتال',m:'speaker',p:980000,old:0,d:'موسیقی همراه لحظه‌های تو',tag:'کاربردی'},
  {id:8,n:'اکسسوری روزمره',c:'شخصی',m:'bangle',p:390000,old:0,d:'جزئیات کوچک با تأثیر بزرگ',tag:'خاص'}
 ];
+let bcSelection=null;
 let cart=[],active='همه',showId=1,sortBy='def',onlyOff=false,fav=[],cmp=[],recent=[];
 const toman=n=>n.toLocaleString('fa-IR')+' تومان';
 const fnum=n=>n.toLocaleString('fa-IR');
@@ -1195,12 +1150,12 @@ const shopAliases={headphones:'هدست هدفون هندزفری بی سیم he
 function normShop(t){return String(t).toLowerCase().normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ً-ٰٟ]/g,'').replace(/[\s\u200c\u200d_-]+/g,' ').trim()}
 function shopMatches(x,q){
  const text=normShop(x.n+' '+x.c+' '+x.d+' '+(shopAliases[x.m]||''));
- return normShop(q).split(' ').filter(Boolean).every(w=>text.includes(w)||text.replaceAll(' ','').includes(w));
+ return normShop(q).split(' ').filter(Boolean).every(w=>text.includes(w));
 }
-function syncCategory(){document.querySelectorAll('#products .filters button').forEach(b=>{const on=b.dataset.category===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))})}
+function syncCategory(){document.querySelectorAll('#products .filters button').forEach(b=>{const on=!bcSelection&&b.dataset.category===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))})}
 function visibleList(){
  const q=document.getElementById('search').value.trim().toLowerCase();
- let l=products.filter(x=>(active==='همه'||x.c===active)&&(!q||shopMatches(x,q))&&x.p<=maxP&&(!onlyOff||x.old));
+ let l=products.filter(x=>(!bcSelection||bcSelection.ids.includes(x.id))&&(active==='همه'||x.c===active)&&(!q||shopMatches(x,q))&&x.p<=maxP&&(!onlyOff||x.old));
  if(sortBy==='new')l=l.slice().sort((a,b)=>b.id-a.id);
  else if(sortBy==='low')l=l.slice().sort((a,b)=>a.p-b.p);
  else if(sortBy==='high')l=l.slice().sort((a,b)=>b.p-a.p);
@@ -1209,7 +1164,8 @@ function visibleList(){
 function render(){
  const list=visibleList();
  syncCategory();
- document.getElementById('shop-clear').hidden=!(active!=='همه'||onlyOff||sortBy!=='def'||maxP!==PMAX||document.getElementById('search').value.trim());
+ document.getElementById('bc-catalog-intro').textContent=bcSelection?'در حال مشاهده: '+bcSelection.label:'خانه و دکور، کالای دیجیتال و اکسسوری روزمره';
+ document.getElementById('shop-clear').hidden=!(bcSelection||active!=='همه'||onlyOff||sortBy!=='def'||maxP!==PMAX||document.getElementById('search').value.trim());
  document.getElementById('resultCount').textContent=fnum(list.length)+' محصول';
  document.getElementById('grid').innerHTML=list.map(x=>{
   const f=fav.includes(x.id);
@@ -1230,7 +1186,9 @@ function render(){
  if(window.__scan)window.__scan();
  renderOffers();
 }
+function browseShopSelection(label,ids){resetFilters();bcSelection={label,ids};render();goBrowse('products');document.querySelector('.catalog-title h1').focus({preventScroll:true});}
 function filter(c,b){
+ bcSelection=null;
  active=c;{const sc=document.getElementById('searchCat');if(sc)sc.value=[...sc.options].some(o=>o.value===c)?c:'همه'}
  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
  if(b)b.classList.add('active');else{const m=[...document.querySelectorAll('.filters button')].find(x=>x.textContent.includes(c));if(m)m.classList.add('active')}
@@ -1244,6 +1202,7 @@ function syncControls(){
  document.getElementById('onlyOff').checked=onlyOff;
 }
 function resetFilters(){
+ bcSelection=null;
  active='همه';{const sc=document.getElementById('searchCat');if(sc)sc.value='همه'}sortBy='def';maxP=PMAX;onlyOff=false;document.getElementById('search').value='';
  document.querySelectorAll('.filters button').forEach((x,i)=>x.classList.toggle('active',i===0));
  document.getElementById('suggest').hidden=true;syncControls();render();
@@ -1388,10 +1347,10 @@ function initControls(){
  r.addEventListener('input',()=>{maxP=+r.value;syncControls();render()});
  document.getElementById('onlyOff').addEventListener('change',e=>{onlyOff=e.target.checked;render()});
  const sc=document.getElementById('searchCat');sc.innerHTML='<option value="همه">همه</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
- sc.addEventListener('change',()=>{active=sc.value;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',active==='همه'?x===document.querySelector('.filters button'):x.textContent.includes(active)));render();goBrowse('products')});
+ sc.addEventListener('change',()=>{bcSelection=null;active=sc.value;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',active==='همه'?x===document.querySelector('.filters button'):x.textContent.includes(active)));render();goBrowse('products')});
  const search=document.getElementById('search'),box=document.getElementById('suggest');
  search.addEventListener('input',()=>{
-  render();
+  bcSelection=null;render();
   const q=search.value.trim().toLowerCase();
   if(!q){box.hidden=true;return}
   const m=visibleList().slice(0,5);
@@ -1494,10 +1453,11 @@ const PAGES={
  forgot:{t:'فراموشی رمز عبور',h:()=>`<div class="pv-card"><p>بازیابی رمز نیازمند ارسال کد به موبایل یا ایمیل شماست و این کار به سرویس پیامک یا ایمیل فروشگاه وابسته است که هنوز وصل نشده.</p><p>تا آن موقع: اگر حساب را فقط روی همین دستگاه ساخته‌اید و رمز را فراموش کرده‌اید، می‌توانید با «ثبت‌نام» دوباره با شماره‌ای دیگر حساب بسازید. یا از <a href="#page-contact">راه‌های تماس</a> کمک بگیرید.</p><p><a href="#page-login">← بازگشت به ورود</a></p></div>`},
  account:{t:'حساب کاربری',h:()=>renderAccount()}
 };
-const browseSections=new Set(['categories','showroom','offers','products','recent']);
+const browseSections=new Set(['showroom','offers','products','recent']);
 let browseKey='',lastBaseHash='#home';
 function applyBrowse(h,scroll=false){
  const key=h.replace(/^#/,'');
+ if(key==='categories'){document.getElementById('bc-departments').scrollIntoView();return}
  if(key.startsWith('page-'))return;
  const section=document.getElementById('barg-browse');
  const next=browseSections.has(key)?key:(key==='about'||key==='contact'?browseKey||'products':'products');
@@ -1508,7 +1468,7 @@ function applyBrowse(h,scroll=false){
   if(a.hash==='#'+next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
  if(scroll&&changed&&browseSections.has(key))requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));
- if(key!=='about'&&key!=='contact')lastBaseHash=browseSections.has(key)?'#'+next:'#home';
+ if(key!=='about'&&key!=='contact')lastBaseHash=browseSections.has(key)?'#'+next:(key.startsWith('bc-')?'#'+key:'#home');
  if(changed&&window.__scan)requestAnimationFrame(()=>window.__scan());
 }
 function goBrowse(key){
