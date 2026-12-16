@@ -5,13 +5,23 @@ const digits = v => String(v || '')
   .replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c))
   .replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
 
-// دریافت سفارش فروشگاه (POST /api/orders). عمومی است، پس همه‌ی ورودی‌ها اعتبارسنجی و کوتاه می‌شوند.
-// قیمت‌ها از سمت مرورگر می‌آیند؛ مدیر هنگام تأیید سفارش باید مبلغ را با قیمت واقعی کالا تطبیق دهد.
+// The public catalog is currently static. Keep this table in sync with
+// index.html until the shop and API share a single catalog source.
+const catalog = new Map([
+  [1,['هدفون بی‌سیم استودیویی',1290000]],[2,['کیف دستی طراحی مدرن',890000]],
+  [3,['چراغ رومیزی مینیمال',690000]],[4,['ماگ سرامیکی خاص',280000]],
+  [5,['ساعت رومیزی مدرن',540000]],[6,['عینک آفتابی کلاسیک',760000]],
+  [7,['اسپیکر بلوتوثی',980000]],[8,['اکسسوری روزمره',390000]],
+]);
 export async function onRequestPost({ request, env }) {
   if (!env.bargchen_db) return fail('Database is not configured', 503);
   if (Number(request.headers.get('content-length') || 0) > 20000) return fail('Payload too large', 413);
   let body;
-  try { body = JSON.parse((await request.text()).slice(0, 20000)); } catch { return fail('Invalid JSON'); }
+  try {
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > 20000) return fail('Payload too large', 413);
+    body = JSON.parse(raw);
+  } catch { return fail('Invalid JSON'); }
   const o = body && body.order;
   if (!o || typeof o !== 'object') return fail('Invalid order');
 
@@ -21,18 +31,22 @@ export async function onRequestPost({ request, env }) {
   const zip = digits(clean(a.zip, 12));
   const street = clean(a.addr, 300);
   if (name.length < 2 || !/^09\d{9}$/.test(phone) || !/^\d{10}$/.test(zip) || street.length < 10) return fail('Invalid address data');
-  const address = [clean(a.prov, 40), clean(a.city, 40), street].filter(Boolean).join('، ') + ' — کدپستی ' + zip;
+  const province=clean(a.prov,40), city=clean(a.city,40);
+  if (!province || !city) return fail('Invalid address data');
+  const address = [province, city, street].join('، ') + ' — کدپستی ' + zip;
 
-  const items = (Array.isArray(o.items) ? o.items : []).slice(0, 30).map(i => ({
-    id: Number(i.id) | 0,
-    n: clean(i.n, 120),
-    q: Math.min(99, Math.max(1, Number(i.q) | 0)),
-    p: Math.max(0, Math.min(1e10, Math.round(Number(i.p) || 0)))
-  })).filter(i => i.n && i.id > 0);
-  if (!items.length) return fail('Empty order');
-
-  const total = items.reduce((s, i) => s + i.p * i.q, 0);
   const code = clean(o.code, 20);
+  if (!/^BC-[A-Z0-9]{6,16}$/.test(code)) return fail('Invalid order code');
+  if (!Array.isArray(o.items) || !o.items.length || o.items.length > catalog.size) return fail('Invalid order items');
+  const ids = new Set(), items = [];
+  for (const i of o.items) {
+    if (!i || !Number.isSafeInteger(i.id) || !Number.isSafeInteger(i.q) || i.q < 1 || i.q > 99 || ids.has(i.id)) return fail('Invalid order item');
+    const product = catalog.get(i.id);
+    if (!product || i.p !== product[1]) return fail('Catalog changed', 409);
+    ids.add(i.id);
+    items.push({ id:i.id, n:product[0], q:i.q, p:product[1] });
+  }
+  const total = items.reduce((sum, i) => sum + i.p * i.q, 0);
   const stored = JSON.stringify({ code, pay: clean(o.pay, 80), date: clean(o.date, 20), items });
   try {
     const r = await env.bargchen_db
