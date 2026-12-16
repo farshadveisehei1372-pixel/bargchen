@@ -1,0 +1,29 @@
+#products .shop-controls .price-filter:not([hidden]){
+ display:grid!important;grid-template-columns:auto minmax(74px,110px) auto;align-items:center;gap:8px;
+ border:1px solid #b5cddd;border-radius:8px;padding:4px 8px;min-height:42px;background:#eff9ff;
+}
+#products .shop-controls .price-filter input{min-width:0;width:100%;margin:0;accent-color:#286987}
+#products .shop-controls .price-filter output{font-size:.77rem;white-space:nowrap;color:#213e53}
+.bc-buy-facts{margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.bc-buy-facts>div{padding:9px 10px;border:1px solid #d5e4ed;border-radius:9px;background:#f6fbfe;color:#264657;min-width:0}
+.bc-buy-facts dt{font-weight:850;font-size:.81rem}
+.bc-buy-facts dd{margin:2px 0 0;font-size:.78rem;line-height:1.75}
+.bc-buy-facts a{color:#185573;text-underline-offset:.18em}
+.bc-product-spec h4{margin-bottom:6px;color:#234357}
+.bc-product-spec p{font-size:.82rem;color:#364f5d;margin-top:8px;line-height:1.8}
+#trOut:not(:empty){border-radius:8px;background:#edf7fd;color:#234457;padding:10px 12px;line-height:1.9}
+#trOut a{color:#174c69;text-underline-offset:3px}
+#pdModal .bc-mobile-buy{display:none}
+@media(max-width:700px){
+ #products .shop-controls .toolbar{width:100%;flex-wrap:wrap}
+ #products .shop-controls .price-filter:not([hidden]){flex:1 1 100%;grid-template-columns:auto minmax(80px,1fr) auto}
+ #products .shop-controls .price-filter input{min-height:26px}
+ #pdModal:not([hidden]) .modal-box{display:flex;flex-direction:column;max-height:min(88dvh,760px);overflow:hidden;padding:0}
+ #pdModal #pdBody{overflow:auto;min-height:0;padding:19px 14px;overscroll-behavior:contain}
+ #pdModal #pdBody .crumbs{padding-inline-end:39px}
+ #pdModal .bc-mobile-buy{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px max(11px,env(safe-area-inset-bottom));border-top:1px solid #bdd4e2;background:#f5fbff;color:#183748}
+ #pdModal .bc-mobile-buy small{display:block;color:#385666;font-size:.72rem}
+ #pdModal .bc-mobile-buy strong{font-size:.86rem}
+ #pdModal .bc-mobile-buy button{min-height:44px;font-size:.82rem;white-space:nowrap}
+ #pdModal .buybox .now{display:none}
+}

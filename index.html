@@ -937,7 +937,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 @media(max-width:700px){.top .searchbox .scat{display:none!important}.top .header .search input{padding:0!important}}
 @media(max-width:350px){.top .header a.brand-logo{flex:0 0 118px!important;min-width:0!important}.top .header .brand-logo img{width:118px!important;max-width:118px!important}.top .head-actions{gap:4px}.avenue-theme .head-actions .cart-head-btn{padding-inline:7px;gap:4px}}
 </style>
-<link rel="stylesheet" href="/bargchen-forma.css?v=1"><link rel="stylesheet" href="/bargchen-depth.css?v=5"><link rel="stylesheet" href="/bargchen-carousel.css?v=1"><script type="module" src="/bargchen-carousel.js?v=1"></script><script type="module" src="/bargchen-forma.js?v=2"></script><script type="module" src="/bargchen-depth.js?v=1"></script>
+<link rel="stylesheet" href="/bargchen-forma.css?v=1"><link rel="stylesheet" href="/bargchen-depth.css?v=5"><link rel="stylesheet" href="/bargchen-carousel.css?v=1"><link rel="stylesheet" href="/bargchen-shop.css?v=1"><script type="module" src="/bargchen-carousel.js?v=1"></script><script type="module" src="/bargchen-forma.js?v=2"></script><script type="module" src="/bargchen-depth.js?v=1"></script>
 </head>
 <body class="bf-production-home">
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
@@ -1049,7 +1049,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
   </div>
   <div class="toolbar">
    <label>مرتب‌سازی <select id="sort"><option value="def">پیش‌فرض</option><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></label>
-   <label class="price-filter" hidden>سقف قیمت <input id="maxp" type="range" min="0" max="1500000" step="10000" value="1500000"><output id="maxpOut" for="maxp"></output></label>
+   <label class="price-filter"><span>سقف قیمت</span><input id="maxp" type="range" min="0" max="1500000" step="10000" value="1500000"><output id="maxpOut" for="maxp"></output></label>
    <label><input id="onlyOff" type="checkbox"> تخفیف‌دار</label>
    <button type="button" class="shop-clear" id="shop-clear" hidden onclick="resetFilters()">پاک کردن فیلترها</button>
   </div>
@@ -1123,7 +1123,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 <div class="cmpbar" id="cmpbar" hidden><div id="cmpChips"></div><button class="primary" id="cmpGo" onclick="openCompare()" disabled>مقایسه</button></div>
 <div class="pagev" id="pageV" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle"><div class="pv-in"><div class="pv-head"><h2 id="pvTitle"></h2><button class="close" onclick="closePage()" aria-label="بستن">✕</button></div><div id="pvBody"></div></div></div>
 <div class="modal" id="ckModal" hidden role="dialog" aria-modal="true" aria-label="تکمیل سفارش"><div class="modal-box" style="max-width:760px"><button class="close" onclick="closeCheckout()" aria-label="بستن">✕</button><div id="ckBody"></div></div></div>
-<div class="modal" id="pdModal" hidden role="dialog" aria-modal="true" aria-label="جزئیات محصول" onclick="if(event.target===this)closeDetail()"><div class="modal-box" style="max-width:980px"><button class="close" onclick="closeDetail()" aria-label="بستن">✕</button><div id="pdBody"></div></div></div>
+<div class="modal" id="pdModal" hidden role="dialog" aria-modal="true" aria-label="جزئیات محصول" onclick="if(event.target===this)closeDetail()"><div class="modal-box" style="max-width:980px"><button class="close" onclick="closeDetail()" aria-label="بستن">✕</button><div id="pdBody"></div><div class="bc-mobile-buy" aria-label="خرید کالا"><div><small>قیمت درج‌شده</small><strong id="bcMobilePrice"></strong></div><button type="button" class="primary" onclick="buyNow(pdId)">افزودن و دیدن سبد</button></div></div></div>
 <div class="modal" id="cmpModal" hidden role="dialog" aria-modal="true" aria-label="مقایسه محصولات" onclick="if(event.target===this)closeCompare()"><div class="modal-box"><button class="close" onclick="closeCompare()" aria-label="بستن">✕</button><div id="cmpTable"></div></div></div>
 <button class="totop" id="totop" hidden aria-label="بازگشت به بالا" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
 <aside class="cart-panel" id="cart" aria-label="سبد خرید">
@@ -1140,7 +1140,26 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 
 <script>
 /* مشخصات واقعی هر محصول را در specs به شکل ['نام ویژگی','مقدار'] بنویسید؛ تا آن موقع بخش مشخصات خالی می‌ماند. */
-const SPECS={};
+const SPECS={
+ 1:[['نوع کالا','هدفون'],['اتصال درج‌شده','بی‌سیم']],
+ 2:[['نوع کالا','کیف دستی'],['کاربری معرفی‌شده','روزمره']],
+ 3:[['نوع کالا','چراغ رومیزی']],
+ 4:[['نوع کالا','ماگ'],['جنس درج‌شده','سرامیک']],
+ 5:[['نوع کالا','ساعت رومیزی']],
+ 6:[['نوع کالا','عینک آفتابی']],
+ 7:[['نوع کالا','اسپیکر'],['اتصال درج‌شده','بلوتوث']],
+ 8:[['نوع کالا','اکسسوری'],['کاربری معرفی‌شده','روزمره']]
+};
+const PRODUCT_QUESTIONS={
+ 1:'برند و مدل دقیق، شارژدهی و اقلام داخل بسته',
+ 2:'جنس، ابعاد و شیوهٔ بسته‌شدن کیف',
+ 3:'ابعاد، توان مصرفی و نوع منبع نور',
+ 4:'حجم، ابعاد و روش شست‌وشو',
+ 5:'ابعاد، نوع باتری و زنگ هشدار',
+ 6:'اندازهٔ فریم، جنس عدسی و مشخصات محافظت UV',
+ 7:'توان خروجی، ظرفیت باتری و درگاه شارژ',
+ 8:'جنس، اندازه و رنگ قابل سفارش'
+};
 /* حداقل مبلغ سفارش برای ارسال رایگان (تومان). مقدار نمونه است؛ با سیاست واقعی فروشگاه عوض کنید. 0 یعنی نمایش داده نشود. */
 const FREE_SHIP=1000000;
 const products=[
@@ -1226,8 +1245,9 @@ function filter(c,b){
 }
 function syncControls(){
  document.getElementById('sort').value=sortBy;
- const r=document.getElementById('maxp');r.value=maxP;
- document.getElementById('maxpOut').textContent='تا '+toman(maxP);
+ const r=document.getElementById('maxp');r.max=PMAX;r.value=maxP;
+ const cap=maxP===PMAX?'همهٔ قیمت‌ها':'تا '+toman(maxP);
+ document.getElementById('maxpOut').textContent=cap;r.setAttribute('aria-valuetext',cap);
  document.getElementById('onlyOff').checked=onlyOff;
 }
 function resetFilters(){
@@ -1340,7 +1360,7 @@ function updateCmp(){
 }
 function openCompare(){
  const l=cmp.map(byId);
- const rows=[['محصول',x=>`<b>${x.n}</b>`],['دسته‌بندی',x=>x.c],['قیمت',x=>toman(x.p)],['تخفیف',x=>disc(x)?fnum(disc(x))+'٪':'—'],['توضیح',x=>x.d]];
+ const rows=[['محصول',x=>`<b>${x.n}</b>`],['دسته‌بندی',x=>x.c],['قیمت',x=>toman(x.p)],['تخفیف',x=>disc(x)?fnum(disc(x))+'٪':'—'],['توضیح',x=>x.d],['اطلاعات درج‌شده',x=>(SPECS[x.id]||[]).map(([k,v])=>esc(k)+': '+esc(v)).join('<br>')||'—']];
  document.getElementById('cmpTable').innerHTML='<h3>مقایسه محصولات</h3><div style="overflow-x:auto"><table><tbody>'+rows.map(r=>`<tr><th>${r[0]}</th>${l.map(x=>`<td>${r[1](x)}</td>`).join('')}</tr>`).join('')+`<tr><th></th>${l.map(x=>`<td><button class="add" onclick="add(${x.id})">افزودن +</button></td>`).join('')}</tr></tbody></table></div>`;
  document.getElementById('cmpModal').hidden=false;
 }
@@ -1427,6 +1447,7 @@ function renderDetail(keep){
  const rel=products.filter(p=>p.id!==x.id).sort((a,b)=>(b.c===x.c)-(a.c===x.c)).slice(0,4);
  const mate=products.find(p=>p.id!==x.id&&p.c!==x.c)||rel[0];
  const sp=SPECS[x.id]||[];
+ document.getElementById('bcMobilePrice').textContent=toman(x.p);
  const dist=[5,4,3,2,1].map(n=>{const c=l.filter(r=>r.s===n).length;return `<div><span>${fnum(n)} ستاره</span><span class="bar"><b style="width:${l.length?c/l.length*100:0}%"></b></span><span>${fnum(c)}</span></div>`}).join('');
  const panes={
   spec:sp.length?`<table class="spec-t"><tbody>${sp.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">برای اندازه، جنس یا سایر مشخصات تأییدشدهٔ این کالا، پیش از ثبت سفارش از فروشگاه بپرسید.</p>',
@@ -1435,15 +1456,15 @@ function renderDetail(keep){
   qa:`${q.length?q.slice().reverse().map(r=>`<div class="qa"><b>پرسش:</b> ${esc(r.q)}<br><small>${esc(r.n)} · ${esc(r.d)}</small><br><small>پاسخی ثبت نشده؛ فروشگاه پاسخ می‌دهد.</small></div>`).join(''):'<p class="empty">هنوز پرسشی ثبت نشده است.</p>'}<form class="pform" onsubmit="return addQ(event)"><b>سؤال خود را بپرسید</b><input id="qaN" placeholder="نام شما" required maxlength="40"><textarea id="qaQ" placeholder="سؤال شما" required maxlength="400"></textarea><button class="primary">ارسال پرسش</button></form>`
  };
  document.getElementById('pdBody').innerHTML=`<div class="crumbs">خانه › ${esc(x.c)} › ${esc(x.n)}</div>
- <div class="pd"><div class="pd-view"><div><img class="detail-static" src="${productImage(x)}" width="512" height="400" alt="نمای مدل ${esc(x.n)}"><p class="shop-photo-note">تصویر نمایشی محصول</p><button class="secondary" onclick="openShopViewer(${x.id})">دیدن سه‌بعدی و چرخاندن</button></div></div>
+ <div class="pd"><div class="pd-view"><div><img class="detail-static" src="${productImage(x)}" width="512" height="400" alt="نمای مدل ${esc(x.n)}"><p class="shop-photo-note">نمای سه‌بعدی برای آشنایی با شکل کالا؛ عکس واقعی نیست</p><button class="secondary" onclick="openShopViewer(${x.id})">دیدن سه‌بعدی و چرخاندن</button></div></div>
  <div><span class="catalog-category">${esc(x.c)}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
   <div class="price">${toman(x.p)}${x.old?`<small>قیمت قبلی: ${toman(x.old)} · ${fnum(disc(x))}٪ تخفیف</small>`:''}</div>
   <div class="buybox"><div class="row"><label>تعداد <select id="pdQty">${[1,2,3,4,5].map(n=>`<option value="${n}">${fnum(n)}</option>`).join('')}</select></label><button class="add" onclick="add(${x.id},+document.getElementById('pdQty').value)">افزودن به سبد +</button><button class="now" onclick="buyNow(${x.id})">خرید فوری</button></div>
-  <ul class="pd-info"><li>✓ ${FREE_SHIP>0?'ارسال رایگان برای سفارش بالای '+toman(FREE_SHIP):'هزینه ارسال در مرحله پرداخت'}</li><li>⌁ شرایط بازگشت کالا: توسط فروشگاه تعیین و اعلام می‌شود</li></ul></div>
-  <div class="shop-store-actions"><button type="button" onclick="shareShopProduct(${x.id})">کپی لینک کالا</button><a class="shop-link" href="mailto:${esc(SHOP.email)}?subject=${encodeURIComponent('پرسش درباره '+x.n)}">پرسش از فروشگاه</a></div><div id="shop-product-link" aria-live="polite"></div><p class="shop-detail-note">پرداخت پس از بررسی و تأیید درخواست توسط فروشگاه هماهنگ می‌شود.</p></div></div>
- <div>${panes.spec}</div>
+  <dl class="bc-buy-facts"><div><dt>موجودی</dt><dd>پس از بررسی فروشگاه تأیید می‌شود.</dd></div><div><dt>ارسال</dt><dd>زمان تحویل و هزینهٔ نهایی، پس از بررسی مقصد و پیش از پرداخت اعلام می‌شود.</dd></div><div><dt>پرداخت</dt><dd>پس از تأیید درخواست و هماهنگی؛ پرداخت آنلاین فعلاً فعال نیست.</dd></div><div><dt>مرجوعی</dt><dd><a href="#page-returns" onclick="closeDetail()">راهنمای درخواست مرجوعی</a></dd></div></dl></div>
+  <div class="shop-store-actions"><button type="button" onclick="shareShopProduct(${x.id})">کپی لینک کالا</button><a class="shop-link" href="mailto:${esc(SHOP.email)}?subject=${encodeURIComponent('پرسش درباره '+x.n)}">پرسش از فروشگاه</a></div><div id="shop-product-link" aria-live="polite"></div></div></div>
+ <div class="bc-product-spec"><h4>اطلاعات درج‌شده</h4>${panes.spec}<p>برای تأیید ${esc(PRODUCT_QUESTIONS[x.id]||"جزئیات کالا")}، پیش از پرداخت از فروشگاه بپرسید.</p></div>
  <h4 style="margin:26px 0 8px">محصولات مرتبط</h4><div class="rel">${rel.map(p=>`<button onclick="openDetail(${p.id},'spec')"><b>${esc(p.n)}</b><small>${toman(p.p)}</small></button>`).join('')}</div>`;
- if(!keep)document.querySelector('#pdModal .modal-box').scrollTop=0;
+ if(!keep){document.querySelector('#pdModal .modal-box').scrollTop=0;document.getElementById('pdBody').scrollTop=0;}
 }
 function nowStr(){return new Date().toLocaleDateString('fa-IR')}
 function addReview(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();
@@ -1483,7 +1504,7 @@ const PAGES={
  faq:{t:'پرسش‌های متداول',h:()=>{const q=[['چطور محصول را سه‌بعدی ببینم؟','از صفحهٔ کالا «دیدن سه‌بعدی و چرخاندن» را بزنید. هدفون، اسپیکر، چراغ و ماگ در ویترین تعاملی باز می‌شوند.'],['سفارش را چطور ثبت کنم؟','مراحل در صفحه <a href="#page-howto">نحوه ثبت سفارش</a> آمده است.'],['سفارشم را چطور پیگیری کنم؟','کد سفارش را در <a href="#page-track">پیگیری سفارش</a> وارد کنید.'],['هزینه ارسال چقدر است؟',FREE_SHIP>0?'سفارش‌های بالای '+toman(FREE_SHIP)+' ارسال رایگان دارند. برای بقیه، هزینه پس از تأیید سفارش اعلام می‌شود.':'هزینه ارسال پس از تأیید سفارش اعلام می‌شود.'],['می‌توانم کالا را مرجوع کنم؟','برای مراحل، <a href="#page-returns">راهنمای درخواست مرجوعی</a> را ببینید.'],['اطلاعات من کجا ذخیره می‌شود؟','جزئیات در <a href="#page-privacy">حریم خصوصی</a> آمده است.']];return `<div class="pv-card faq">${q.map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('')}</div>`}},
  about:{t:'درباره بارچین',h:()=>`<div class="pv-card"><p>بارچین مجموعه‌ای از کالاهای خانه، دیجیتال و اکسسوری روزمره است. بعضی از محصولات را می‌توانید در ویترین سه‌بعدی بچرخانید و در <a href="/magazine">مجلهٔ بارچین</a> راهنمای انتخاب و مقایسه بخوانید.</p></div>`},
  contact:{t:'تماس با بارچین',h:()=>`<div class="pv-card"><p>برای پرسش دربارهٔ کالا، هماهنگی ارسال یا پیگیری سفارش، از ایمیل زیر استفاده کنید. اگر کد سفارش دارید، آن را در موضوع پیام بنویسید. رمز یا اطلاعات کارت بانکی نفرستید.</p><p><a dir="ltr" href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a></p></div>`},
- track:{t:'پیگیری سفارش',h:()=>`<div class="pv-card"><form class="pform" onsubmit="return trackOrder(event)"><label>کد سفارش<input id="trCode" placeholder="مثلاً BC-XXXXXX" required dir="ltr"></label><button class="primary">پیگیری</button></form><div id="trOut" role="status" style="margin-top:12px"></div><p class="empty">فعلاً فقط سفارش‌هایی که در همین مرورگر ثبت کرده‌اید پیدا می‌شوند. این صفحه وضعیت ارسال را زنده به‌روزرسانی نمی‌کند. برای وضعیت فعلی سفارش از <a href="#page-contact">تماس با بارچین</a> استفاده کنید.</p></div>`},
+ track:{t:'پیگیری سفارش',h:()=>`<div class="pv-card"><p>برای دیدن آخرین وضعیتی که فروشگاه ثبت کرده، کد سفارش و شماره موبایل گیرنده را وارد کنید. ورود به حساب لازم نیست.</p><form class="pform" onsubmit="return trackOrder(event)"><label>کد سفارش<input id="trCode" placeholder="BC-…" required dir="ltr" maxlength="24" autocomplete="off"></label><label>موبایل گیرنده<input id="trPhone" required dir="ltr" inputmode="numeric" maxlength="11" autocomplete="tel-national" placeholder="۰۹۱۲۳۴۵۶۷۸۹"></label><button class="primary" id="trSubmit">پیگیری</button></form><div id="trOut" role="status" aria-live="polite" style="margin-top:12px"></div><p class="empty">برای کدهای قدیمی، وضعیت ثبت‌شده در همین مرورگر نمایش داده می‌شود. در صورت نیاز <a href="#page-contact">با فروشگاه تماس بگیرید</a>.</p></div>`},
 
  login:{t:'ورود',h:()=>sess()?'<div class="pv-card"><p>شما وارد شده‌اید. <a href="#page-account">رفتن به حساب</a></p></div>':authNote()+`<div class="pv-card"><form class="pform" onsubmit="return doLogin(event)"><label>شماره موبایل<input id="lgM" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" inputmode="numeric" maxlength="11" autocomplete="username" required></label><label>رمز عبور<input id="lgP" type="password" placeholder="رمز عبور" dir="ltr" autocomplete="current-password" required></label><label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" style="width:auto" onchange="document.getElementById('lgP').type=this.checked?'text':'password'"> نمایش رمز</label><div class="err" id="lgE" role="alert"></div><button class="primary" id="lgB">ورود</button><div style="font-size:13px"><a href="#page-forgot">رمز را فراموش کرده‌اید؟</a> · حساب ندارید؟ <a href="#page-signup">ثبت‌نام</a></div></form></div>`},
  signup:{t:'ثبت‌نام',h:()=>sess()?'<div class="pv-card"><p>شما وارد شده‌اید. <a href="#page-account">رفتن به حساب</a></p></div>':authNote()+`<div class="pv-card"><form class="pform" onsubmit="return doSignup(event)"><label>نام و نام خانوادگی<input id="suN" maxlength="60" autocomplete="name" required></label><label>شماره موبایل<input id="suM" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" inputmode="numeric" maxlength="11" autocomplete="username" required></label><label>رمز عبور<input id="suP" type="password" dir="ltr" autocomplete="new-password" required><small class="empty">حداقل ۸ نویسه، شامل حرف و عدد</small></label><label>تکرار رمز عبور<input id="suQ" type="password" dir="ltr" autocomplete="new-password" required></label><label style="display:flex;gap:6px;align-items:center;font-size:12px"><input type="checkbox" style="width:auto" onchange="['suP','suQ'].forEach(i=>document.getElementById(i).type=this.checked?'text':'password')"> نمایش رمز</label><label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input type="checkbox" id="suT" style="width:auto;margin-top:7px"> <span><a href="#page-terms">قوانین و مقررات</a> و <a href="#page-privacy">حریم خصوصی</a> را می‌پذیرم</span></label><div class="err" id="suE" role="alert"></div><button class="primary" id="suB">ساخت حساب</button><div style="font-size:13px">حساب دارید؟ <a href="#page-login">ورود</a></div></form></div>`},
@@ -1545,8 +1566,42 @@ function saveAcct(e){e.preventDefault();const g=i=>document.getElementById(i).va
  if(ph&&!/^09\d{9}$/.test(ph)){toast('شماره موبایل درست نیست');return false}
  acct.name=g('acN');acct.phone=ph;acct.email=g('acE');saveAcctStore();toast('ذخیره شد');return false}
 function delAddr(i){acct.addrs.splice(i,1);saveAcctStore();route()}
-function trackOrder(e){e.preventDefault();const c=dig(document.getElementById('trCode').value.trim()).toUpperCase();const o=orders.find(x=>x.code.toUpperCase()===c);
- document.getElementById('trOut').innerHTML=o?`<div class="ord"><b dir="ltr">${esc(o.code)}</b> · ${esc(o.date)}<br>وضعیت: <b>${esc(o.status)}</b><br>جمع: ${toman(o.total)}<br><small>${o.items.map(i=>esc(i.n)+' × '+fnum(i.q)).join('، ')}</small></div>`:'<div class="ord">سفارشی با این کد در این مرورگر پیدا نشد. اگر از دستگاه دیگری ثبت کرده‌اید، کد را برای <a href="#page-contact">فروشگاه</a> بفرستید.</div>';return false}
+const ORDER_STATUS_LABELS=Object.freeze({
+ pending:'ثبت شده؛ در انتظار بررسی',confirmed:'تأیید شده',processing:'در حال آماده‌سازی',shipped:'ارسال شده',completed:'تحویل شده',cancelled:'لغو شده'
+});
+function trackMessage(out,text,contact=false){
+ out.textContent=text;
+ if(contact){const a=document.createElement('a');a.href='#page-contact';a.textContent='تماس با بارچین';out.append(' ',a);}
+}
+function trackOrder(e){
+ e.preventDefault();
+ const c=dig(document.getElementById('trCode').value.trim()).toUpperCase();
+ const phone=dig(document.getElementById('trPhone').value.trim());
+ const out=document.getElementById('trOut'),btn=document.getElementById('trSubmit');
+ if(btn.disabled)return false;
+ if(!/^09\d{9}$/.test(phone)){trackMessage(out,'موبایل گیرنده باید ۱۱ رقم باشد و با ۰۹ شروع شود.');return false;}
+ if(!/^BC-(?:[A-F0-9]{16}|[A-Z0-9]{6})$/.test(c)){trackMessage(out,'کد سفارش را همان‌طور که در رسید آمده وارد کنید.');return false;}
+ if(c.length===9){
+  const o=orders.find(o=>String(o?.code).toUpperCase()===c&&dig(o?.addr?.mob||'')===phone);
+  trackMessage(out,o?'آخرین سابقه در این مرورگر: '+String(o.status||'ثبت شده'):'با این اطلاعات، سفارش قدیمی در این مرورگر پیدا نشد.',true);
+  return false;
+ }
+ btn.disabled=true;trackMessage(out,'در حال دریافت وضعیت…');
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
+ (async()=>{
+  try{
+   const r=await fetch('/api/order-status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,phone}),signal:ctl.signal,cache:'no-store'});
+   const j=await r.json().catch(()=>null);
+   if(r.ok&&j?.ok===true&&Object.hasOwn(ORDER_STATUS_LABELS,j.status)){
+    trackMessage(out,'آخرین وضعیت ثبت‌شده: '+ORDER_STATUS_LABELS[j.status]+'.',j.status==='shipped');
+   }else if(r.status===404&&j?.code==='NOT_FOUND'){
+    trackMessage(out,'سفارشی با این کد و موبایل پیدا نشد. هر دو مورد را دوباره بررسی کنید.',true);
+   }else{trackMessage(out,'فعلاً وضعیت سفارش در دسترس نیست. کمی بعد دوباره امتحان کنید.',true);}
+  }catch{trackMessage(out,'ارتباط برقرار نشد. دوباره امتحان کنید یا با فروشگاه تماس بگیرید.',true);}
+  finally{clearTimeout(timer);btn.disabled=false;}
+ })();
+ return false;
+}
 
 /* مراحل خرید */
 let ck={step:1,addr:{},pay:'',ship:'std',terms:false,save:false,done:null};
