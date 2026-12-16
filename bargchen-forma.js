@@ -16,30 +16,32 @@ function boot(root){
   split=false;q('#bf-explode').setAttribute('aria-pressed','false');q('#bf-explode').textContent='باز کردن قطعات';
   visual?.select(key);
  });
- qa('[data-bf-color]').forEach(b=>b.onclick=()=>{shade=b.dataset.bfColor;setPressed(qa('[data-bf-color]'),'bfColor',shade);visual?.style()});
- q('#bf-finish').onclick=()=>{metal=!metal;q('#bf-finish').setAttribute('aria-pressed',String(metal));q('#bf-finish').textContent=metal?'پرداخت: براق':'پرداخت: مات';visual?.style()};
+ qa('[data-bf-color]').forEach(b=>b.onclick=()=>{shade=b.dataset.bfColor;setPressed(qa('[data-bf-color]'),'bfColor',shade);visual?.style(colorway[shade],metal)});
+ q('#bf-finish').onclick=()=>{metal=!metal;q('#bf-finish').setAttribute('aria-pressed',String(metal));q('#bf-finish').textContent=metal?'پرداخت: براق':'پرداخت: مات';visual?.style(colorway[shade],metal)};
  q('#bf-explode').onclick=()=>{split=!split;q('#bf-explode').setAttribute('aria-pressed',String(split));q('#bf-explode').textContent=split?'جمع کردن قطعات':'باز کردن قطعات';visual?.frame()};
  q('#bf-rotate').onclick=()=>visual?.rotate();
  q('#bf-add').onclick=()=>{if(typeof window.add==='function')window.add(catalog[key].id);else location.hash='products'};
  const showFallback=()=>{stage.classList.remove('bf-ready');controls.forEach(b=>b.disabled=true);tip.textContent='نمای تصویری · نمایش سه‌بعدی روی این مرورگر در دسترس نیست'};
  const start=async()=>{if(initialized)return;initialized=true;
-  try{const T=await import('./bargchen-three-0.169.0.min.js');visual=viewer(T); visual.select(key); stage.classList.add('bf-ready'); controls.forEach(b=>b.disabled=false);}
+  try{const T=await import('./bargchen-three-0.169.0.min.js');visual=createBargchenViewer(T,{stage,canvasHost,tip,showFallback,color:colorway[shade],getSplit:()=>split}); visual.select(key); stage.classList.add('bf-ready'); controls.forEach(b=>b.disabled=false);}
   catch{showFallback();}
  };
  if('IntersectionObserver' in window){const obs=new IntersectionObserver(([e])=>{if(e.isIntersecting){obs.disconnect();start()}},{rootMargin:'100px'});obs.observe(stage)}else start();
- function viewer(T){
+}
+
+export function createBargchenViewer(T,{stage,canvasHost,tip=null,showFallback=()=>{},color=0x527765,getSplit=()=>false,showcase=false,onFrame=()=>{}}){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.1,50);camera.position.set(0,.15,8.35);camera.lookAt(0,0,0);
   let renderer;
   const probe=document.createElement('canvas'), gl=probe.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
   if(gl){renderer=new T.WebGLRenderer({canvas:probe,context:gl,antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;}
-  else {renderer=software(T);tip.textContent='نمای سبک سه‌بعدی · با موس یا لمس بچرخان'}
+  else {renderer=software(T);if(tip)tip.textContent='نمای سبک سه‌بعدی · با موس یا لمس بچرخان'}
   canvasHost.append(renderer.domElement);
   canvasHost.tabIndex=0;canvasHost.setAttribute('aria-hidden','false');canvasHost.setAttribute('role','group');canvasHost.setAttribute('aria-label','نمای سه‌بعدی تعاملی؛ با کلیدهای جهت چپ و راست بچرخانید');
   renderer.domElement.addEventListener('webglcontextlost',showFallback);
   scene.add(new T.HemisphereLight(0xffefd7,0x40564c,2.4));
   for (const [c,p,i] of [[0xffeed3,[3,4,5],4],[0xc1f2e7,[-4,2,-3],3],[0xf6995f,[2,-3,1],1.2]]){const l=new T.DirectionalLight(c,i);l.position.set(...p);scene.add(l);}
   const object=new T.Group();scene.add(object);
-  const outer=new T.MeshStandardMaterial({color:colorway[shade],roughness:.72,metalness:.18});
+  const outer=new T.MeshStandardMaterial({color,roughness:.72,metalness:.18});
   const dark=new T.MeshStandardMaterial({color:0x1e211c,roughness:.83});
   const pad=new T.MeshStandardMaterial({color:0x303c34,roughness:.85});
   const ring=new T.MeshStandardMaterial({color:0xb29059,metalness:.55,roughness:.35});
@@ -52,7 +54,9 @@ function boot(root){
   function cyl(r1,r2,d,mat,p){const a=mesh(new T.CylinderGeometry(r1,r2,d,36,1),mat,p);a.rotation.x=Math.PI/2;return a}
   const tor=(r,w,m,p)=>mesh(new T.TorusGeometry(r,w,12,52),m,p);
   let pieces=[],yaw=-.4,pitch=.12,flow=0,raf=0,prev=0;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let motion=false, phase=0, prevPaint=-1000;
+  reduced.addEventListener?.('change',()=>frame());
   function part(g,x,y,z,offset){g.position.set(x,y,z);object.add(g);pieces.push({g,base:v(x,y,z),offset});}
   function headset(){
    const arc=new T.Group();arc.add(tube(1.03,-.03,Math.PI+.03,.115,outer),tube(.9,.25,Math.PI-.25,.105,pad),tube(1.095,.20,Math.PI-.20,.022,ring));
@@ -64,7 +68,7 @@ function boot(root){
     const edge=tor(.42,.027,ring,v(0,0,.14));edge.scale.set(.87,1.08,1);c.add(edge);
     const face=cyl(.365,.39,.052,cone,v(0,0,.155));c.add(face);
     const centre=cyl(.115,.12,.026,ring,v(0,0,.19));c.add(centre);
-    for(let i=0;i<20;i++){const a=i/20*Math.PI*2;c.add(mesh(new T.SphereGeometry(.014,6,6),dark,v(Math.cos(a)*.27,Math.sin(a)*.29,.19)));}
+    for(let i=0;i<(showcase?8:20);i++){const a=i/(showcase?8:20)*Math.PI*2;c.add(mesh(new T.SphereGeometry(.014,6,6),dark,v(Math.cos(a)*.27,Math.sin(a)*.29,.19)));}
     c.rotation.y=s*.27;c.rotation.z=s*.1;part(c,s*.83,-.47,0,v(s*.25,-.11,0));
     const cushion=new T.Group();const rim=tor(.335,.092,pad);rim.scale.set(.88,1.12,1);cushion.add(rim);
     const seam=tor(.374,.009,cone,v(0,0,.041));seam.scale.set(.87,1.08,1);cushion.add(seam);
@@ -108,24 +112,82 @@ function boot(root){
    handle.add(mesh(new T.TubeGeometry(curve,24,.10,10,false),outer));
    part(handle,0,0,0,v(.52,.17,.13));
   }
+  const material=(c,metalness=.1,roughness=.54)=>new T.MeshStandardMaterial({color:c,metalness,roughness});
+  const gold=material(0xb7924d,.46,.32), strap=material(0x926144,.06,.65), cream=material(0xf6e6c6,.08,.51), dialInk=material(0x203a43,.12,.43);
+  const pathTube=(pts,r,m)=>mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,r,8,false),m);
+  function bag(){
+   const g=new T.Group();
+   g.add(panel(2.07,1.43,.30,.55,.10,outer),panel(1.81,1.12,.25,.06,.035,outer));
+   g.children[1].position.z=.34;
+   const flap=panel(1.86,.52,.19,.09,.04,strap);flap.position.set(0,.27,.39);g.add(flap);
+   const handles=[-.16,.19];
+   for(const z of handles)g.add(pathTube([v(-.40,.62,z),v(-.35,1.05,z),v(0,1.17,z),v(.35,1.05,z),v(.40,.62,z)],.063,strap));
+   const clasp=panel(.25,.23,.05,.07,.018,gold);clasp.position.set(0,.02,.46);g.add(clasp);
+   for(const x of [-.42,.42]){const tab=panel(.17,.30,.06,.075,.016,strap);tab.position.set(x,.54,.39);g.add(tab)}
+   part(g,0,-.12,0,v());
+  }
+  function glasses(){
+   const g=new T.Group(),lens=material(0x344653,.30,.25);
+   for(const side of [-1,1]){
+    const frame=panel(.86,.61,.23,.085,.045,outer);
+    frame.position.set(side*.58,0,.33);frame.rotation.y=side*.16;g.add(frame);
+    const glass=panel(.71,.47,.18,.034,.026,lens);glass.position.set(side*.58,-.005,.42);glass.rotation.y=side*.16;g.add(glass);
+    const x=side*1.04;
+    g.add(pathTube([v(x,.13,.33),v(x,.14,-.27),v(x*.98,.12,-.60),v(x*.81,-.12,-.95)],.049,outer));
+    const joint=panel(.12,.15,.035,.075,.008,gold);joint.position.set(x,.12,.355);g.add(joint);
+   }
+   g.add(pathTube([v(-.18,.03,.35),v(0,.145,.42),v(.18,.03,.35)],.046,gold));
+   part(g,0,-.03,.12,v());
+  }
+  function clock(){
+   const g=new T.Group();
+   g.add(cyl(1.04,1.06,.24,outer,v(0,.12,-.06)),cyl(.96,.96,.04,cream,v(0,.12,.075)),tor(1,.044,gold,v(0,.12,.095)));
+   for(let j=0;j<12;j++){const a=j*Math.PI/6,mark=mesh(new T.BoxGeometry(.035,j%3===0?.12:.079,.024),dialInk,v(Math.sin(a)*.80,.12+Math.cos(a)*.80,.112));mark.rotation.z=-a;g.add(mark);}
+   for(const [a,d] of [[-.8,.46],[.82,.64]]){const hand=mesh(new T.BoxGeometry(.034,d,.026),dialInk,v(-Math.sin(a)*d*.34,.12+Math.cos(a)*d*.34,.139));hand.rotation.z=a;g.add(hand);}
+   g.add(cyl(.071,.07,.05,gold,v(0,.12,.14)));
+   for(const x of [-.53,.53]){const foot=panel(.34,.18,.07,.34,.03,outer);foot.position.set(x,-.95,-.04);g.add(foot);}
+   part(g,0,0,0,v());
+  }
+  function bangle(){
+   const g=new T.Group(),metal=material(0xd0a551,.66,.28),gem=material(0xf0f0d7,.42,.23);
+   for(const z of [-.058,.056])g.add(tor(.78,.067,metal,v(0,0,z)));
+   for(let i=0;i<13;i++){const a=i/13*Math.PI*2;g.add(mesh(new T.SphereGeometry(.104,10,7),i%4?gem:metal,v(Math.cos(a)*.78,Math.sin(a)*.78,.094)));}
+   g.rotation.x=-.24;g.rotation.z=-.09;part(g,0,0,0,v());
+  }
   function frame(){if(!raf)raf=requestAnimationFrame(draw)}
   function draw(now){
    raf=0;const dt=Math.min(.05,(now-(prev||now))/1000);prev=now;
-   const dest=split?1:0;flow=reduced?dest:flow+(dest-flow)*Math.min(1,dt*11+.014);
+   const auto=motion&&!reduced.matches&&!pt;
+   if(auto&&now-prevPaint<(gl?32:75)){frame();return;}
+   prevPaint=now;
+   if(auto)phase+=gl?.017:.038;
+   const dest=getSplit()?1:0;flow=reduced.matches?dest:flow+(dest-flow)*Math.min(1,dt*11+.014);
    for(const p of pieces)p.g.position.copy(p.base).addScaledVector(p.offset,flow);
-   object.rotation.set(pitch,yaw,-.035);renderer.render(scene,camera);
-   if(Math.abs(dest-flow)>.004)frame();
+   object.position.y=showcase?.025*Math.sin(phase*1.6):0;
+   object.rotation.set(pitch, yaw+(showcase?Math.sin(phase)*.43:0),-.035);
+   renderer.render(scene,camera);onFrame();
+   if(auto||Math.abs(dest-flow)>.004)frame();
   }
-  const sizing=()=>{const {clientWidth:w,clientHeight:h}=canvasHost;if(!w||!h)return;camera.aspect=w/h;camera.position.z=camera.aspect<1.16?9.65:8.35;camera.updateProjectionMatrix();renderer.setSize(w,h,false);frame()};
-  new ResizeObserver(sizing).observe(stage);sizing();
-  let pt=null;
-  canvasHost.addEventListener('pointerdown',e=>{pt={x:e.clientX,y:e.clientY,id:e.pointerId};canvasHost.setPointerCapture(e.pointerId)});
+  let pt=null,lastW=0,lastH=0;
+  const sizing=()=>{const {clientWidth:w,clientHeight:h}=canvasHost;if(!w||!h||(lastW===w&&lastH===h))return;lastW=w;lastH=h;prevPaint=-1000;camera.aspect=w/h;
+   camera.position.z=showcase?(camera.aspect<1.10?6.7:5.8):(camera.aspect<1.16?9.65:8.35);
+   camera.updateProjectionMatrix();renderer.setSize(showcase&&!gl?Math.min(w,640):w,showcase&&!gl?Math.min(w,640)*h/w:h,false);frame();
+  };
+  new ResizeObserver(sizing).observe(canvasHost);sizing();
+  canvasHost.addEventListener('pointerdown',e=>{if(showcase&&e.pointerType!=='mouse')return;pt={x:e.clientX,y:e.clientY,id:e.pointerId};canvasHost.setPointerCapture(e.pointerId)});
   canvasHost.addEventListener('pointermove',e=>{if(!pt||pt.id!==e.pointerId)return;yaw+=(e.clientX-pt.x)*.011;pitch=Math.max(-.71,Math.min(.72,pitch+(e.clientY-pt.y)*.007));pt.x=e.clientX;pt.y=e.clientY;frame()});
-  for(const name of ['pointerup','pointercancel','lostpointercapture'])canvasHost.addEventListener(name,()=>pt=null);
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])canvasHost.addEventListener(name,()=>{pt=null;frame()});
   canvasHost.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();yaw+=e.key==='ArrowRight'?.25:-.25;frame()});
-  return {frame,rotate(){yaw+=Math.PI/4;frame()},style(){outer.color.setHex(colorway[shade]);outer.roughness=metal?.24:.72;outer.metalness=metal?.57:.18;frame()},select(k){object.traverse(e=>e.geometry?.dispose());object.clear();pieces=[];flow=0;yaw=-.4;pitch=.12;({speaker,headphones:headset,lamp,mug}[k]||headset)();frame()}};
+  return {frame,sizing,move(on){motion=on;frame();},rotate(){yaw+=Math.PI/4;frame();},
+   style(c,metal){outer.color.setHex(c);outer.roughness=metal?.24:.72;outer.metalness=metal?.57:.18;frame();},
+   select(k){object.traverse(e=>e.geometry?.dispose());object.clear();pieces=[];flow=0;phase=0;prevPaint=-1000;
+    yaw=showcase?({glasses:.22,clock:-.22,bag:-.37,mug:-.55}[k]??-.34):-.4;
+    pitch=showcase?({glasses:.20,clock:.03}[k]??.11):.12;
+    object.scale.setScalar(showcase?({headphones:1.04,glasses:1.22,mug:1.08,bangle:1.17}[k]??.97):1);
+    ({speaker,headphones:headset,lamp,mug,bag,clock,glasses,bangle}[k]||headset)();frame();
+   }
+  };
  }
-}
 
 // CPU renderer uses the same moving mesh geometry when graphics acceleration is unavailable.
 function software(T){

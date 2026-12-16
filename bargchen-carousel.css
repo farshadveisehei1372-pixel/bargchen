@@ -51,29 +51,12 @@
 .bc-slide-inner,.bc-carousel-nav{padding-inline:clamp(16px,3vw,34px)}
 .bc-carousel-arrows button{font-size:1.12rem;line-height:1}
 
-/* Holographic light lives below the product art, not over the label or controls. */
+/* Coordinated color washes and accessible slide controls. */
 .bc-slide--speaker{--slide-accent:#225872;--slide-halo:#e8fcff;--slide-wash:#c2e6f4;--slide-edge:#9bc8e0}
 .bc-slide--mug{--slide-accent:#3d5e76;--slide-halo:#f2fcff;--slide-wash:#d6eaf7;--slide-edge:#b2d2e7}
 .bc-slide--bag{--slide-accent:#665248;--slide-halo:#fffaf0;--slide-wash:#e5edf5;--slide-edge:#c2d8e6}
 .bc-slide--clock{--slide-accent:#31536d;--slide-halo:#f2fcff;--slide-wash:#d3e8f4;--slide-edge:#aed1e5}
 .bc-slide--bangle{--slide-accent:#5c5372;--slide-halo:#f9f5ff;--slide-wash:#dbe7f6;--slide-edge:#bbcce7}
-.bc-holo-plinth{
- position:absolute;z-index:1;pointer-events:none;inset:auto 11% 9%;height:19%;
- background:radial-gradient(ellipse at 50% 62%,#d1f6ff99 0,rgba(79,192,250,.31) 32%,transparent 73%);
- mix-blend-mode:normal;isolation:isolate;
-}
-.bc-holo-plinth::before,.bc-holo-plinth::after{
- content:"";position:absolute;pointer-events:none;display:block;border-radius:50%;
-}
-.bc-holo-plinth::before{
- inset:27% 4% 5%;border:1px solid #68c4f7;
- box-shadow:0 0 9px #3cd1ffa8,inset 0 0 9px #4ccaff95,0 6px 21px #218bd54d;
- background:repeating-radial-gradient(ellipse at center,#bef0ff1a 0 11%,#e0f9ffea 12%,#52b9ee8c 13%,transparent 14% 20%);
-}
-.bc-holo-plinth::after{
- inset:39% 20% 19%;border:1px solid #e8fcff;box-shadow:0 0 11px #16adf0cc,inset 0 0 5px #51c7ff;
-}
-#bf-hero .bf-ground{border-color:#69c7f168!important;box-shadow:0 0 23px #67d3f650,inset 0 0 17px #76d9fa32}
 .bc-carousel-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .bc-carousel-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}
 .bc-carousel-dots{position:static;transform:none;justify-content:center}
@@ -84,6 +67,38 @@
  .bc-carousel-arrows button{min-width:36px}
  .bc-carousel-dots button{min-width:24px;padding:0 1px}
  .bc-carousel-dots button[aria-current=true]::after{width:18px}
- .bc-holo-plinth{bottom:8%}
 }
-@media(forced-colors:active){.bc-holo-plinth{display:none}.bc-carousel-dots button::after{background:CanvasText}.bc-carousel-dots button[aria-current=true]::after{background:Highlight}}
+@media(forced-colors:active){.bc-carousel-dots button::after{background:CanvasText}.bc-carousel-dots button[aria-current=true]::after{background:Highlight}}
+
+/* Soft rear light only: no circular lines and no floor holograms. */
+.bc-slide-visual::before{
+ inset:7% 7% 14%;
+ border:0;border-radius:0;
+ background:radial-gradient(ellipse at 48% 49%,#ffffffb5 0,#e5f7ff79 40%,transparent 73%);
+}
+.bc-slide-visual::after{
+ inset:auto 24% 14%;height:13%;border:0;border-radius:0;
+ background:radial-gradient(ellipse at center,#1d43513c,transparent 71%);
+}
+.bc-slide-mesh{position:absolute;inset:0;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
+.bc-slide-mesh:active{cursor:grabbing}
+.bc-slide-mesh:focus-visible{outline:2px solid #2877a2;outline-offset:-3px}
+.bc-slide-mesh canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.bc-motion-ready .bc-slide-visual img{visibility:hidden}
+.bc-motion-ready .bc-slide-visual::after{inset-inline:27%;bottom:16%}
+#bf-hero .bf-ground{display:none!important}
+.bc-motion-control{justify-self:end}
+.bc-motion-control[hidden]{display:none!important}
+.bc-motion-control button{
+ min-width:42px;min-height:44px;background:#ffffffa8;color:#1b445c;
+ border:1px solid #adcada;border-radius:999px;font-weight:900
+}
+@media(max-width:720px){
+ .bc-carousel-nav{grid-template-columns:auto minmax(0,1fr) auto;gap:4px}
+ .bc-carousel-nav:has(.bc-motion-control[hidden]){grid-template-columns:auto minmax(0,1fr)}
+ .bc-carousel-dots button{min-width:24px;padding:0}
+ .bc-carousel-dots button[aria-current=true]::after{width:15px}
+ .bc-motion-control button{min-width:30px}
+ .bc-carousel-arrows button{min-width:32px}
+ .bc-slide-visual::after{bottom:12%}
+}
