@@ -889,6 +889,16 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
  #products .toolbar .price-filter{display:none}
 }
 </style>
+<style id="bc-mission-style">.bc-mission{margin:0 0 16px;scroll-margin-top:115px;border:1px solid #416169;color:#edf6f1;background:linear-gradient(115deg,#112629,#193d37);border-radius:16px;overflow:hidden;text-align:start}
+.bc-mission summary{list-style:none;padding:12px 15px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.bc-mission summary::-webkit-details-marker{display:none}.bc-mission summary:focus-visible,.bc-mission button:focus-visible,.bc-mission input:focus-visible,.bc-mission label:focus-within{outline:2px solid #f1ce84;outline-offset:3px}
+.bcm-sign{flex:0 0 39px;height:39px;border:1px solid #b89353;border-radius:12px;display:grid;place-items:center;color:#f0d091}
+.bcm-label{flex:1;min-width:0}.bcm-label b,.bcm-label small{display:block}.bcm-label b{font-size:15px}.bcm-label small{line-height:1.55;font-size:11px;color:#c5ded5;margin-top:3px}.bcm-open{border-radius:9px;padding:5px 10px;background:#edd39b;color:#21302b;font-size:12px;white-space:nowrap;font-weight:800}.bc-mission[open] .bcm-open span{display:inline-block;transform:rotate(180deg)}
+.bcm-body{margin:0 15px;padding:13px 0 16px;border-top:1px solid #416159}.bc-mission fieldset{margin:0 0 10px;padding:0;border:0}.bc-mission legend,.bcm-inputrow label{font-size:12px;font-weight:750;margin-bottom:6px;display:block}
+.bcm-goals,.bcm-presets,.bcm-actions,.bcm-variants{display:flex;gap:7px;flex-wrap:wrap}.bcm-goals label{position:relative;cursor:pointer;border-radius:8px}.bcm-goals input{width:1px;height:1px;position:absolute;opacity:0}.bcm-goals span,.bcm-presets button,.bcm-outline{display:inline-block;padding:6px 10px;border:1px solid #62857b;color:#ecf6f1;border-radius:8px;background:#16332f;font-size:12px;cursor:pointer}.bcm-goals input:checked+span,.bcm-outline[aria-pressed=true]{background:#e2ece4;color:#142e23;border-color:#e2ece4;font-weight:750}
+.bcm-inputrow{display:flex;gap:8px;align-items:end}.bcm-inputrow input{max-width:100%;width:180px;background:#122d29;border:1px solid #62857b;color:white;padding:7px 8px;border-radius:8px}.bcm-main{background:#edd39b;color:#21302b;border-radius:8px;border:1px solid #edd39b;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;min-height:36px}.bcm-presets{margin-top:7px}.bcm-presets button{padding:3px 7px}.bcm-status:not(:empty){font-size:12px;color:#f4dfae;margin-top:8px}.bcm-variants{margin:8px 0}.bcm-plan{border-radius:11px;background:#f3f5ef;color:#18332c;padding:11px 12px}.bcm-plan h3{margin:0 0 4px;color:#18332c;font-size:15px}.bcm-plan p{margin:3px 0;font-size:11px;color:#315349}.bcm-plan ul{padding:0;margin:6px 0;list-style:none}.bcm-plan li{border-top:1px solid #d5e0d9;display:grid;grid-template-columns:1fr auto;gap:5px;padding:6px 0;align-items:center;font-size:12px}.bcm-plan li button{border:0;background:transparent;color:#133e32;font:inherit;font-weight:750;text-align:start;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.bcm-plan li small{display:block;color:#426453}.bcm-total{border-top:1px solid #d5e0d9;padding-top:6px;font-size:12px}.bcm-actions{margin-top:8px}.bcm-manual{margin-top:8px;color:#19332a!important;width:100%;border-radius:8px;padding:5px 8px}
+@media(max-width:440px){.bc-mission summary{gap:7px;padding:10px}.bcm-sign{flex-basis:28px;height:30px;border-radius:8px}.bcm-body{margin:0 10px}.bcm-inputrow>div{min-width:0}.bcm-inputrow .bcm-main{flex-shrink:0}.bcm-plan li{font-size:11px}}
+</style>
 </head>
 <body>
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
@@ -1009,6 +1019,24 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 
 <section class="section" id="products">
  <header class="catalog-title"><div><span class="catalog-eyebrow">فروشگاه بارچین</span><h1>محصولات</h1></div><span id="resultCount" role="status"></span></header>
+<details class="bc-mission" id="barname-kharid">
+ <summary><span class="bcm-sign" aria-hidden="true">✦</span><span class="bcm-label"><b>برای چی خرید می‌کنی؟</b><small>هدف و بودجه‌ات را بگو؛ بارچین یک چیدمان خرید پیشنهاد می‌دهد.</small></span><span class="bcm-open">بساز <span aria-hidden="true">↙</span></span></summary>
+ <div class="bcm-body">
+  <form id="bcm-form">
+   <fieldset><legend>۱. هدف خرید</legend><div class="bcm-goals">
+    <label><input type="radio" name="goal" value="desk" checked><span>میز کار و مطالعه</span></label>
+    <label><input type="radio" name="goal" value="gift"><span>هدیهٔ کاربردی</span></label>
+    <label><input type="radio" name="goal" value="day"><span>استایل روزمره</span></label>
+    <label><input type="radio" name="goal" value="sound"><span>موسیقی و استراحت</span></label>
+   </div></fieldset>
+   <div class="bcm-inputrow"><div><label for="bcm-budget">۲. سقف بودجه (تومان)</label><input id="bcm-budget" inputmode="numeric" autocomplete="off" maxlength="18" value="۱٬۵۰۰٬۰۰۰" required></div><button class="bcm-main" type="submit">پیشنهاد من را بساز</button></div>
+   <div class="bcm-presets" aria-label="بودجهٔ پیشنهادی"><button type="button" data-budget="750000">۷۵۰ هزار</button><button type="button" data-budget="1500000">۱٫۵ میلیون</button><button type="button" data-budget="2500000">۲٫۵ میلیون</button></div>
+  </form>
+  <div id="bcm-status" role="status" class="bcm-status"></div>
+  <div id="bcm-output" hidden></div>
+ </div>
+</details>
+
  <div class="filters">
   <button class="active" onclick="filter('همه',this)">همه محصولات</button>
   <button onclick="filter('خانه',this)">خانه و دکور</button>
@@ -1962,6 +1990,91 @@ function updateAnnouncement(){const m=Math.max(0,...products.map(disc)),el=docum
 })();
 
 [renderEnamad,updateAuthUI,route,buildThumbs,initControls,render,()=>showcase(1,false,true),updateCart,updateFav,updateCmp,renderRecent,tickOffer,updateAnnouncement].forEach(fn=>{try{fn()}catch(err){console.error('[init]',fn.name||'step',err)}});
+</script>
+<script>(()=>{
+'use strict';
+const sets={
+ desk:{label:'میز کار و مطالعه',roles:[['نور میز',['lamp']],['نظم یا استراحت کوتاه',['clock','mug']],['شنیدن بدون بلندگو',['headphones']]]},
+ gift:{label:'هدیهٔ کاربردی',roles:[['هدیهٔ اصلی',['bag','speaker','lamp','headphones','glasses']],['تکمیل هدیه',['mug','bangle','clock']]]},
+ day:{label:'استایل روزمره',roles:[['حمل وسایل',['bag']],['اکسسوری',['bangle','glasses']],['همراه مسیر',['headphones']]]},
+ sound:{label:'موسیقی و استراحت',roles:[['پخش یا شنیدن موسیقی',['speaker','headphones']],['فضای استراحت',['lamp','mug']]]}
+};
+const box=document.getElementById('barname-kharid'),form=document.getElementById('bcm-form'),budgetEl=document.getElementById('bcm-budget'),out=document.getElementById('bcm-output'),status=document.getElementById('bcm-status');
+const MAX=1000000000;
+const readBudget=s=>{const t=dig(String(s)).trim();return /^[0-9٬,\s]+$/.test(t)?Number(t.replace(/[٬,\s]/g,'')):0};
+const validBudget=n=>Number.isSafeInteger(n)&&n>=1&&n<=MAX;
+const variants=(goal,cap)=>{
+ const rows=[[]];
+ for(const [role,models] of sets[goal].roles){
+  const before=rows.slice();
+  for(const plan of before) for(const p of products.filter(p=>models.includes(p.m)&&Number.isSafeInteger(p.p)&&p.p>0)) if(!plan.some(y=>y.p.id===p.id)) rows.push([...plan,{role,p}]);
+ }
+ const all=rows.filter(x=>x.length).map(x=>({x,total:x.reduce((a,y)=>a+y.p.p,0),rank:x.reduce((a,y)=>a+10*sets[goal].roles.findIndex(r=>r[0]===y.role)+sets[goal].roles.find(r=>r[0]===y.role)[1].indexOf(y.p.m),0)}));
+ const within=all.filter(o=>o.total<=cap).sort((a,b)=>b.x.length-a.x.length||a.rank-b.rank||a.total-b.total);
+ const best=within[0],choices=[];
+ if(best){
+  choices.push({...best,display:'پیشنهاد بارچین'});
+  const cheap=within.filter(o=>o.x.length===best.x.length).sort((a,b)=>a.total-b.total||a.rank-b.rank)[0];
+  const alt=within.find(o=>o.x.length===best.x.length&&o.x.map(y=>y.p.id).join()!=best.x.map(y=>y.p.id).join());
+  if(cheap.total<best.total)choices.push({...cheap,display:'کم‌هزینه‌تر'});
+  else if(alt)choices.push({...alt,display:'ترکیب دیگر'});
+ }
+ const full=all.filter(o=>o.x.length===sets[goal].roles.length);
+ return {choices,minimum:all.length?Math.min(...all.map(x=>x.total)):null,fullMin:full.length?Math.min(...full.map(x=>x.total)):null};
+};
+let last=null;
+function compute(goal,cap,pick=0){
+ const {choices,minimum,fullMin}=variants(goal,cap);
+ last=null;
+ out.hidden=false;
+ if(!choices.length){
+  status.textContent='زیر این بودجه برای این هدف گزینه‌ای نداریم.';
+  out.innerHTML='<div class="bcm-plan"><h3>بیشتر از بودجه پیشنهاد نمی‌دهیم</h3><p>'+(minimum!==null?'ارزان‌ترین گزینهٔ این هدف: '+toman(minimum)+'.':'فعلاً برای این هدف کالای مناسبی در فهرست نیست.')+'</p></div>';
+  return;
+ }
+ const selected=choices[pick]?pick:0,plan=choices[selected];last={goal,cap,selected,choices,plan};
+ const covered=new Set(plan.x.map(y=>y.role)),miss=sets[goal].roles.map(x=>x[0]).filter(r=>!covered.has(r));
+ status.textContent=fnum(plan.x.length)+' کالا از فهرست فعلی بارچین پیشنهاد شد.';
+ out.innerHTML='<div class="bcm-variants">'+choices.map((o,i)=>'<button type="button" class="bcm-outline" data-pick="'+i+'" aria-pressed="'+(i===selected)+'">'+o.display+'</button>').join('')+'</div><div class="bcm-plan"><h3>'+sets[goal].label+'</h3><ul>'+plan.x.map(({role,p})=>'<li><span><button type="button" data-product="'+p.id+'">'+esc(p.n)+'</button><small>'+role+'</small></span><b>'+toman(p.p)+'</b></li>').join('')+'</ul><div class="bcm-total"><b>جمع کالاها: '+toman(plan.total)+'</b> · ماندهٔ بودجه: '+toman(cap-plan.total)+'</div><p>هزینهٔ ارسال در این جمع نیست.</p>'+(miss.length?'<p>در این ترکیب پوشش داده نشد: '+miss.join('، ')+(fullMin!==null&&fullMin>cap?' · حداقل جمع برای همهٔ موارد: '+toman(fullMin):'')+'</p>':'')+'<div class="bcm-actions"><button type="button" class="bcm-main" data-bcm-add>افزودن به سبد</button><button type="button" class="bcm-outline" data-bcm-share>کپی لینک این چیدمان</button></div></div>';
+}
+const stateChanged=()=>{last=null;out.hidden=true;out.replaceChildren();status.textContent='';};
+form.addEventListener('change',stateChanged);
+budgetEl.addEventListener('input',stateChanged);
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const cap=readBudget(budgetEl.value),goal=new FormData(form).get('goal');
+ if(!validBudget(cap)){stateChanged();status.textContent='بودجه را به تومان و بین ۱ تا یک میلیارد وارد کنید.';budgetEl.focus();return;}
+ budgetEl.value=fnum(cap);compute(goal,cap);
+});
+box.addEventListener('click',async e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ if(button.dataset.budget){budgetEl.value=fnum(Number(button.dataset.budget));form.requestSubmit();return;}
+ if(!last)return;
+ if(button.dataset.pick!==undefined){const i=Number(button.dataset.pick);compute(last.goal,last.cap,i);out.querySelector('[data-pick="'+i+'"]')?.focus();return;}
+ if(button.dataset.product){openDetail(Number(button.dataset.product),'spec');return;}
+ if(button.hasAttribute('data-bcm-add')){
+  const toAdd=last.plan.x.filter(({p})=>!cart.some(item=>item.id===p.id));
+  for(const {p} of toAdd) cart.push({...p,q:1});
+  if(toAdd.length)updateCart();
+  showCart();toast(toAdd.length?'کالاهای چیدمان به سبد اضافه شدند':'کالاهای این چیدمان از قبل در سبد هستند');
+  return;
+ }
+ if(button.hasAttribute('data-bcm-share')){
+  const url=new URL(location.pathname,location.origin);
+  url.hash='barname-kharid';url.searchParams.set('bcg',last.goal);url.searchParams.set('bcb',String(last.cap));url.searchParams.set('bcv',String(last.selected));
+  try{await navigator.clipboard.writeText(url.href);status.textContent='لینک چیدمان کپی شد.';}
+  catch{let input=out.querySelector('.bcm-manual');if(!input){input=document.createElement('input');input.className='bcm-manual';input.readOnly=true;input.setAttribute('aria-label','لینک قابل کپی چیدمان');out.querySelector('.bcm-plan').append(input);}input.value=url.href;input.focus();input.select();status.textContent='لینک را از کادر کپی کنید.';}
+ }
+});
+const init=()=>{
+ const q=new URLSearchParams(location.search),goal=q.get('bcg'),cap=Number(q.get('bcb'));
+ if(Object.hasOwn(sets,goal)&&validBudget(cap)){form.querySelector('[value="'+goal+'"]').checked=true;budgetEl.value=fnum(cap);box.open=true;compute(goal,cap,Number(q.get('bcv')));}
+ if(location.hash==='#barname-kharid'){box.open=true;requestAnimationFrame(()=>box.scrollIntoView({block:'start'}));}
+};
+init();
+addEventListener('hashchange',()=>{if(location.hash==='#barname-kharid')init()});
+})();
 </script>
 </body>
 </html>
