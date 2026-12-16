@@ -937,7 +937,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 @media(max-width:700px){.top .searchbox .scat{display:none!important}.top .header .search input{padding:0!important}}
 @media(max-width:350px){.top .header a.brand-logo{flex:0 0 118px!important;min-width:0!important}.top .header .brand-logo img{width:118px!important;max-width:118px!important}.top .head-actions{gap:4px}.avenue-theme .head-actions .cart-head-btn{padding-inline:7px;gap:4px}}
 </style>
-<link rel="stylesheet" href="/bargchen-forma.css?v=1"><link rel="stylesheet" href="/bargchen-depth.css?v=5"><link rel="stylesheet" href="/bargchen-carousel.css?v=1"><link rel="stylesheet" href="/bargchen-shop.css?v=1"><script type="module" src="/bargchen-carousel.js?v=1"></script><script type="module" src="/bargchen-forma.js?v=2"></script><script type="module" src="/bargchen-depth.js?v=1"></script>
+<link rel="stylesheet" href="/bargchen-forma.css?v=1"><link rel="stylesheet" href="/bargchen-depth.css?v=5"><link rel="stylesheet" href="/bargchen-carousel.css?v=1"><link rel="stylesheet" href="/bargchen-shop.css?v=1"><link rel="stylesheet" href="/bargchen-market.css?v=1"><script type="module" src="/bargchen-market.js?v=1"></script><script type="module" src="/bargchen-carousel.js?v=1"></script><script type="module" src="/bargchen-forma.js?v=2"></script><script type="module" src="/bargchen-depth.js?v=1"></script>
 </head>
 <body class="bf-production-home">
 <noscript><p style="margin:0;padding:14px;text-align:center;background:#fff;color:#007A4F;font-weight:700">برای استفاده از فروشگاه بارچین لطفاً جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
@@ -959,8 +959,19 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
   <button class="icon-btn" aria-label="علاقه‌مندی‌ها" onclick="showFav()">♡<span class="count" id="favcount">۰</span></button>
   <button class="icon-btn cart-head-btn" aria-label="سبد خرید" onclick="showCart()"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10.7l2-7H7"/><circle cx="10" cy="19" r="1.2"/><circle cx="18" cy="19" r="1.2"/></svg><span class="cart-caption">سبد خرید</span><span class="count" id="count">۰</span></button>
  </div>
-</header></div></div>
-<div class="wrap avenue-nav-wrap"><nav class="shop-nav" aria-label="منوی فروشگاه"><button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" hidden onclick="toggleMega()">دسته‌بندی‌ها</button><a href="#bc-departments">دسته‌بندی‌ها</a><a href="#products">محصولات</a><a href="#bf-hero">ویترین سه‌بعدی</a><a href="#bc-collections">مجموعه‌ها</a><a href="/magazine">مجلهٔ بارچین</a><a href="#page-track">پیگیری سفارش</a><a href="#page-howto">راهنمای خرید</a><a href="#page-contact">تماس با ما</a></nav></div>
+</header></div>
+<div class="bm-nav-bar"><div class="wrap avenue-nav-wrap"><nav class="shop-nav" aria-label="منوی فروشگاه">
+<button class="mega-btn" id="megaBtn" aria-expanded="false" aria-controls="mega" hidden onclick="toggleMega()">دسته‌بندی‌ها</button>
+<details class="bm-departments" id="bm-departments"><summary><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>دسته‌بندی کالاها <span aria-hidden="true">⌄</span></summary>
+<div class="bm-departments-menu">
+ <a href="#products" data-bm-category="دیجیتال"><strong>صدا و دیجیتال</strong><small>هدفون و اسپیکر</small></a>
+ <a href="#products" data-bm-category="خانه"><strong>خانه و دکور</strong><small>چراغ و ساعت</small></a>
+ <a href="#products" data-bm-category="مد و پوشاک"><strong>مد و استایل</strong><small>کیف و عینک</small></a>
+ <a href="#products" data-bm-category="شخصی"><strong>سبک زندگی</strong><small>ماگ و اکسسوری</small></a>
+ <a href="#bc-departments" class="bm-see-all">همهٔ دسته‌ها ←</a>
+</div></details>
+<a href="#offers" data-bm-deals-link>پیشنهادهای ویژه</a><a href="#products">همهٔ محصولات</a><a class="bm-desktop" href="#bf-hero">ویترین سه‌بعدی</a><a class="bm-desktop" href="#bc-collections">مجموعه‌ها</a><a class="bm-desktop" href="/magazine">مجلهٔ بارچین</a><a class="bm-desktop bm-track-link" href="#page-track"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v13H3zM15 10h3l3 4v4h-6"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>پیگیری سفارش</a>
+</nav></div></div></div>
 
 
 <div class="progress3d" id="p3d" aria-hidden="true"></div>
@@ -996,7 +1007,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
   <span class="bc-carousel-count" aria-live="polite" aria-atomic="true">۱ از ۳</span>
  </div>
 </section>
-<div class="wrap bc-home-sections">
+<div class="wrap bc-home-sections"><nav class="bm-quick" aria-label="خدمات خرید"><a href="#page-howto"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V3c-4-1-7-1-10 2v15"/></svg><span><strong>راهنمای خرید</strong><small>از انتخاب کالا تا ثبت درخواست</small></span></a><a href="#page-track"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v13H3zM15 10h3l3 4v4h-6"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg><span><strong>وضعیت سفارش</strong><small>با کد و موبایل گیرنده</small></span></a><a href="#page-returns"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5zM8 11l3 3 5-5"/></svg><span><strong>راهنمای مرجوعی</strong><small>مراحل ثبت درخواست</small></span></a><a href="#page-contact"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H3v12h4v4l5-4h9zM7 10h10M7 13h7"/></svg><span><strong>تماس با بارچین</strong><small>پرسش دربارهٔ کالا و سفارش</small></span></a></nav>
 <section class="bc-section" id="bc-departments" aria-label="دسته‌بندی‌های فروشگاه"><header class="bc-heading"><div><span class="bc-label" dir="ltr">THE DEPARTMENTS</span><h2>از قفسه‌ها شروع کن</h2><p>چهار دسته، هشت مسیر برای رسیدن به کالای دلخواه.</p></div></header><div class="bc-dept-grid"><article class="bc-dept bc-tone-0" data-bc-tilt>
     <div class="bc-dept-image"><img src="/bargchen-item-headphones.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><span class="bc-label" dir="ltr">01 / SOUND</span></div>
     <div class="bc-dept-info"><h3><button type="button" data-bc-category="دیجیتال">صدا و دیجیتال <span aria-hidden="true">←</span></button></h3><p>صدای همراه، از میز تا سفر</p><div class="bc-subcats"><button type="button" data-bc-item="1">هدفون بی‌سیم <span aria-hidden="true">↖</span></button><button type="button" data-bc-item="7">اسپیکر بلوتوثی <span aria-hidden="true">↖</span></button></div></div></article><article class="bc-dept bc-tone-1" data-bc-tilt>
@@ -1006,6 +1017,17 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
     <div class="bc-dept-info"><h3><button type="button" data-bc-category="مد و پوشاک">مد و استایل <span aria-hidden="true">←</span></button></h3><p>لوازم همراه برای استایل روزمره</p><div class="bc-subcats"><button type="button" data-bc-item="2">کیف دستی <span aria-hidden="true">↖</span></button><button type="button" data-bc-item="6">عینک آفتابی <span aria-hidden="true">↖</span></button></div></div></article><article class="bc-dept bc-tone-3" data-bc-tilt>
     <div class="bc-dept-image"><img src="/bargchen-item-mug.webp?v=1" width="512" height="400" loading="lazy" decoding="async" alt=""><span class="bc-label" dir="ltr">04 / EVERYDAY</span></div>
     <div class="bc-dept-info"><h3><button type="button" data-bc-category="شخصی">سبک زندگی <span aria-hidden="true">←</span></button></h3><p>چیزهای کوچک برای هر روز</p><div class="bc-subcats"><button type="button" data-bc-item="4">ماگ و نوشیدنی <span aria-hidden="true">↖</span></button><button type="button" data-bc-item="8">اکسسوری روزمره <span aria-hidden="true">↖</span></button></div></div></article></div></section>
+<section class="section special-deals" id="offers" hidden aria-label="محصولات تخفیف‌دار">
+  <div class="deals-shell">
+    <div class="deals-products">
+      <div class="deals-topline"><div><span class="kicker">BARGCHEN • SPECIAL DEALS</span><h2>پیشنهادهای ویژهٔ بارچین</h2><p>کالاهای دارای تخفیف فعلی <span class="timer" id="offerTimer" hidden></span></p><button type="button" class="bm-deals-all" onclick="resetFilters();onlyOff=true;syncControls();render();goBrowse('products')">دیدن همهٔ تخفیف‌ها ←</button></div>
+      <div class="deal-controls"><button type="button" class="deal-arrow" onclick="moveDeals(-1)" aria-label="قبلی">›</button><button type="button" class="deal-arrow" onclick="moveDeals(1)" aria-label="بعدی">‹</button></div></div>
+      <div class="deal-categories" id="dealCategories" aria-label="دسته‌بندی تخفیف‌ها"></div>
+      <div class="deal-track" id="offerGrid"></div>
+    </div>
+    <aside class="deals-promo"><div class="deals-percent">٪</div><span class="deals-eyebrow">فرصت خرید هوشمندانه</span><h3>تخفیف‌های<br>ویژه</h3><p>کالاهای منتخب با قیمت کمتر</p><strong id="dealCount">۰ محصول</strong><button type="button" onclick="resetFilters();onlyOff=true;syncControls();render();goBrowse('products')">مشاهده همه تخفیف‌ها ←</button></aside>
+  </div>
+</section>
 <div id="barg-browse" data-browse="products" aria-label="فهرست خرید بارچین">
  <div class="avenue-quarter avenue-collections">
 <section class="section" id="showroom">
@@ -1025,21 +1047,12 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 
 </div>
 <div class="avenue-quarter avenue-market">
-<section class="section special-deals" id="offers" hidden aria-label="محصولات تخفیف‌دار">
-  <div class="deals-shell">
-    <div class="deals-products">
-      <div class="deals-topline"><div><span class="kicker">BARGCHEN • SPECIAL DEALS</span><h2>جشنواره تخفیف‌های بارچین</h2><p>پیشنهادهای ویژه را بر اساس دسته‌بندی انتخاب کن <span class="timer" id="offerTimer" hidden></span></p></div>
-      <div class="deal-controls"><button type="button" class="deal-arrow" onclick="moveDeals(-1)" aria-label="قبلی">›</button><button type="button" class="deal-arrow" onclick="moveDeals(1)" aria-label="بعدی">‹</button></div></div>
-      <div class="deal-categories" id="dealCategories" aria-label="دسته‌بندی تخفیف‌ها"></div>
-      <div class="deal-track" id="offerGrid"></div>
-    </div>
-    <aside class="deals-promo"><div class="deals-percent">٪</div><span class="deals-eyebrow">فرصت خرید هوشمندانه</span><h3>تخفیف‌های<br>ویژه</h3><p>کالاهای منتخب با قیمت کمتر</p><strong id="dealCount">۰ محصول</strong><button type="button" onclick="document.getElementById('onlyOff').checked=true;onlyOff=true;render();goBrowse('products')">مشاهده همه تخفیف‌ها ←</button></aside>
-  </div>
-</section>
+
 
 <section class="section" id="products">
  <header class="catalog-title"><div><h1 tabindex="-1">محصولات بارچین</h1><p class="shop-intro" id="bc-catalog-intro">خانه و دکور، کالای دیجیتال و اکسسوری روزمره</p></div><span class="shop-count" id="resultCount" role="status"></span></header>
- <div class="shop-controls">
+<div class="bm-catalog-layout">
+ <details class="bm-filterbox" id="bm-filters" open><summary><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>فیلترهای خرید <span aria-hidden="true">⌄</span></summary> <div class="shop-controls">
   <div class="filters" role="group" aria-label="دسته‌بندی محصولات">
    <button type="button" class="active" data-category="همه" aria-pressed="true" onclick="filter('همه',this)">همه</button>
    <button type="button" data-category="خانه" aria-pressed="false" onclick="filter('خانه',this)">خانه و دکور</button>
@@ -1048,13 +1061,15 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
    <button type="button" data-category="شخصی" aria-pressed="false" onclick="filter('شخصی',this)">سبک زندگی</button>
   </div>
   <div class="toolbar">
-   <label>مرتب‌سازی <select id="sort"><option value="def">پیش‌فرض</option><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></label>
+
    <label class="price-filter"><span>سقف قیمت</span><input id="maxp" type="range" min="0" max="1500000" step="10000" value="1500000"><output id="maxpOut" for="maxp"></output></label>
    <label><input id="onlyOff" type="checkbox"> تخفیف‌دار</label>
    <button type="button" class="shop-clear" id="shop-clear" hidden onclick="resetFilters()">پاک کردن فیلترها</button>
   </div>
  </div>
- <div class="products" id="grid"></div>
+ </details>
+ <div class="bm-results"><div class="bm-results-sort"><label>مرتب‌سازی <select id="sort"><option value="def">پیش‌فرض</option><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></label></div><div class="products" id="grid"></div></div>
+</div>
 </section>
 
 <section class="section" id="recent" hidden>
@@ -1070,7 +1085,7 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
  <h2 id="bf-title">جزئیات از<br><em>هر زاویه.</em></h2>
  <p>هدفون، اسپیکر، چراغ و ماگ را بچرخان؛ از نزدیک ببین و بعد سراغ قفسه‌های فروشگاه برو.</p>
  <div class="bf-cta"><a class="bf-button bf-hot" href="#products">دیدن فروشگاه</a><button type="button" class="bf-button" id="bf-add">افزودن هدفون به سبد</button></div>
- <div class="bf-notice">مدل‌ها، رنگ‌ها و پرداخت‌ها نمایشی‌اند؛ عکس و قیمت هر کالا در کاتالوگ آمده است.</div></div>
+ <div class="bf-notice">مدل‌ها، رنگ‌ها و پرداخت‌ها نمایشی‌اند؛ تصویر نمایشی و قیمت هر کالا در کاتالوگ آمده است.</div></div>
  <div class="bf-right">
  <div class="bf-stage" id="bf-stage">
  <img class="bf-fallback" id="bf-fallback" src="/bargchen-item-headphones.webp" alt="نمای هدفون استودیویی بارچین" width="512" height="400" loading="lazy" decoding="async">
@@ -1092,18 +1107,20 @@ html.avenue-theme #pageV{background:linear-gradient(180deg,#0f2528df,#132b28c9 5
 </div>
 </main>
 
-<footer class="footer compact-footer" id="about">
- <div class="wrap"><nav aria-label="راهنمای خرید و قوانین">
-  <a href="#page-about">دربارهٔ بارچین</a>
-  <a href="#page-howto">راهنمای خرید</a>
-  <a href="#page-track">پیگیری سفارش</a>
-  <a href="#page-faq">پرسش‌های متداول</a>
-  <a href="#page-terms">قوانین</a>
-  <a href="#page-privacy">حریم خصوصی</a>
-  <a href="#page-returns">شرایط مرجوعی</a>
-  <a id="contact" href="#page-contact">تماس با ما</a>
- </nav><small>© ۲۰۲۶ بارچین</small><span id="enamad" class="enamad"></span></div>
+<footer class="footer compact-footer bm-footer" id="about">
+<div class="wrap"><div class="bm-footer-columns">
+ <section><h2>بارچین</h2><p>فروشگاه کالاهای خانه، دیجیتال و اکسسوری روزمره.</p><a id="contact" href="#page-contact">تماس با بارچین</a><a href="/magazine">مجله و راهنمای انتخاب</a></section>
+ <section><h2>راهنمای خرید</h2><a href="#page-howto">مراحل ثبت سفارش</a><a href="#page-track">پیگیری سفارش</a><a href="#page-faq">پرسش‌های متداول</a></section>
+ <section><h2>خدمات مشتریان</h2><a href="#page-returns">راهنمای مرجوعی</a><a href="#page-terms">راهنمای شرایط خرید</a><a href="#page-privacy">حریم خصوصی</a></section>
+</div><div class="bm-footer-end"><small>© ۲۰۲۶ بارچین</small><span id="enamad" class="enamad"></span><a href="#home">بازگشت به بالا ↑</a></div></div>
 </footer>
+<nav class="bm-mobile" aria-label="دسترسی سریع فروشگاه">
+ <a href="#home"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3z"/></svg>خانه</a>
+ <a href="#bc-departments"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>دسته‌ها</a>
+ <button type="button" aria-label="باز کردن سبد خرید" onclick="showCart()"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.4 11h10.7l2-7H7"/><circle cx="10" cy="19" r="1.2"/><circle cx="18" cy="19" r="1.2"/></svg>سبد <span id="count2" aria-hidden="true">۰</span></button>
+ <a href="#page-track"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v13H3zM15 10h3l3 4v4h-6"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>پیگیری</a>
+ <a href="#page-login" id="bm-account"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>حساب</a>
+</nav>
 
 <aside class="cart-panel" id="favPanel" aria-label="علاقه‌مندی‌ها">
  <div class="cart-head"><h3>علاقه‌مندی‌های شما</h3><button class="close" onclick="hideFav()" aria-label="بستن">✕</button></div>
@@ -1259,6 +1276,9 @@ function resetFilters(){
 let dealCategory='همه';
 function renderOffers(){
  const discounted=products.filter(x=>x.old&&x.old>x.p);
+ document.querySelectorAll('[data-bm-deals-link]').forEach(x=>x.hidden=!discounted.length);
+ document.querySelector('#offers .deal-controls').hidden=discounted.length<3;
+ document.getElementById('dealCategories').hidden=new Set(discounted.map(x=>x.c)).size<2;
  const section=document.getElementById('offers');section.hidden=!discounted.length;if(!discounted.length)return;
  const cats=['همه',...new Set(discounted.map(x=>x.c))];if(!cats.includes(dealCategory))dealCategory='همه';
  document.getElementById('dealCount').textContent=fnum(discounted.length)+' محصول';
@@ -1511,7 +1531,7 @@ const PAGES={
  forgot:{t:'فراموشی رمز عبور',h:()=>`<div class="pv-card"><p>بازیابی رمز نیازمند ارسال کد به موبایل یا ایمیل شماست و این کار به سرویس پیامک یا ایمیل فروشگاه وابسته است که هنوز وصل نشده.</p><p>تا آن موقع: اگر حساب را فقط روی همین دستگاه ساخته‌اید و رمز را فراموش کرده‌اید، می‌توانید با «ثبت‌نام» دوباره با شماره‌ای دیگر حساب بسازید. یا از <a href="#page-contact">راه‌های تماس</a> کمک بگیرید.</p><p><a href="#page-login">← بازگشت به ورود</a></p></div>`},
  account:{t:'حساب کاربری',h:()=>renderAccount()}
 };
-const browseSections=new Set(['showroom','offers','products','recent']);
+const browseSections=new Set(['showroom','products','recent']);
 let browseKey='',lastBaseHash='#home';
 function applyBrowse(h,scroll=false){
  const key=h.replace(/^#/,'');
@@ -1702,6 +1722,7 @@ function setErr(id,m){const e=document.getElementById(id);if(e)e.textContent=m}
 function busy(id,on,txt){const b=document.getElementById(id);if(!b)return;b.disabled=on;if(txt)b.textContent=on?'لطفاً صبر کنید…':txt}
 function updateAuthUI(){
  const a=document.getElementById('authBtn');if(!a)return;const u=sess();
+ const mobile=document.getElementById('bm-account');if(mobile)mobile.href=u?'#page-account':'#page-login';
  a.href=u?'#page-account':'#page-login';a.title=u?('حساب '+(u.name||'')):'ورود یا ثبت‌نام';a.setAttribute('aria-label',a.title);a.textContent=u?'✔':'☺';
 }
 async function remoteAuth(body){const r=await fetch(SHOP.authEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('http');return r.json()}
