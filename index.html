@@ -4,7 +4,7 @@
 <title>بارچین | مرجع گیاه‌شناسی و گیاهان دارویی ایران</title>
 <meta name="description" content="اطلس گیاهان ایران، فهرست پژوهشی ۷۰ مدخل، پراکندگی گیاهان و منابع علمی.">
 <link rel="canonical" href="https://bargchen.ir/">
-<link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<link rel="stylesheet" href="style.css"></head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a>
 <header class="site-header"><div class="shell nav"><a href="#" class="brand" aria-label="بارچین - خانه"><span class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 40C23 24 10 15 5 9c16 0 25 8 19 24M24 38C25 20 33 10 43 5c0 15-7 27-19 29" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 42V28" stroke="currentColor" stroke-width="2.6"/></svg></span><span>بارچین <small>BARGCHEN · BOTANICA</small></span></a>
@@ -23,4 +23,27 @@
 <details class="pdf-reader"><summary>نمایش گزارش در همین صفحه</summary><iframe title="گزارش تحقیقات گیاهان دارویی" loading="lazy" src="research.pdf"></iframe><a href="research.pdf" target="_blank" rel="noopener">اگر گزارش نمایش داده نشد، سند را باز کنید.</a></details></div></section>
 <section id="sources" class="shell section"><div class="eyebrow">03 / EVIDENCE & CONSERVATION</div><h2>منابع علمی و حفاظت</h2><div class="source-grid"><article><h3>شواهد را بشناسیم</h3><p>دانش سنتی و مطالعات آزمایشگاهی با شواهد بالینی یکسان نیستند. گزارش ارسالی آموزشی است و یافته‌های آن مستقلاً به‌روزرسانی نشده‌اند.</p><a href="research.pdf#page=14" target="_blank" rel="noopener">منابع علمی گزارش ←</a></article><article><h3>ایمنی پیش از هر چیز</h3><p>طبیعی بودن به معنی بی‌خطر بودن نیست. اطلاعات سایت جایگزین تشخیص، تجویز یا توصیه متخصص نیست. گیاه ناشناخته را مصرف نکنید.</p><a href="research.pdf#page=13" target="_blank" rel="noopener">هشدارها و ملاحظات ←</a></article><article><h3>حفاظت از تنوع زیستی</h3><p>حفظ زیستگاه و پرهیز از برداشت بی‌رویه، بخش جدایی‌ناپذیر شناخت گیاهان است.</p><a href="research.pdf#page=14" target="_blank" rel="noopener">بخش حفاظت گزارش ←</a></article></div></section>
 </main><footer><div class="shell footer-inner"><div><strong>بارچین</strong><p>مرجع گیاه‌شناسی و پژوهش‌های گیاهی ایران</p></div><div><a href="#atlas">اطلس</a> · <a href="#research">گزارش</a> · <a href="#sources">منابع</a></div><small>محتوا صرفاً برای مطالعه و آموزش است.</small></div></footer>
+<script>
+const cfg={q:document.getElementById('query'),c:document.getElementById('category'),r:document.getElementById('results'),n:document.getElementById('result-count')};
+const norm=s=>String(s).toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,'').replace(/[\u064b-\u065f]/g,'').replace(/\s+/g,' ').trim();
+const fa=n=>n.toLocaleString('fa-IR');
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+let plants=[];
+function render(){
+ const q=norm(cfg.q.value),cat=cfg.c.value;
+ const filtered=plants.filter(p=>(!cat||p.category===cat)&&norm([p.name,p.scientific,p.region,p.part].join(' ')).includes(q));cfg.n.textContent=fa(filtered.length)+' مدخل';cfg.r.replaceChildren();
+ if(!filtered.length){cfg.r.append(el('div','empty','گیاهی با این جست‌وجو پیدا نشد.'));return}
+ for(const p of filtered){
+  const card=el('article','plant'),top=el('div','top');top.append(el('span','category',p.category),el('span','icon','✳'));card.append(top,el('h3','',p.name));
+  const lab=el('div','scientific',p.scientific);lab.setAttribute('lang','la');card.append(lab);
+  if(p.region)card.append(el('p','', 'پراکندگی گزارش‌شده: '+p.region));
+  if(p.part)card.append(el('p','', 'بخش مورد مطالعه: '+p.part));
+  const link=el('a','','مشاهده مدخل در گزارش · ص '+fa(p.page)+' ←');link.href='research.pdf#page='+p.page;link.target='_blank';link.rel='noopener';card.append(link);cfg.r.append(card);
+ }
+}
+cfg.q.addEventListener('input',render);cfg.c.addEventListener('change',render);
+document.getElementById('reset').addEventListener('click',()=>{cfg.q.value='';cfg.c.value='';render();cfg.q.focus()});
+fetch('plants.json').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(d=>{plants=d;for(const cat of new Set(plants.map(e=>e.category))){const opt=el('option','',cat);opt.value=cat;cfg.c.append(opt)}render()}).catch(()=>{cfg.r.append(el('div','empty','فهرست بارگیری نشد. گزارش کامل از بخش پژوهش‌ها قابل دریافت است.'))});
+
+</script>
 </body></html>
