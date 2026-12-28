@@ -4,7 +4,7 @@
 <title>بارچین | مرجع گیاه‌شناسی و گیاهان دارویی ایران</title>
 <meta name="description" content="اطلس گیاهان ایران، فهرست پژوهشی ۷۰ مدخل، پراکندگی گیاهان و منابع علمی.">
 <link rel="canonical" href="https://bargchen.ir/">
-<link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="style.css?v=photos1"></head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a>
 <header class="site-header"><div class="shell nav"><a href="#" class="brand" aria-label="بارچین - خانه"><span class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 40C23 24 10 15 5 9c16 0 25 8 19 24M24 38C25 20 33 10 43 5c0 15-7 27-19 29" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 42V28" stroke="currentColor" stroke-width="2.6"/></svg></span><span>بارچین <small>BARGCHEN · BOTANICA</small></span></a>
@@ -17,7 +17,7 @@
 <section class="stats shell" aria-label="آمار گزارش"><div><strong>۷۰</strong><span>مدخل گیاهی مستند در گزارش</span></div><div><strong>۳۲</strong><span>مدخل کمترشناخته‌شده</span></div><div><strong>۶</strong><span>سند پژوهشی ادغام‌شده</span></div><div><strong>۱۵</strong><span>صفحه گزارش کامل</span></div></section>
 <section id="atlas" class="shell section"><div class="section-head"><div><div class="eyebrow">01 / HERBARIUM</div><h2>اطلس گیاهان دارویی</h2><p>نام فارسی، نام علمی یا استان را جست‌وجو کنید. هر مدخل به صفحهٔ مربوطه در گزارش منبع پیوند دارد.</p></div><span class="tag" id="result-count" aria-live="polite">۷۰ مدخل</span></div>
 <div class="search-box"><label for="query">جست‌وجوی گیاه</label><input id="query" type="search" placeholder="مثلاً زعفران، Mentha یا کرمان" autocomplete="off"><label for="category">دسته‌بندی گزارش</label><select id="category"><option value="">همه دسته‌ها</option></select><button id="reset" class="button secondary compact">پاک کردن</button></div>
-<div class="notice">دسته‌بندی‌ها و نام‌ها از گزارش ارسالی استخراج شده‌اند؛ اشاره به بخش مورد مطالعه، به‌معنای توصیه به مصرف یا اثر درمانی قطعی نیست.</div><div id="results" class="grid" aria-live="polite"></div></section>
+<div class="notice">۶۷ مدخل دارای عکس مستند یا نمونه هرباریومی هستند. نام گونه، منبع و مجوز هر تصویر درج شده است. دسته‌بندی‌ها و نام‌ها از گزارش ارسالی استخراج شده‌اند؛ اشاره به بخش مورد مطالعه، به‌معنای توصیه به مصرف یا اثر درمانی قطعی نیست.</div><div id="results" class="grid" aria-live="polite"></div></section>
 <section id="research" class="report"><div class="shell section"><div class="section-head"><div><div class="eyebrow">02 / RESEARCH LIBRARY</div><h2>مجموعه تحقیقات گیاهان دارویی ایران</h2><p>مطالعهٔ آنلاین یا دریافت نسخه اصلی گزارش تلفیقی.</p></div><a class="button" href="research.pdf" download>دانلود PDF</a></div>
 <div class="report-grid"><article class="report-card"><span class="eyebrow">نسخه کامل · ۱۵ صفحه</span><h3>از دانش سنتی<br>تا توسعه دارو</h3><p>بانک گیاهان، اطلس پراکندگی، سطح شواهد، وضعیت داروسازی و گزینه‌های پژوهشی پماد گیاهی.</p><a class="button secondary" href="research.pdf" target="_blank" rel="noopener">باز کردن سند اصلی</a></article><div class="toc"><h3>فهرست بخش‌ها</h3><a href="research.pdf#page=2" target="_blank" rel="noopener"><span>۰۱</span> مقدمه، پیشینه و مبانی علمی <small>ص ۲</small></a><a href="research.pdf#page=3" target="_blank" rel="noopener"><span>۰۲</span> بانک جامع گیاهان و وضعیت داروسازی <small>ص ۳</small></a><a href="research.pdf#page=7" target="_blank" rel="noopener"><span>۰۳</span> اطلس گیاهان کمترشناخته و پراکندگی <small>ص ۷</small></a><a href="research.pdf#page=9" target="_blank" rel="noopener"><span>۰۴</span> تحقیقات و شواهد توسعه دارویی <small>ص ۹</small></a><a href="research.pdf#page=11" target="_blank" rel="noopener"><span>۰۵</span> پژوهش توسعه پماد گیاهی <small>ص ۱۱</small></a><a href="research.pdf#page=13" target="_blank" rel="noopener"><span>۰۶</span> ایمنی، حفاظت و منابع <small>ص ۱۳</small></a></div></div>
 <details class="pdf-reader"><summary>نمایش گزارش در همین صفحه</summary><iframe title="گزارش تحقیقات گیاهان دارویی" loading="lazy" src="research.pdf"></iframe><a href="research.pdf" target="_blank" rel="noopener">اگر گزارش نمایش داده نشد، سند را باز کنید.</a></details></div></section>
@@ -34,7 +34,24 @@ function render(){
  const filtered=plants.filter(p=>(!cat||p.category===cat)&&norm([p.name,p.scientific,p.region,p.part].join(' ')).includes(q));cfg.n.textContent=fa(filtered.length)+' مدخل';cfg.r.replaceChildren();
  if(!filtered.length){cfg.r.append(el('div','empty','گیاهی با این جست‌وجو پیدا نشد.'));return}
  for(const p of filtered){
-  const card=el('article','plant'),top=el('div','top');top.append(el('span','category',p.category),el('span','icon','✳'));card.append(top,el('h3','',p.name));
+  const card=el('article','plant'),top=el('div','top');top.append(el('span','category',p.category),el('span','icon','✳'));
+  const figure=el('figure','plant-photo');
+  if (p.photo) {
+   const photo=p.photo;
+   const img=el('img','plant-image');img.src=photo.path;img.alt=p.name+' · '+photo.taxon;img.loading='lazy';img.decoding='async';
+   if(photo.kind==='نمونه هرباریومی')img.className+=' herbarium';
+   img.addEventListener('error',()=>{img.hidden=true;figure.prepend(el('div','photo-unavailable','تصویر فعلاً بارگیری نشد.'))},{once:true});
+   const photoLink=el('a','photo-open');photoLink.href=photo.source;photoLink.target='_blank';photoLink.rel='noopener noreferrer';photoLink.setAttribute('aria-label','مشاهده منبع تصویر '+p.name);photoLink.append(img);
+   const caption=el('figcaption','photo-caption',photo.kind+' · '+photo.taxon);
+   const details=el('details','photo-credit'),summary=el('summary','','منبع و مجوز تصویر');
+   const source=el('a','',photo.provider); source.href=photo.source;source.target='_blank';source.rel='noopener noreferrer';
+   const lic=el('a','',photo.license);lic.href=photo.licenseUrl;lic.target='_blank';lic.rel='noopener noreferrer';
+   details.append(summary,el('div','credit-author',photo.author),source,' · ',lic,el('div','credit-adjustment','تصویر برای نمایش وب کوچک شده است.'));
+   figure.append(photoLink,caption,details);
+  } else {
+   figure.append(el('div','photo-unavailable','✳'),el('figcaption','photo-caption',p.photoStatus||'تصویر معتبر این گونه هنوز ثبت نشده است.'));
+  }
+  card.append(figure,top,el('h3','',p.name));
   const lab=el('div','scientific',p.scientific);lab.setAttribute('lang','la');card.append(lab);
   if(p.region)card.append(el('p','', 'پراکندگی گزارش‌شده: '+p.region));
   if(p.part)card.append(el('p','', 'بخش مورد مطالعه: '+p.part));
@@ -43,7 +60,7 @@ function render(){
 }
 cfg.q.addEventListener('input',render);cfg.c.addEventListener('change',render);
 document.getElementById('reset').addEventListener('click',()=>{cfg.q.value='';cfg.c.value='';render();cfg.q.focus()});
-fetch('plants.json').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(d=>{plants=d;for(const cat of new Set(plants.map(e=>e.category))){const opt=el('option','',cat);opt.value=cat;cfg.c.append(opt)}render()}).catch(()=>{cfg.r.append(el('div','empty','فهرست بارگیری نشد. گزارش کامل از بخش پژوهش‌ها قابل دریافت است.'))});
+fetch('/plants.json?v=photos2').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(d=>{plants=d;for(const cat of new Set(plants.map(e=>e.category))){const opt=el('option','',cat);opt.value=cat;cfg.c.append(opt)}render()}).catch(()=>{cfg.r.append(el('div','empty','فهرست بارگیری نشد. گزارش کامل از بخش پژوهش‌ها قابل دریافت است.'))});
 
 </script>
 </body></html>

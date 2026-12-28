@@ -4,3 +4,15 @@
 @media(max-width:950px){.nav{flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:12px}.nav nav{order:3;flex-basis:100%;justify-content:flex-start;gap:22px}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:42px;gap:3%}.search-box{grid-template-columns:1fr 1fr}.search-box label{display:none}.search-box button{grid-column:1/-1}.report-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:630px){.hero{grid-template-columns:1fr;gap:25px}.hero h1{font-size:43px}.illustration{max-width:370px;width:100%;margin:auto}.site-header .nav .button{font-size:12px;padding-inline:10px}.nav nav{justify-content:space-between;gap:4px}.nav nav a{font-size:12px}.stats{grid-template-columns:repeat(2,1fr)}.stats div{border-bottom:0}.stats div:nth-child(2){border-inline-end:0}.stats div:nth-child(n+3){border-bottom:1px solid var(--line)}.section{padding-block:40px}.section-head{align-items:flex-start;flex-wrap:wrap}.grid{grid-template-columns:1fr}.plant{min-height:170px}.report-grid,.source-grid{grid-template-columns:1fr}.search-box{grid-template-columns:1fr}.search-box button{grid-column:auto}.actions .button{white-space:normal;font-size:14px;padding-inline:14px}.report-card,.toc{padding:20px}.toc a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.plant-photo{margin:0 0 4px;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#edf0e6}
+.plant-photo .photo-open{display:block;margin:0;text-decoration:none}
+.plant-image{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e9ecdf}
+.plant-image.herbarium{object-fit:contain;background:#e1dfd3}
+.plant-image[hidden]{display:none}
+.photo-caption{font-size:11px;padding:7px 10px;color:var(--muted);overflow-wrap:anywhere;line-height:1.6}
+.photo-credit{padding:1px 10px 8px;font-size:11px;overflow-wrap:anywhere;color:var(--muted)}
+.photo-credit summary{cursor:pointer;color:var(--green)}
+.photo-credit a{font-size:11px;font-weight:500}
+.credit-author,.credit-adjustment{font-size:11px;line-height:1.7}
+.photo-unavailable{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(ellipse,#f1f3eb,#dae5d5);color:#64826a;font-size:48px;padding:16px;text-align:center}

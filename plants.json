@@ -5,7 +5,18 @@
     "category": "اعصاب و آرامش",
     "page": 3,
     "part": "کلاله",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Crocus_sativus2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Crocus_sativus2.jpg",
+      "author": "KENPEI",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "taxon": "Crocus sativus",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-01.webp"
+    }
   },
   {
     "name": "گل محمدی",
@@ -13,7 +24,18 @@
     "category": "اعصاب و آرامش",
     "page": 3,
     "part": "گلبرگ، گلاب و اسانس",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_%28%22making_Rosewater%22%29_-_Ghamsar-_Kashan-_Iran_19.jpg/960px-%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_%28%22making_Rosewater%22%29_-_Ghamsar-_Kashan-_Iran_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B1%D8%A7%D8%B3%D9%85_%DA%AF%D9%84%D8%A7%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C_%D8%AF%D8%B1_%D9%82%D9%85%D8%B5%D8%B1_%DA%A9%D8%A7%D8%B4%D8%A7%D9%86_Golabgiri_(%22making_Rosewater%22)_-_Ghamsar-_Kashan-_Iran_19.jpg",
+      "author": "Mostafameraji",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taxon": "Rosa × damascena",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-02.webp"
+    }
   },
   {
     "name": "گل گاوزبان ایرانی",
@@ -21,7 +43,18 @@
     "category": "اعصاب و آرامش",
     "page": 3,
     "part": "گلبرگ",
-    "region": "گلستان، آذربایجان شرقی و غربی، مازندران، گیلان، همدان"
+    "region": "گلستان، آذربایجان شرقی و غربی، مازندران، گیلان، همدان",
+    "photo": {
+      "url": "https://w3id.org/dbg/images/KHD00073564.JPG",
+      "source": "https://www.gbif.org/occurrence/3067058365",
+      "author": "Public Domain",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Echium amoenum",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-03.webp"
+    }
   },
   {
     "name": "بادرنجبویه",
@@ -29,7 +62,18 @@
     "category": "اعصاب و آرامش",
     "page": 3,
     "part": "برگ",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Lemon_balm_plant.jpg/960px-Lemon_balm_plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Lemon_balm_plant.jpg",
+      "author": "Amitchell125",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taxon": "Melissa officinalis",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-04.webp"
+    }
   },
   {
     "name": "سنبل‌الطیب",
@@ -37,7 +81,18 @@
     "category": "اعصاب و آرامش",
     "page": 3,
     "part": "ریشه و ریزوم",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg/960px-Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg",
+      "author": "Ivar Leidus",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taxon": "Valeriana officinalis",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-05.webp"
+    }
   },
   {
     "name": "اسطوخودوس",
@@ -45,7 +100,18 @@
     "category": "اعصاب و آرامش",
     "page": 3,
     "part": "گل و اسانس",
-    "region": ""
+    "region": "",
+    "photo": {
+      "path": "plant-photos/plant-06.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Starr_070621-7411_Lavandula_angustifolia.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Starr_070621-7411_Lavandula_angustifolia.jpg",
+      "author": "Forest & Kim Starr",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "taxon": "Lavandula angustifolia",
+      "kind": "عکس گیاه زنده",
+      "provider": "Wikimedia Commons"
+    }
   },
   {
     "name": "بابونه آلمانی",
@@ -53,7 +119,18 @@
     "category": "اعصاب و آرامش",
     "page": 4,
     "part": "گل‌آذین",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Matricaria_February_2008-1.jpg/960px-Matricaria_February_2008-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Matricaria_February_2008-1.jpg",
+      "author": "Alvesgaspar",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "taxon": "Matricaria chamomilla",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-07.webp"
+    }
   },
   {
     "name": "نعناع فلفلی",
@@ -61,7 +138,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "برگ و اسانس",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/721844887/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/393794070",
+      "author": "(c) Rocío Esmeralda Pose, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Mentha × piperita",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-08.webp"
+    }
   },
   {
     "name": "آویشن معمولی / اسپانیایی",
@@ -69,7 +157,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "اندام هوایی، اسانس",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Thymus_vulgaris1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Thymus_vulgaris1.JPG",
+      "author": "Henry Brisse (upload by user:Abalg)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "taxon": "Thymus vulgaris",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-09.webp"
+    }
   },
   {
     "name": "آویشن شیرازی",
@@ -77,7 +176,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "سرشاخه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00046328/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/574882189",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Zataria multiflora",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-10.webp"
+    }
   },
   {
     "name": "شیرین‌بیان",
@@ -85,7 +195,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "ریشه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/279070165/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/161454795",
+      "author": "(c) Ane Hos, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Glycyrrhiza glabra",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-11.webp"
+    }
   },
   {
     "name": "رازیانه",
@@ -93,7 +214,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "میوه/ بذر",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/728691608/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/397306634",
+      "author": "(c) zebedeugalinha, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Foeniculum vulgare",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-12.webp"
+    }
   },
   {
     "name": "زیره سبز",
@@ -101,7 +233,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "میوه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173052321/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/103403436",
+      "author": "no rights reserved",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Cuminum cyminum",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-13.webp"
+    }
   },
   {
     "name": "زیره سیاه / کاراوی",
@@ -109,7 +252,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "میوه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/681300190/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/372822830",
+      "author": "no rights reserved",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Carum carvi",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-14.webp"
+    }
   },
   {
     "name": "ختمی",
@@ -117,7 +271,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "ریشه و برگ",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/22404132/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/15014128",
+      "author": "(c) Conrad Altmann, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Althaea officinalis",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-15.webp"
+    }
   },
   {
     "name": "پنیرک",
@@ -125,7 +290,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "گل و برگ",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/727341743/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/396616204",
+      "author": "(c) Gianni Del Bufalo bygdb, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Malva sylvestris",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-16.webp"
+    }
   },
   {
     "name": "اسفرزه",
@@ -133,7 +309,18 @@
     "category": "گوارش و تنفس",
     "page": 4,
     "part": "پوسته و دانه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/193156551/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/114382929",
+      "author": "(c) Ian Z McFaul, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Plantago ovata",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-17.webp"
+    }
   },
   {
     "name": "بارهنگ",
@@ -141,7 +328,18 @@
     "category": "گوارش و تنفس",
     "page": 5,
     "part": "برگ و دانه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "path": "plant-photos/plant-18.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/20130903Plantago_major.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:20130903Plantago_major.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Plantago major",
+      "kind": "عکس گیاه زنده",
+      "provider": "Wikimedia Commons"
+    }
   },
   {
     "name": "خاکشیر",
@@ -149,7 +347,18 @@
     "category": "گوارش و تنفس",
     "page": 5,
     "part": "دانه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/135176848/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/82366832",
+      "author": "(c) Oleg Kosterin, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Descurainia sophia",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-19.webp"
+    }
   },
   {
     "name": "کاسنی",
@@ -157,7 +366,18 @@
     "category": "گوارش و تنفس",
     "page": 5,
     "part": "ریشه، برگ و عرق",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4438199/medium.jpeg",
+      "source": "https://www.inaturalist.org/observations/3800153",
+      "author": "(c) aarongunnar, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Cichorium intybus",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-20.webp"
+    }
   },
   {
     "name": "آنغوزه",
@@ -165,7 +385,18 @@
     "category": "گوارش و تنفس",
     "page": 5,
     "part": "صمغ رزینی",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/501335080/medium.jpeg",
+      "source": "https://www.inaturalist.org/observations/279189960",
+      "author": "(c) kirinzi, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Ferula assa-foetida",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-21.webp"
+    }
   },
   {
     "name": "بومادران",
@@ -173,7 +404,18 @@
     "category": "گوارش و تنفس",
     "page": 5,
     "part": "اندام هوایی گلدار",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Achillea_millefolium_%28bright%29.jpg/960px-Achillea_millefolium_%28bright%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Achillea_millefolium_(bright).jpg",
+      "author": "SAplants",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taxon": "Achillea millefolium",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-22.webp"
+    }
   },
   {
     "name": "مریم‌گلی",
@@ -181,7 +423,18 @@
     "category": "گوارش و تنفس",
     "page": 5,
     "part": "برگ",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/%28MHNT%29_Salvia_officinalis_flowers.jpg/960px-%28MHNT%29_Salvia_officinalis_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:(MHNT)_Salvia_officinalis_flowers.jpg",
+      "author": "Didier Descouens",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taxon": "Salvia officinalis",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-23.webp"
+    }
   },
   {
     "name": "مرزه خوزستانی",
@@ -189,7 +442,18 @@
     "category": "گوارش و تنفس",
     "page": 5,
     "part": "اندام هوایی",
-    "region": "خوزستان"
+    "region": "خوزستان",
+    "photo": {
+      "path": "plant-photos/plant-24.webp",
+      "url": "https://mdpi-res.com/antioxidants/antioxidants-09-01273/article_deploy/html/images/antioxidants-09-01273-g003-550.jpg",
+      "source": "https://doi.org/10.3390/antiox9121273",
+      "author": "Khojasteh et al. (2020), Fig. 3",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Satureja khuzistanica",
+      "kind": "عکس گیاه زنده",
+      "provider": "Antioxidants"
+    }
   },
   {
     "name": "شنبلیله",
@@ -197,7 +461,18 @@
     "category": "متابولیسم و کاربردهای عمومی",
     "page": 5,
     "part": "دانه و برگ",
-    "region": ""
+    "region": "",
+    "photo": {
+      "path": "plant-photos/plant-25.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Trigonella_foenum-graecum_kz06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Trigonella_foenum-graecum_kz06.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "taxon": "Trigonella foenum-graecum",
+      "kind": "عکس گیاه زنده",
+      "provider": "Wikimedia Commons"
+    }
   },
   {
     "name": "سیاه‌دانه",
@@ -205,7 +480,18 @@
     "category": "متابولیسم و کاربردهای عمومی",
     "page": 5,
     "part": "دانه و روغن",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Nsativa001Wien.jpg/960px-Nsativa001Wien.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Nsativa001Wien.jpg",
+      "author": "AndreHolz at English Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "taxon": "Nigella sativa",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-26.webp"
+    }
   },
   {
     "name": "انار",
@@ -213,7 +499,18 @@
     "category": "متابولیسم و کاربردهای عمومی",
     "page": 5,
     "part": "پوست، دانه، آب‌میوه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pomegranate_Juice_%282019%29.jpg/960px-Pomegranate_Juice_%282019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg",
+      "author": "Augustus Binu : flickr",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "taxon": "Punica granatum",
+      "kind": "تصویر میوه و فرآورده",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-27.webp"
+    }
   },
   {
     "name": "زرشک",
@@ -221,7 +518,18 @@
     "category": "متابولیسم و کاربردهای عمومی",
     "page": 5,
     "part": "میوه؛ ریشه در برخی سنت‌ها",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/518883735/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/288526970",
+      "author": "(c) Tom Norton, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Berberis vulgaris",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-28.webp"
+    }
   },
   {
     "name": "کندر",
@@ -229,7 +537,18 @@
     "category": "متابولیسم و کاربردهای عمومی",
     "page": 6,
     "part": "صمغ",
-    "region": ""
+    "region": "",
+    "photo": {
+      "path": "plant-photos/plant-29.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Boswellia_sacra_in_Wadi_Dowkah_%28Dhofar%29.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Boswellia_sacra_in_Wadi_Dowkah_%28Dhofar%29.JPG",
+      "author": "Mauro Raffaelli",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "taxon": "Boswellia sacra",
+      "kind": "عکس گیاه زنده",
+      "provider": "Wikimedia Commons"
+    }
   },
   {
     "name": "گزنه",
@@ -237,7 +556,18 @@
     "category": "متابولیسم و کاربردهای عمومی",
     "page": 6,
     "part": "برگ و ریشه",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Fen_nettle_%28Urtica_dioica_ssp._galeopsifolia%29_-_geograph.org.uk_-_5423125.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source": "https://commons.wikimedia.org/wiki/File:Fen_nettle_(Urtica_dioica_ssp._galeopsifolia)_-_geograph.org.uk_-_5423125.jpg",
+      "author": "Evelyn Simak",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "taxon": "Urtica dioica",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-30.webp"
+    }
   },
   {
     "name": "سنجد",
@@ -245,7 +575,18 @@
     "category": "متابولیسم و کاربردهای عمومی",
     "page": 6,
     "part": "میوه، گل و برگ",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Korina_2012-05-15_Elaeagnus_angustifolia_1.jpg/960px-Korina_2012-05-15_Elaeagnus_angustifolia_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "https://commons.wikimedia.org/wiki/File:Korina_2012-05-15_Elaeagnus_angustifolia_1.jpg",
+      "author": "Katrin Schneider / korina.info",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taxon": "Elaeagnus angustifolia",
+      "kind": "تصویر گونه",
+      "provider": "Wikimedia Commons",
+      "path": "plant-photos/plant-31.webp"
+    }
   },
   {
     "name": "خارشتر",
@@ -253,7 +594,18 @@
     "category": "متابولیسم و کاربردهای عمومی",
     "page": 6,
     "part": "عرق و ترنجبین",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/317861250/medium.jpeg",
+      "source": "https://www.inaturalist.org/observations/182317664",
+      "author": "(c) Eleftherios Katsillis, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Alhagi graecorum",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-32.webp"
+    }
   },
   {
     "name": "کلوس / کرفس کوهی",
@@ -261,7 +613,18 @@
     "category": "بومی، کمترشناخته و پرخطر",
     "page": 6,
     "part": "برگ، ساقه، بذر",
-    "region": "چهارمحال‌وبختیاری و اصفهان"
+    "region": "چهارمحال‌وبختیاری و اصفهان",
+    "photo": {
+      "path": "plant-photos/plant-33.webp",
+      "url": "https://journals.plos.org/plosone/article/figure/image?size=large&id=10.1371/journal.pone.0321167.g001",
+      "source": "https://doi.org/10.1371/journal.pone.0321167.g001",
+      "author": "Farzaneh Khajoei Nasab & Amin Zeraatkar (2025), Fig. 1d; panel cropped",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Kelussia odoratissima",
+      "kind": "عکس طبیعت",
+      "provider": "PLOS ONE"
+    }
   },
   {
     "name": "بادرشبو / ترخون محلی",
@@ -269,7 +632,8 @@
     "category": "بومی، کمترشناخته و پرخطر",
     "page": 6,
     "part": "برگ",
-    "region": ""
+    "region": "",
+    "photoStatus": "نام علمی در گزارش مشخص نیست؛ تصویر نسبت داده نشده است."
   },
   {
     "name": "خواجه‌باشی",
@@ -277,7 +641,18 @@
     "category": "بومی، کمترشناخته و پرخطر",
     "page": 6,
     "part": "در منابع مشخص نشده",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/368292212/medium.jpg",
+      "source": "https://www.inaturalist.org/observations/208184518",
+      "author": "(c) Andrew R., some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Onopordum acanthium",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-35.webp"
+    }
   },
   {
     "name": "اویار سلام",
@@ -285,7 +660,18 @@
     "category": "بومی، کمترشناخته و پرخطر",
     "page": 6,
     "part": "در گزارش مشخص نشده",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/150247857/medium.jpeg",
+      "source": "https://www.inaturalist.org/observations/90859232",
+      "author": "(c) chiuluan, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Cyperus rotundus",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-36.webp"
+    }
   },
   {
     "name": "اسپند",
@@ -293,7 +679,18 @@
     "category": "بومی، کمترشناخته و پرخطر",
     "page": 6,
     "part": "دانه، دود ( سنتی)",
-    "region": ""
+    "region": "",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171968752/medium.jpeg",
+      "source": "https://www.inaturalist.org/observations/102825613",
+      "author": "(c) Oleksandr Shynder, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Peganum harmala",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-37.webp"
+    }
   },
   {
     "name": "افدرا",
@@ -301,7 +698,18 @@
     "category": "بومی، کمترشناخته و پرخطر",
     "page": 6,
     "part": "در گزارش مشخص نشده",
-    "region": ""
+    "region": "",
+    "photo": {
+      "path": "plant-photos/plant-38.webp",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/139992504/medium.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ephedra_major_139992504.jpg",
+      "author": "Abdenour Kheloufi",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Ephedra major",
+      "kind": "عکس طبیعت",
+      "provider": "Wikimedia Commons / iNaturalist"
+    }
   },
   {
     "name": "بادرنجبویه کوهی",
@@ -309,7 +717,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی",
-    "region": "کرمان"
+    "region": "کرمان",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00954027/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/3312521417",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Dracocephalum polychaetum",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-39.webp"
+    }
   },
   {
     "name": "بادرنجبویه دنایی / زرین‌گیاه",
@@ -317,7 +736,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی، برگ و گل",
-    "region": "اصفهان، فارس، یاسوج، مازندران، گلستان، همدان، سمنان، تهران"
+    "region": "اصفهان، فارس، یاسوج، مازندران، گلستان، همدان، سمنان، تهران",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00954028/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/3312521419",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Dracocephalum kotschyi",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-40.webp"
+    }
   },
   {
     "name": "مهرخوش",
@@ -325,7 +755,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "برگ و اندام هوایی",
-    "region": "هرمزگان، پیرامون بندرعباس"
+    "region": "هرمزگان، پیرامون بندرعباس",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00319679/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/574747819",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Salvia majdae",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-41.webp"
+    }
   },
   {
     "name": "گل گاوزبان خوزستانی",
@@ -333,7 +774,8 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "گلبرگ",
-    "region": "خوزستان"
+    "region": "خوزستان",
+    "photoStatus": "تصویر مستند با مجوز باز هنوز پیدا نشده است."
   },
   {
     "name": "مرزه اورامانی",
@@ -341,7 +783,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی",
-    "region": "کردستان"
+    "region": "کردستان",
+    "photo": {
+      "path": "plant-photos/plant-43.webp",
+      "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/adansonia2024v46a7.pdf",
+      "source": "https://doi.org/10.5281/zenodo.11058079",
+      "author": "Firouzeh Bordbar & Mansour Mirtadzadini (2024), Fig. 1B, cropped",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Satureja avromanica",
+      "kind": "عکس گیاه زنده",
+      "provider": "Adansonia / Plazi"
+    }
   },
   {
     "name": "مرزه کرمانشاهی",
@@ -349,7 +802,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی",
-    "region": "کرمانشاه"
+    "region": "کرمانشاه",
+    "photo": {
+      "path": "plant-photos/plant-44.webp",
+      "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/adansonia2024v46a7.pdf",
+      "source": "https://doi.org/10.5281/zenodo.11058079",
+      "author": "Firouzeh Bordbar & Mansour Mirtadzadini (2024), Fig. 1D, cropped; S. kermanshahensis synonymized by this study",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Satureja bachtiarica",
+      "kind": "تصویر با نام مترادف در پژوهش ۲۰۲۴",
+      "provider": "Adansonia / Plazi"
+    }
   },
   {
     "name": "مرزه تالشی",
@@ -357,7 +821,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی",
-    "region": "گیلان، اردبیل"
+    "region": "گیلان، اردبیل",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/320570981/medium.jpeg",
+      "source": "https://www.inaturalist.org/observations/183723347",
+      "author": "(c) Roman Titov, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Satureja intermedia",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-45.webp"
+    }
   },
   {
     "name": "بومادران شیرازی",
@@ -365,7 +840,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی گلدار",
-    "region": "سیستان‌وبلوچستان، فارس، هرمزگان، خوزستان، کرمان"
+    "region": "سیستان‌وبلوچستان، فارس، هرمزگان، خوزستان، کرمان",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00582443/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/574880274",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Achillea eriophora",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-46.webp"
+    }
   },
   {
     "name": "بومادران بختیاری",
@@ -373,7 +859,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی گلدار",
-    "region": "لرستان، اصفهان، چهارمحال‌وبختیاری، فارس"
+    "region": "لرستان، اصفهان، چهارمحال‌وبختیاری، فارس",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW0749523/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/1697866914",
+      "author": "ELAR corporation (Moscow, Russia)",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Achillea kellalensis",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-47.webp"
+    }
   },
   {
     "name": "بومادران دماوندی",
@@ -381,7 +878,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی گلدار",
-    "region": "آذربایجان شرقی و غربی، تهران"
+    "region": "آذربایجان شرقی و غربی، تهران",
+    "photo": {
+      "url": "https://collections.nmnh.si.edu/media/?i=11696356&h=2000",
+      "source": "https://www.gbif.org/occurrence/1456082108",
+      "author": "Conveyor Belt",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Achillea aucheri",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-48.webp"
+    }
   },
   {
     "name": "خوشاریزه کوهستانی",
@@ -389,7 +897,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی",
-    "region": "همدان، لرستان، کهگیلویه‌وبویراحمد، فارس، چهارمحال‌وبختیاری"
+    "region": "همدان، لرستان، کهگیلویه‌وبویراحمد، فارس، چهارمحال‌وبختیاری",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW0744742/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/1697862166",
+      "author": "ELAR corporation (Moscow, Russia)",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Echinophora cinerea",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-49.webp"
+    }
   },
   {
     "name": "خوشاریزه",
@@ -397,7 +916,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی",
-    "region": "آذربایجان، کردستان، همدان، لرستان، مرکزی، اصفهان، فارس، کرمان، خراسان، تهران"
+    "region": "آذربایجان، کردستان، همدان، لرستان، مرکزی، اصفهان، فارس، کرمان، خراسان، تهران",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW0743467/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/1697860880",
+      "author": "ELAR corporation (Moscow, Russia)",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Echinophora platyloba",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-50.webp"
+    }
   },
   {
     "name": "مشکک / مشکو",
@@ -405,7 +935,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 7,
     "part": "اندام هوایی",
-    "region": "فارس"
+    "region": "فارس",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/102666886/medium.jpeg",
+      "source": "https://www.inaturalist.org/observations/63919194",
+      "author": "(c) Joey Bom, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Ducrosia anethifolia",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-51.webp"
+    }
   },
   {
     "name": "مشکک کرمانی",
@@ -413,7 +954,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "اندام هوایی",
-    "region": "کرمان"
+    "region": "کرمان",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW0758780/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/4008152391",
+      "author": "ELAR corporation (Moscow, Russia)",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Ducrosia assadii",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-52.webp"
+    }
   },
   {
     "name": "مشکک بادرنی",
@@ -421,7 +973,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "اندام هوایی",
-    "region": "کرمان"
+    "region": "کرمان",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00648778/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/890166947",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Ducrosia flabellifolia",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-53.webp"
+    }
   },
   {
     "name": "گل ارونه یزدی",
@@ -429,7 +992,8 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "برگ",
-    "region": "یزد"
+    "region": "یزد",
+    "photoStatus": "تصویر مستند با مجوز باز هنوز پیدا نشده است."
   },
   {
     "name": "پونه‌کوه",
@@ -437,7 +1001,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "اندام هوایی، برگ و بذر",
-    "region": "هرمزگان، فارس"
+    "region": "هرمزگان، فارس",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00296471/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/575190276",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Mentha mozaffarianii",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-55.webp"
+    }
   },
   {
     "name": "سنبل کوهی کرمانی",
@@ -445,7 +1020,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "اندام هوایی",
-    "region": "کرمان، همدان، لرستان، مرکزی، اصفهان، کهگیلویه‌وبویراحمد، چهارمحال‌وبختیاری، فارس"
+    "region": "کرمان، همدان، لرستان، مرکزی، اصفهان، کهگیلویه‌وبویراحمد، چهارمحال‌وبختیاری، فارس",
+    "photo": {
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/199148993/medium.jpeg",
+      "source": "https://www.inaturalist.org/observations/117899200",
+      "author": "(c) موسی مزینانیان Mousa Mazinanian, some rights reserved (CC BY)",
+      "license": "CC-BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Stachys acerosa",
+      "kind": "عکس طبیعت",
+      "provider": "iNaturalist",
+      "path": "plant-photos/plant-56.webp"
+    }
   },
   {
     "name": "سنبل شیرازی",
@@ -453,7 +1039,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "اندام هوایی",
-    "region": "فارس"
+    "region": "فارس",
+    "photo": {
+      "url": "https://medialib.naturalis.nl/file/id/L.2794083/format/large",
+      "source": "https://www.gbif.org/occurrence/2514529228",
+      "author": "Naturalis Biodiversity Center",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Stachys kurdica",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-57.webp"
+    }
   },
   {
     "name": "سنبل مدر",
@@ -461,7 +1058,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "اندام هوایی",
-    "region": "کهگیلویه‌وبویراحمد"
+    "region": "کهگیلویه‌وبویراحمد",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW0754551/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/1801083119",
+      "author": "ELAR corporation (Moscow, Russia)",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Stachys pilifera",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-58.webp"
+    }
   },
   {
     "name": "سوسن چلچراغ",
@@ -469,7 +1077,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "پیاز و گل",
-    "region": "گیلان، مازندران"
+    "region": "گیلان، مازندران",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW0734870/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/1697852288",
+      "author": "ELAR corporation (Moscow, Russia)",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Lilium ledebourii",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-59.webp"
+    }
   },
   {
     "name": "بادام کرمانی",
@@ -477,7 +1096,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "میوه و دانه",
-    "region": "لرستان، مرکزی، کهگیلویه‌وبویراحمد، چهارمحال‌وبختیاری، فارس، کرمان"
+    "region": "لرستان، مرکزی، کهگیلویه‌وبویراحمد، چهارمحال‌وبختیاری، فارس، کرمان",
+    "photo": {
+      "url": "https://oxalis.br.fgov.be/images/BR0/000/031/757/256/BR0000031757256.jpg",
+      "source": "https://www.gbif.org/occurrence/4073079163",
+      "author": "Meise Botanic Garden",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Prunus elaeagnifolia",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-60.webp"
+    }
   },
   {
     "name": "گل ماهور",
@@ -485,7 +1115,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "برگ",
-    "region": "گلستان، مازندران، تهران"
+    "region": "گلستان، مازندران، تهران",
+    "photo": {
+      "url": "https://collections.nmnh.si.edu/media/?i=14502211&h=2000",
+      "source": "https://www.gbif.org/occurrence/2625831005",
+      "author": "Conveyor Belt",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Verbascum sublobatum",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-61.webp"
+    }
   },
   {
     "name": "جاشیر آذربایجانی",
@@ -493,7 +1134,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "اندام هوایی",
-    "region": "آذربایجان شرقی و غربی، اصفهان، یزد، کرمان، تهران"
+    "region": "آذربایجان شرقی و غربی، اصفهان، یزد، کرمان، تهران",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW0757487/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/3004116372",
+      "author": "MW Herbarium",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Prangos cheilanthifolia",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-62.webp"
+    }
   },
   {
     "name": "گلپر گرگانی",
@@ -501,7 +1153,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "ریشه، ساقه، برگ، میوه",
-    "region": "گلستان"
+    "region": "گلستان",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00002768/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/574805147",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Heracleum gorganicum",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-63.webp"
+    }
   },
   {
     "name": "گلپر دماوندی",
@@ -509,7 +1172,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "ریشه، ساقه، برگ، میوه",
-    "region": "اردبیل"
+    "region": "اردبیل",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW1048896/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/5895917580",
+      "author": "ELAR corporation (Moscow, Russia)",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Heracleum anisactis",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-64.webp"
+    }
   },
   {
     "name": "گلپر اسلامی",
@@ -517,7 +1191,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "ریشه، ساقه، برگ، میوه",
-    "region": "مازندران"
+    "region": "مازندران",
+    "photo": {
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00430013/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/574891052",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Heracleum rechingeri",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-65.webp"
+    }
   },
   {
     "name": "موسیر ایرانی / بن‌سرخ",
@@ -525,7 +1210,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "اندام هوایی",
-    "region": "چهارمحال‌وبختیاری، لرستان"
+    "region": "چهارمحال‌وبختیاری، لرستان",
+    "photo": {
+      "path": "plant-photos/plant-66.webp",
+      "url": "https://iiif.rbge.org.uk/herb/iiif/E00022615/full/1600,/0/default.jpg",
+      "source": "https://www.gbif.org/occurrence/574897340",
+      "author": "Royal Botanic Garden Edinburgh",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Allium jesdianum",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF / RBGE"
+    }
   },
   {
     "name": "بنه‌سرخ / موسیر وحشی",
@@ -533,7 +1229,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 8,
     "part": "پیاز",
-    "region": "غرب، جنوب‌غرب و برخی استان‌های مرکزی"
+    "region": "غرب، جنوب‌غرب و برخی استان‌های مرکزی",
+    "photo": {
+      "url": "https://medialib.naturalis.nl/file/id/L.3152581/format/large",
+      "source": "https://www.gbif.org/occurrence/2516552932",
+      "author": "Naturalis Biodiversity Center",
+      "license": "Public domain / CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "taxon": "Allium stipitatum",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-67.webp"
+    }
   },
   {
     "name": "کما کوهی",
@@ -541,7 +1248,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 9,
     "part": "اندام هوایی و ریشه",
-    "region": "همدان، کرمانشاه، لرستان، اصفهان، فارس، کرمان، سمنان"
+    "region": "همدان، کرمانشاه، لرستان، اصفهان، فارس، کرمان، سمنان",
+    "photo": {
+      "url": "https://oxalis.br.fgov.be/images/BR0/000/022/720/443/BR0000022720443.jpg",
+      "source": "https://www.gbif.org/occurrence/4072666392",
+      "author": "Meise Botanic Garden",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Ferula aucheri",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-68.webp"
+    }
   },
   {
     "name": "کما / وشا",
@@ -549,7 +1267,18 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 9,
     "part": "صمغ و اندام گیاه",
-    "region": "یزد، اصفهان، سمنان، فارس، سیستان‌وبلوچستان، تهران"
+    "region": "یزد، اصفهان، سمنان، فارس، سیستان‌وبلوچستان، تهران",
+    "photo": {
+      "url": "https://oxalis.br.fgov.be/images/BR0/000/022/720/429/BR0000022720429.jpg",
+      "source": "https://www.gbif.org/occurrence/4072727927",
+      "author": "Meise Botanic Garden",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Ferula ammoniacum",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-69.webp"
+    }
   },
   {
     "name": "جعفری کوهی",
@@ -557,6 +1286,17 @@
     "category": "اطلس کمترشناخته‌شده",
     "page": 9,
     "part": "میوه",
-    "region": "کرمانشاه، همدان، لرستان، اصفهان، یزد، فارس، چهارمحال‌وبختیاری"
+    "region": "کرمانشاه، همدان، لرستان، اصفهان، یزد، فارس، چهارمحال‌وبختیاری",
+    "photo": {
+      "url": "https://plant.depo.msu.ru/open/public/item/MW0758797/img/0.jpg?gbif",
+      "source": "https://www.gbif.org/occurrence/4008149395",
+      "author": "ELAR corporation (Moscow, Russia)",
+      "license": "CC BY",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "taxon": "Pimpinella deverroides",
+      "kind": "نمونه هرباریومی",
+      "provider": "GBIF",
+      "path": "plant-photos/plant-70.webp"
+    }
   }
 ]
