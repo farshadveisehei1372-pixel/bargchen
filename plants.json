@@ -1,0 +1,562 @@
+[
+  {
+    "name": "زعفران",
+    "scientific": "Crocus sativus",
+    "category": "اعصاب و آرامش",
+    "page": 3,
+    "part": "کلاله",
+    "region": ""
+  },
+  {
+    "name": "گل محمدی",
+    "scientific": "Rosa × damascena",
+    "category": "اعصاب و آرامش",
+    "page": 3,
+    "part": "گلبرگ، گلاب و اسانس",
+    "region": ""
+  },
+  {
+    "name": "گل گاوزبان ایرانی",
+    "scientific": "Echium amoenum",
+    "category": "اعصاب و آرامش",
+    "page": 3,
+    "part": "گلبرگ",
+    "region": "گلستان، آذربایجان شرقی و غربی، مازندران، گیلان، همدان"
+  },
+  {
+    "name": "بادرنجبویه",
+    "scientific": "Melissa officinalis",
+    "category": "اعصاب و آرامش",
+    "page": 3,
+    "part": "برگ",
+    "region": ""
+  },
+  {
+    "name": "سنبل‌الطیب",
+    "scientific": "Valeriana officinalis",
+    "category": "اعصاب و آرامش",
+    "page": 3,
+    "part": "ریشه و ریزوم",
+    "region": ""
+  },
+  {
+    "name": "اسطوخودوس",
+    "scientific": "Lavandula angustifolia",
+    "category": "اعصاب و آرامش",
+    "page": 3,
+    "part": "گل و اسانس",
+    "region": ""
+  },
+  {
+    "name": "بابونه آلمانی",
+    "scientific": "Matricaria chamomilla / recutita",
+    "category": "اعصاب و آرامش",
+    "page": 4,
+    "part": "گل‌آذین",
+    "region": ""
+  },
+  {
+    "name": "نعناع فلفلی",
+    "scientific": "Mentha × piperita",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "برگ و اسانس",
+    "region": ""
+  },
+  {
+    "name": "آویشن معمولی / اسپانیایی",
+    "scientific": "Thymus vulgaris / T. zygis",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "اندام هوایی، اسانس",
+    "region": ""
+  },
+  {
+    "name": "آویشن شیرازی",
+    "scientific": "Zataria multiflora",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "سرشاخه",
+    "region": ""
+  },
+  {
+    "name": "شیرین‌بیان",
+    "scientific": "Glycyrrhiza glabra",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "ریشه",
+    "region": ""
+  },
+  {
+    "name": "رازیانه",
+    "scientific": "Foeniculum vulgare",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "میوه/ بذر",
+    "region": ""
+  },
+  {
+    "name": "زیره سبز",
+    "scientific": "Cuminum cyminum",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "میوه",
+    "region": ""
+  },
+  {
+    "name": "زیره سیاه / کاراوی",
+    "scientific": "Carum carvi",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "میوه",
+    "region": ""
+  },
+  {
+    "name": "ختمی",
+    "scientific": "Althaea officinalis",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "ریشه و برگ",
+    "region": ""
+  },
+  {
+    "name": "پنیرک",
+    "scientific": "Malva sylvestris",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "گل و برگ",
+    "region": ""
+  },
+  {
+    "name": "اسفرزه",
+    "scientific": "Plantago ovata",
+    "category": "گوارش و تنفس",
+    "page": 4,
+    "part": "پوسته و دانه",
+    "region": ""
+  },
+  {
+    "name": "بارهنگ",
+    "scientific": "Plantago major",
+    "category": "گوارش و تنفس",
+    "page": 5,
+    "part": "برگ و دانه",
+    "region": ""
+  },
+  {
+    "name": "خاکشیر",
+    "scientific": "Descurainia sophia",
+    "category": "گوارش و تنفس",
+    "page": 5,
+    "part": "دانه",
+    "region": ""
+  },
+  {
+    "name": "کاسنی",
+    "scientific": "Cichorium intybus",
+    "category": "گوارش و تنفس",
+    "page": 5,
+    "part": "ریشه، برگ و عرق",
+    "region": ""
+  },
+  {
+    "name": "آنغوزه",
+    "scientific": "Ferula assa-foetida",
+    "category": "گوارش و تنفس",
+    "page": 5,
+    "part": "صمغ رزینی",
+    "region": ""
+  },
+  {
+    "name": "بومادران",
+    "scientific": "Achillea millefolium",
+    "category": "گوارش و تنفس",
+    "page": 5,
+    "part": "اندام هوایی گلدار",
+    "region": ""
+  },
+  {
+    "name": "مریم‌گلی",
+    "scientific": "Salvia officinalis",
+    "category": "گوارش و تنفس",
+    "page": 5,
+    "part": "برگ",
+    "region": ""
+  },
+  {
+    "name": "مرزه خوزستانی",
+    "scientific": "Satureja khuzistanica",
+    "category": "گوارش و تنفس",
+    "page": 5,
+    "part": "اندام هوایی",
+    "region": "خوزستان"
+  },
+  {
+    "name": "شنبلیله",
+    "scientific": "Trigonella foenum-graecum",
+    "category": "متابولیسم و کاربردهای عمومی",
+    "page": 5,
+    "part": "دانه و برگ",
+    "region": ""
+  },
+  {
+    "name": "سیاه‌دانه",
+    "scientific": "Nigella sativa",
+    "category": "متابولیسم و کاربردهای عمومی",
+    "page": 5,
+    "part": "دانه و روغن",
+    "region": ""
+  },
+  {
+    "name": "انار",
+    "scientific": "Punica granatum",
+    "category": "متابولیسم و کاربردهای عمومی",
+    "page": 5,
+    "part": "پوست، دانه، آب‌میوه",
+    "region": ""
+  },
+  {
+    "name": "زرشک",
+    "scientific": "Berberis vulgaris",
+    "category": "متابولیسم و کاربردهای عمومی",
+    "page": 5,
+    "part": "میوه؛ ریشه در برخی سنت‌ها",
+    "region": ""
+  },
+  {
+    "name": "کندر",
+    "scientific": "Boswellia spp.",
+    "category": "متابولیسم و کاربردهای عمومی",
+    "page": 6,
+    "part": "صمغ",
+    "region": ""
+  },
+  {
+    "name": "گزنه",
+    "scientific": "Urtica dioica",
+    "category": "متابولیسم و کاربردهای عمومی",
+    "page": 6,
+    "part": "برگ و ریشه",
+    "region": ""
+  },
+  {
+    "name": "سنجد",
+    "scientific": "Elaeagnus angustifolia",
+    "category": "متابولیسم و کاربردهای عمومی",
+    "page": 6,
+    "part": "میوه، گل و برگ",
+    "region": ""
+  },
+  {
+    "name": "خارشتر",
+    "scientific": "Alhagi spp.",
+    "category": "متابولیسم و کاربردهای عمومی",
+    "page": 6,
+    "part": "عرق و ترنجبین",
+    "region": ""
+  },
+  {
+    "name": "کلوس / کرفس کوهی",
+    "scientific": "Kelussia odoratissima",
+    "category": "بومی، کمترشناخته و پرخطر",
+    "page": 6,
+    "part": "برگ، ساقه، بذر",
+    "region": "چهارمحال‌وبختیاری و اصفهان"
+  },
+  {
+    "name": "بادرشبو / ترخون محلی",
+    "scientific": "نام علمی نامشخص",
+    "category": "بومی، کمترشناخته و پرخطر",
+    "page": 6,
+    "part": "برگ",
+    "region": ""
+  },
+  {
+    "name": "خواجه‌باشی",
+    "scientific": "Onopordum acanthium",
+    "category": "بومی، کمترشناخته و پرخطر",
+    "page": 6,
+    "part": "در منابع مشخص نشده",
+    "region": ""
+  },
+  {
+    "name": "اویار سلام",
+    "scientific": "Cyperus rotundus",
+    "category": "بومی، کمترشناخته و پرخطر",
+    "page": 6,
+    "part": "در گزارش مشخص نشده",
+    "region": ""
+  },
+  {
+    "name": "اسپند",
+    "scientific": "Peganum harmala",
+    "category": "بومی، کمترشناخته و پرخطر",
+    "page": 6,
+    "part": "دانه، دود ( سنتی)",
+    "region": ""
+  },
+  {
+    "name": "افدرا",
+    "scientific": "Ephedra major",
+    "category": "بومی، کمترشناخته و پرخطر",
+    "page": 6,
+    "part": "در گزارش مشخص نشده",
+    "region": ""
+  },
+  {
+    "name": "بادرنجبویه کوهی",
+    "scientific": "Dracocephalum polychaetum",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی",
+    "region": "کرمان"
+  },
+  {
+    "name": "بادرنجبویه دنایی / زرین‌گیاه",
+    "scientific": "Dracocephalum kotschyi",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی، برگ و گل",
+    "region": "اصفهان، فارس، یاسوج، مازندران، گلستان، همدان، سمنان، تهران"
+  },
+  {
+    "name": "مهرخوش",
+    "scientific": "Zhumeria majdae",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "برگ و اندام هوایی",
+    "region": "هرمزگان، پیرامون بندرعباس"
+  },
+  {
+    "name": "گل گاوزبان خوزستانی",
+    "scientific": "Echium khuzistanicum",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "گلبرگ",
+    "region": "خوزستان"
+  },
+  {
+    "name": "مرزه اورامانی",
+    "scientific": "Satureja avromanica",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی",
+    "region": "کردستان"
+  },
+  {
+    "name": "مرزه کرمانشاهی",
+    "scientific": "Satureja kermanshahensis",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی",
+    "region": "کرمانشاه"
+  },
+  {
+    "name": "مرزه تالشی",
+    "scientific": "Satureja intermedia",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی",
+    "region": "گیلان، اردبیل"
+  },
+  {
+    "name": "بومادران شیرازی",
+    "scientific": "Achillea eriophora",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی گلدار",
+    "region": "سیستان‌وبلوچستان، فارس، هرمزگان، خوزستان، کرمان"
+  },
+  {
+    "name": "بومادران بختیاری",
+    "scientific": "Achillea kellalensis",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی گلدار",
+    "region": "لرستان، اصفهان، چهارمحال‌وبختیاری، فارس"
+  },
+  {
+    "name": "بومادران دماوندی",
+    "scientific": "Achillea aucheri",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی گلدار",
+    "region": "آذربایجان شرقی و غربی، تهران"
+  },
+  {
+    "name": "خوشاریزه کوهستانی",
+    "scientific": "Echinophora cinerea",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی",
+    "region": "همدان، لرستان، کهگیلویه‌وبویراحمد، فارس، چهارمحال‌وبختیاری"
+  },
+  {
+    "name": "خوشاریزه",
+    "scientific": "Echinophora platyloba",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی",
+    "region": "آذربایجان، کردستان، همدان، لرستان، مرکزی، اصفهان، فارس، کرمان، خراسان، تهران"
+  },
+  {
+    "name": "مشکک / مشکو",
+    "scientific": "Ducrosia anethifolia",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 7,
+    "part": "اندام هوایی",
+    "region": "فارس"
+  },
+  {
+    "name": "مشکک کرمانی",
+    "scientific": "Ducrosia assadii",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "اندام هوایی",
+    "region": "کرمان"
+  },
+  {
+    "name": "مشکک بادرنی",
+    "scientific": "Ducrosia flabellifolia",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "اندام هوایی",
+    "region": "کرمان"
+  },
+  {
+    "name": "گل ارونه یزدی",
+    "scientific": "Hymenocrater yazdianus",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "برگ",
+    "region": "یزد"
+  },
+  {
+    "name": "پونه‌کوه",
+    "scientific": "Mentha mozaffarianii",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "اندام هوایی، برگ و بذر",
+    "region": "هرمزگان، فارس"
+  },
+  {
+    "name": "سنبل کوهی کرمانی",
+    "scientific": "Stachys acerosa",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "اندام هوایی",
+    "region": "کرمان، همدان، لرستان، مرکزی، اصفهان، کهگیلویه‌وبویراحمد، چهارمحال‌وبختیاری، فارس"
+  },
+  {
+    "name": "سنبل شیرازی",
+    "scientific": "Stachys asterocalyx",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "اندام هوایی",
+    "region": "فارس"
+  },
+  {
+    "name": "سنبل مدر",
+    "scientific": "Stachys pilifera",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "اندام هوایی",
+    "region": "کهگیلویه‌وبویراحمد"
+  },
+  {
+    "name": "سوسن چلچراغ",
+    "scientific": "Lilium ledebourii",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "پیاز و گل",
+    "region": "گیلان، مازندران"
+  },
+  {
+    "name": "بادام کرمانی",
+    "scientific": "Amygdalus elaeagnifolia",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "میوه و دانه",
+    "region": "لرستان، مرکزی، کهگیلویه‌وبویراحمد، چهارمحال‌وبختیاری، فارس، کرمان"
+  },
+  {
+    "name": "گل ماهور",
+    "scientific": "Verbascum sublobatum",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "برگ",
+    "region": "گلستان، مازندران، تهران"
+  },
+  {
+    "name": "جاشیر آذربایجانی",
+    "scientific": "Prangos cheilanthifolia",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "اندام هوایی",
+    "region": "آذربایجان شرقی و غربی، اصفهان، یزد، کرمان، تهران"
+  },
+  {
+    "name": "گلپر گرگانی",
+    "scientific": "Heracleum gorganicum",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "ریشه، ساقه، برگ، میوه",
+    "region": "گلستان"
+  },
+  {
+    "name": "گلپر دماوندی",
+    "scientific": "Heracleum anisactis",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "ریشه، ساقه، برگ، میوه",
+    "region": "اردبیل"
+  },
+  {
+    "name": "گلپر اسلامی",
+    "scientific": "Heracleum rechingeri",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "ریشه، ساقه، برگ، میوه",
+    "region": "مازندران"
+  },
+  {
+    "name": "موسیر ایرانی / بن‌سرخ",
+    "scientific": "Allium jesdianum",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "اندام هوایی",
+    "region": "چهارمحال‌وبختیاری، لرستان"
+  },
+  {
+    "name": "بنه‌سرخ / موسیر وحشی",
+    "scientific": "Allium hirtifolium",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 8,
+    "part": "پیاز",
+    "region": "غرب، جنوب‌غرب و برخی استان‌های مرکزی"
+  },
+  {
+    "name": "کما کوهی",
+    "scientific": "Dorema aucheri",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 9,
+    "part": "اندام هوایی و ریشه",
+    "region": "همدان، کرمانشاه، لرستان، اصفهان، فارس، کرمان، سمنان"
+  },
+  {
+    "name": "کما / وشا",
+    "scientific": "Dorema ammoniacum",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 9,
+    "part": "صمغ و اندام گیاه",
+    "region": "یزد، اصفهان، سمنان، فارس، سیستان‌وبلوچستان، تهران"
+  },
+  {
+    "name": "جعفری کوهی",
+    "scientific": "Pimpinella deverroides",
+    "category": "اطلس کمترشناخته‌شده",
+    "page": 9,
+    "part": "میوه",
+    "region": "کرمانشاه، همدان، لرستان، اصفهان، یزد، فارس، چهارمحال‌وبختیاری"
+  }
+]
