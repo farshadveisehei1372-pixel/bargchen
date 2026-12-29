@@ -43,8 +43,14 @@ export async function onRequestPost({ request, env }) {
     return fail('جدول مدیران در D1 آماده نیست؛ حساب مدیر ایجاد یا تغییر داده نشد.', 503);
   }
 
-  if (!admin) await hashPassword(password); // کاهش تفاوت زمان پاسخ برای نام کاربری نامعتبر
-  if (!admin || !(await verifyPassword(password, admin.password_hash))) {
+  let verified = false;
+  try {
+    if (!admin) await hashPassword(password); // کاهش تفاوت زمان پاسخ
+    else verified = await verifyPassword(password, admin.password_hash);
+  } catch {
+    return fail('پردازش امن رمز عبور موقتاً در دسترس نیست.', 503);
+  }
+  if (!verified) {
     try {
       await env.bargchen_db.prepare('INSERT INTO login_attempts (ip) VALUES (?)').bind(ip).run();
     } catch {
@@ -90,3 +96,4 @@ export async function onRequestPost({ request, env }) {
     'set-cookie': cookie('bargchen_admin', token, 8 * 60 * 60)
   });
 }
+
