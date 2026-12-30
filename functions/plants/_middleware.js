@@ -1,2 +1,2 @@
 import {profileMiddleware} from '../_shared/botany.js';
-export const onRequest=profileMiddleware;
+export async function onRequest(ctx){const r=await profileMiddleware(ctx);if(ctx.request.method!=='GET'||!r.headers.get('content-type')?.includes('text/html')||typeof HTMLRewriter==='undefined')return r;return new HTMLRewriter().on('head',{element(e){e.append('<link rel="stylesheet" href="/api/theme-style.css"><script src="/theme-runtime.js" defer></script>',{html:true})}}).transform(r)}

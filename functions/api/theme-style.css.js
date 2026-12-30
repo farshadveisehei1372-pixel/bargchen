@@ -1,0 +1,2 @@
+import {authTheme,readTheme,themeCss} from '../_shared/theme.js';
+export async function onRequestGet({request,env}){const draft=new URL(request.url).searchParams.get('draft')==='1';let css='';try{if(!draft||await authTheme(request,env)){let r=await readTheme(env.bargchen_db,draft?'draft':'live');if(draft&&!r.configured)r=await readTheme(env.bargchen_db,'live');if(r.configured||draft)css=themeCss(r.theme)}}catch{}return new Response(css,{headers:{'Content-Type':'text/css; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}

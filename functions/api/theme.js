@@ -1,0 +1,2 @@
+import {authTheme,readTheme,publicTheme,json,fail} from '../_shared/theme.js';
+export async function onRequestGet({request,env}){const draft=new URL(request.url).searchParams.get('draft')==='1';if(draft&&!await authTheme(request,env))return fail('ورود مدیر لازم است.',401);try{let r=await readTheme(env.bargchen_db,draft?'draft':'live');if(draft&&!r.configured)r=await readTheme(env.bargchen_db,'live');return json({ok:true,configured:r.configured||draft,theme:draft?r.theme:publicTheme(r.theme),updated:r.updated})}catch{return fail('تنظیمات ظاهر فعلاً در دسترس نیست.',503)}}
